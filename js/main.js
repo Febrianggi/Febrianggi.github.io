@@ -219,7 +219,23 @@ function renderEducation(el, entries) {
         e.IPK && h("p", { class: "gpa", text: `${e.IPK} GPA` }))))));
 }
 
-const proofLink = e => e.LINK && h("a", { class: "text-link small-link", href: e.LINK, ...(e.LINK.startsWith("#") ? {} : external) }, t("EVIDENCE"));
+// LINK: #cert:<nama file gambar sertifikat> membuka sertifikat itu dan menggeser carousel ke sana.
+const proofLink = e => {
+  if (!e.LINK) return null;
+  const key = e.LINK.startsWith("#cert:") ? e.LINK.slice(6) : null;
+  if (!key) return h("a", { class: "text-link small-link", href: e.LINK, ...(e.LINK.startsWith("#") ? {} : external) }, t("EVIDENCE"));
+  return h("button", { class: "text-link small-link", type: "button", onclick: ev => showCert(key, ev.currentTarget) }, t("EVIDENCE"));
+};
+
+function showCert(key, trigger) {
+  const i = (state.certs || []).findIndex(c => `${c.GAMBAR || ""} ${c.PDF || ""}`.includes(key));
+  if (i < 0) return $("#certificates")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
+  const cert = state.certs[i];
+  selectCert(i);
+  $("#certificates").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+  if (cert.GAMBAR) openLightbox([{ type: "image", src: cert.GAMBAR, alt: cert.JUDUL }], 0, trigger);
+  else if (cert.PDF) openLightbox([{ type: "pdf", src: cert.PDF, alt: cert.JUDUL }], 0, trigger);
+}
 
 function renderAchievementsPreview(el, entries) {
   if (!entries.length) return el.replaceChildren(emptyBox());
@@ -581,6 +597,7 @@ function autoScroll(list, n) {
    Sertifikat: carousel 3D (tanpa autoplay)
 ------------------------------------------------------------------- */
 function renderCertificates(el, certs) {
+  state.certs = certs;
   if (!certs.length) return el.replaceChildren(emptyBox());
   state.certIndex = Math.min(state.certIndex, certs.length - 1);
 

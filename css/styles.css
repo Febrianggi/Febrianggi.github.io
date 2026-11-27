@@ -664,6 +664,7 @@ main:focus { outline: none; }
 .timeline-item .muted { font-size: 0.92rem; }
 .timeline-note { color: var(--text-2); font-size: 0.92rem; margin-top: var(--s1); }
 .timeline-item .text-link { justify-self: start; }
+button.text-link { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 @media (max-width: 63.99rem) { .achieve-wrap { grid-template-columns: minmax(0, 1fr); } }
 
 .cert-carousel { border-radius: var(--r-lg); }
