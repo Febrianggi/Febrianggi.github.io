@@ -1,6 +1,0 @@
-JUDUL: Implementasi Model Grey-Markov dalam Memprediksi Tren Cadangan Bauksit sebagai Dasar Pengambilan Kebijakan Pertambangan Nasional
-JENIS: Naskah penelitian
-STATUS: belum terbit
-PENULIS: Azmi Syafiq Ismail, Febrianggi Caesar Immanuel
-RINGKASAN: Data cadangan bauksit Indonesia 2019 sampai 2024 dari BPS hanya punya sedikit observasi, sehingga dipakai model Grey. Grey-Markov menghasilkan MAPE 3,95%, lebih kecil dari Grey GM(1,1) sebesar 4,32%, lalu dipakai untuk memproyeksikan cadangan 2025 sampai 2027.
-PDF: assets/research/bauxite-grey-markov.pdf
