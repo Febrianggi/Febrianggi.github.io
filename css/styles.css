@@ -122,7 +122,7 @@ main:focus { outline: none; }
 .cursor-glow {
   position: fixed; top: 0; left: 0; z-index: 30;
   width: 520px; height: 520px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(86, 198, 207, 0.11) 0%, rgba(86, 198, 207, 0.05) 32%, transparent 68%);
+  background: radial-gradient(circle, rgba(86, 198, 207, 0.22) 0%, rgba(86, 198, 207, 0.05) 32%, transparent 68%);
   pointer-events: none; opacity: 0;
   transition: opacity 0.4s ease;
   will-change: transform;
@@ -139,12 +139,12 @@ main:focus { outline: none; }
   --cell: 44px;
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    linear-gradient(rgba(86, 198, 207, 0.17) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(86, 198, 207, 0.17) 1px, transparent 1px);
+    linear-gradient(rgba(86, 198, 207, 0.21) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 198, 207, 0.21) 1px, transparent 1px);
   background-size: var(--cell) var(--cell);
   background-position: 0 var(--gsy, 0px);
-  -webkit-mask-image: radial-gradient(circle 230px at var(--gx, -600px) var(--gy, -600px), #000 0%, rgba(0, 0, 0, 0.7) 30%, rgba(0, 0, 0, 0.32) 58%, rgba(0, 0, 0, 0.1) 80%, transparent 100%);
-  mask-image: radial-gradient(circle 230px at var(--gx, -600px) var(--gy, -600px), #000 0%, rgba(0, 0, 0, 0.7) 30%, rgba(0, 0, 0, 0.32) 58%, rgba(0, 0, 0, 0.1) 80%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 250px at var(--gx, -600px) var(--gy, -600px), #000 0%, rgba(0, 0, 0, 0.7) 30%, rgba(0, 0, 0, 0.32) 58%, rgba(0, 0, 0, 0.1) 80%, transparent 100%);
+  mask-image: radial-gradient(circle 250px at var(--gx, -600px) var(--gy, -600px), #000 0%, rgba(0, 0, 0, 0.7) 30%, rgba(0, 0, 0, 0.32) 58%, rgba(0, 0, 0, 0.1) 80%, transparent 100%);
   opacity: 0; transition: opacity 0.4s ease;
 }
 .grid-reveal.is-visible { opacity: 1; }
