@@ -1,5 +1,5 @@
 RINGKASAN: A web app that guesses whether an image is a real photo or AI-generated. An EfficientNetV2-B0 model runs in the browser with TensorFlow.js, so images never leave the device.
 TEKNIK: Image classification, EfficientNetV2-B0 transfer learning
 GAMBAR:
-- assets/projects/ai-image-detector/1.webp | AI Image Detector page: the headline asking whether a photo is real or AI-made, and the image picker panel
+- assets/projects/ai-image-detector/1.webp | AI Image Detector page: the headline Real photo or AI-generated? and the Choose an image panel showing Model ready
 LABEL_DEMO: Try the app
