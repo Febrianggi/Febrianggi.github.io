@@ -1,8 +1,11 @@
+JUDUL: Calibration of Ensemble Forecasts for Extreme Rainfall Using Bayesian Model Averaging: A Comparative Review of Gaussian and Gamma Distributions
 JENIS: Journal article
+STATUS: terbit
+PENULIS: Defi Yusti Faidah, Gumgum Darmawan, Bertho Tantular, Febrianggi Caesar Immanuel, Norizan Mohamed
 WADAH: Sustainability (MDPI), Vol. 18 No. 12, article 6121
 TANGGAL: 15 June 2026
-RINGKASAN: A scoping review of 35 articles on calibrating ensemble rainfall forecasts with
-Bayesian Model Averaging, following PRISMA-ScR and paired with a bibliometric analysis.
-Gaussian-based approaches still dominate, while the Gamma distribution, better suited to
-skewed rainfall data, remains little studied.
+RINGKASAN: A scoping review of 35 articles on calibrating ensemble rainfall forecasts with Bayesian Model Averaging, following PRISMA-ScR and paired with a bibliometric analysis. Gaussian-based approaches still dominate, while the Gamma distribution, better suited to skewed rainfall data, remains little studied.
+SAMPUL: assets/publications/mdpi-sustainability-2026.webp
 SAMPUL_ALT: First page of the article in Sustainability (MDPI): title, authors, and abstract
+LINK: https://www.mdpi.com/2071-1050/18/12/6121
+DOI: 10.3390/su18126121

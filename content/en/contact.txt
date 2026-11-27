@@ -1,2 +1,13 @@
-AJAKAN: Open to research collaboration, data analysis projects, and internships.
-Email is the fastest way to reach me.
+# ============================================================
+# KONTAK
+# ------------------------------------------------------------
+# Kosongkan nilai untuk menyembunyikan tautan (misalnya WHATSAPP).
+# WHATSAPP diisi nomor format internasional tanpa +, contoh 6281234567890
+# ============================================================
+
+EMAIL: febrianggicaesarimmanuel@gmail.com
+GITHUB: https://github.com/Febrianggi
+LINKEDIN: https://www.linkedin.com/in/febrianggi/
+INSTAGRAM: https://www.instagram.com/febri.immanuel_/
+WHATSAPP: 
+AJAKAN: Open to research collaboration, data analysis projects, and internships. Email is the fastest way to reach me.

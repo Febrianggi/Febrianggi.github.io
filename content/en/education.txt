@@ -1,4 +1,12 @@
-# English version. Entries must stay in the same order as content/id/education.txt.
+# ============================================================
+# PENDIDIKAN
+# ------------------------------------------------------------
+# Satu entri per blok. Pisahkan entri dengan baris ---
+# KETERANGAN boleh dikosongkan (misalnya untuk IPK atau minat).
+# ============================================================
 
+INSTITUSI: Universitas Padjadjaran
 PROGRAM: Bachelor of Statistics
 PERIODE: 2024 to present
+KETERANGAN: 
+IPK: 

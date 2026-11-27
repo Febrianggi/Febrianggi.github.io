@@ -1,9 +1,22 @@
+# PROYEK: GFF Farma
+# Gambar menyusul. Taruh screenshot di assets/projects/gff-farma/1.webp sampai 4.webp
+# (16:10, sekitar 1600x1000 px), lalu tulis di GAMBAR seperti proyek lain.
+
+JUDUL: GFF Farma
 SUBJUDUL: A pharmacy website, final project for the Database course
+TAHUN: 2025
+RINGKASAN: A PHP pharmacy website backed by a MySQL database, built as the final project for the Database course.
+METODE: A MySQL database with three tables normalized to 3NF (users, obat, transactions), with the UNF to 3NF steps worked out in Excel. The PHP (mysqli) app has customer and admin roles, hashes passwords with password_hash, uses prepared statements, and protects forms with CSRF tokens.
 
-RINGKASAN: A PHP pharmacy website backed by a MySQL database, built as the final
-project for the Database course.
-
-LABEL_DEMO: Try the website demo
-
+The GitHub Pages demo is a browser-only copy of the interface with no PHP or MySQL; data changes are saved in the browser's localStorage.
+HASIL:
+- Customers can sign up, search and filter medicines, and buy them with stock validation.
+- Admins can manage medicines, transactions (deleting one returns the stock), and users.
+KONTRIBUSI: 
+TEKNIK: 
+TOOLS: PHP, SQL
 GAMBAR:
 - assets/projects/gff-farma/1.webp | GFF Farma website demo: the pharmacy home page with Home, About, Table, and Contact menus
+LINK_REPO: https://github.com/Febrianggi/php-mysql-pharmacy-database
+LINK_DEMO: https://febrianggi.github.io/php-mysql-pharmacy-database/
+LABEL_DEMO: Try the website demo

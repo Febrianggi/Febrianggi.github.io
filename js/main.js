@@ -1,4 +1,4 @@
-import { load, splitList, parseImages, ContentError } from "./content.js";
+import { load, splitList, parseImages, ContentError } from "./content.js?v=20261127b";
 
 /* ------------------------------------------------------------------
    Utilitas
@@ -386,12 +386,14 @@ async function loadProjects() {
 const toolChips = tools => tools.length > 0 &&
   h("ul", { class: "chips" }, tools.map(tool => h("li", { text: tool })));
 
-function projectActions(project, { detail = true } = {}) {
+function projectActions(project, { detail = true, detailLast = false } = {}) {
+  const notes = h("button", { class: `btn btn-primary btn-sm${detailLast ? " actions-end" : ""}`, type: "button", onclick: e => openProject(project, e.currentTarget) }, svgIcon(ICON.doc), t("PROJECT_DETAIL"));
   return h("div", { class: "actions" },
-    detail && h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: e => openProject(project, e.currentTarget) }, svgIcon(ICON.doc), t("PROJECT_DETAIL")),
+    detail && !detailLast && notes,
     project.LINK_DEMO && h("a", { class: "btn btn-ghost btn-sm", href: project.LINK_DEMO, ...external }, project.LABEL_DEMO || t("PROJECT_DEMO"), svgIcon(ICON.external)),
     project.LINK_REPO && h("a", { class: "text-link", href: project.LINK_REPO, ...external }, svgIcon(ICON.github), t("PROJECT_REPO")),
-    project.LINK_LAPORAN && h("a", { class: "text-link", href: project.LINK_LAPORAN, ...external }, t("PROJECT_REPORT")));
+    project.LINK_LAPORAN && h("a", { class: "text-link", href: project.LINK_LAPORAN, ...external }, t("PROJECT_REPORT")),
+    detail && detailLast && notes);
 }
 
 function featureRow(project, index) {
@@ -472,7 +474,7 @@ function moreCard(project) {
         : results.length > 0 && h("ul", { class: "result-list" }, results.slice(0, 2).map(r => h("li", { text: r }))),
       project.TEKNIK && h("p", { class: "more-method" }, h("strong", { text: `${t("PROJECT_TECHNIQUE")}: ` }), project.TEKNIK),
       toolChips(tools)),
-    (project.LINK_REPO || project.LINK_DEMO || project.LINK_LAPORAN) && h("div", { class: "more-foot" }, projectActions(project, { detail: false })));
+    h("div", { class: "more-foot" }, projectActions(project, { detailLast: true })));
 }
 
 function renderMore(el, { more }) {
@@ -966,7 +968,6 @@ async function boot() {
   } catch (error) {
     console.error(error);
   }
-  state.lang = state.manifest.BAHASA_DEFAULT === "id" ? "id" : "en";
   await renderAllContent();
 }
 

@@ -1,6 +1,20 @@
+# ============================================================
+# PUBLIKASI
+# ------------------------------------------------------------
+# JENIS: Artikel jurnal / Buku / Prosiding / Naskah (bebas)
+# STATUS: terbit  atau  proses   (proses = belum dipublikasikan)
+# SAMPUL: path gambar sampul (opsional, hanya untuk buku)
+# LINK: tautan publikasi. Kosong = tombol tidak muncul.
+# ============================================================
+# TODO: cek ulang penulis, volume, dan halaman. Detail ini diambil
+# dari situs rekan penulis karena halaman jurnal terkunci verifikasi.
+
 JUDUL: Analysis of the Rupiah's Performance Against Global Currencies Using an X Control Chart
 JENIS: Journal article
+STATUS: terbit
+PENULIS: Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, Muhamad Fadhli Alfarizi
 WADAH: BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70
 TANGGAL: 10 August 2026
-RINGKASAN: Monthly exchange rates for 155 currencies from April 2021 to April 2026
-are analyzed with control charts and standardized comparisons to assess the rupiah's position.
+RINGKASAN: Monthly exchange rates for 155 currencies from April 2021 to April 2026 are analyzed with control charts and standardized comparisons to assess the rupiah's position.
+SAMPUL: 
+LINK: https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365

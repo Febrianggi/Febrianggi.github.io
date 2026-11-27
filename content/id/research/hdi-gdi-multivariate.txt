@@ -1,6 +1,0 @@
-JUDUL: Analisis Regresi Multivariat dan Analisis Diskriminan terhadap Faktor-Faktor yang Mempengaruhi Indeks Pembangunan Manusia dan Indeks Pembangunan Gender di Indonesia
-JENIS: Naskah penelitian
-STATUS: belum terbit
-PENULIS: Febrianggi Caesar Immanuel, Gregorius Adiyatma Pradana, Kevin Pranandika Saputra Sejati, Muhamad Fadhli Alfarizi
-RINGKASAN: Faktor yang memengaruhi IPM dan IPG di 38 provinsi dianalisis bersama dengan regresi multivariat (Wilks' Lambda 0,088), lalu provinsi dikelompokkan dengan Linear Discriminant Analysis. Angka harapan hidup, kemiskinan, hunian layak, dan sanitasi layak berpengaruh pada IPM; hanya sanitasi layak yang berpengaruh pada IPG.
-PDF: assets/research/hdi-gdi-multivariate.pdf

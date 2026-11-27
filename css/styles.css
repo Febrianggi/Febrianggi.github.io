@@ -485,6 +485,11 @@ main:focus { outline: none; }
 .feature-results { display: grid; gap: var(--s2); padding: var(--s4); border-radius: var(--r-md); background: var(--surface); border-left: 2px solid var(--accent); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
 .feature .actions { margin-top: var(--s2); }
+/* More Projects: tombol demo di baris atas, GitHub repository kiri bawah, Method notes kanan bawah. */
+.more-foot .actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s4); }
+.more-foot .actions > .btn-ghost { grid-column: 1 / -1; justify-self: start; }
+.more-foot .actions > .text-link { grid-column: 1; justify-self: start; }
+.actions-end { grid-column: 2; }
 
 @media (max-width: 55rem) {
   .feature, .feature:nth-child(even) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "body"; }

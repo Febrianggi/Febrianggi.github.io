@@ -4,7 +4,6 @@
 
 Statistics student at Universitas Padjadjaran · Data analysis with R, Python, and Excel
 
-**English** · [Bahasa Indonesia](README.id.md)
 
 [**febrianggi.github.io**](https://febrianggi.github.io)
 
@@ -55,7 +54,7 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 ## Features
 
 - **Content in `.txt` files**, loaded at runtime with `fetch()` and a small parser. Each section shows a loading skeleton, an error message with a retry button, and an empty state. All text is inserted with `textContent`, never as HTML.
-- **English site, layered content.** Base files live in `content/id/`; `content/en/` holds the English text and overrides matching keys. Any key missing in English falls back to the base file. Setting `BAHASA_DEFAULT: id` in `manifest.txt` shows the Indonesian text.
+- **English only.** All site text lives in `content/en/`, one complete file per section.
 - **Technical skills** are shown in groups as a plain list. They do not link to or filter the projects.
 - **Category filter** in More Projects, built from the `KATEGORI` values. It only appears when the projects use two or more categories.
 - **Project media:** a large screenshot shown whole (no cropping), thumbnails when a project has several images, and a lightbox with zoom and arrow-key navigation. PDFs open in place.
@@ -85,13 +84,13 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 │   └── main.js             # rendering, filters, dialogs, lightbox, carousel, motion
 ├── content/
 │   ├── manifest.txt        # which projects and publications appear, in order
-│   ├── id/                 # Indonesian text (primary, complete)
-│   │   ├── profile.txt  about.txt  education.txt  achievements.txt
-│   │   ├── tools.txt  certificates.txt  contact.txt  ui.txt
-│   │   ├── projects/       # featured projects, one file each
-│   │   ├── more-projects/  # smaller projects (see _template.txt)
-│   │   └── publications/   # one file per publication (see _template.txt)
-│   └── en/                 # English translations (translated keys only)
+│   └── en/                 # all site text
+│       ├── profile.txt  about.txt  education.txt  achievements.txt
+│       ├── tools.txt  certificates.txt  contact.txt  ui.txt
+│       ├── projects/       # featured projects, one file each
+│       ├── more-projects/  # smaller projects (see _template.txt)
+│       ├── publications/   # one file per publication (see _template.txt)
+│       └── research/       # unpublished papers (see _template.txt)
 └── assets/
     ├── personal/  projects/<slug>/  publications/  certificates/  documents/
     ├── contact/   tools/   fonts/   social/
@@ -132,28 +131,27 @@ JUDUL: Next entry (entries are separated by ---)
 - Keys are uppercase and come first on the line.
 - An empty value (for example `LINK_DEMO:`) hides that button or block. No dead buttons are rendered.
 - A project's `TOOLS:` line only fills the tool chips on its card; it does not need to match `tools.txt`.
-- Interface text (buttons, headings, messages) is in `ui.txt`, in both `content/id/` and `content/en/`.
+- Interface text (buttons, headings, messages) is in `content/en/ui.txt`.
 
 ### Hero text
 
-`content/id/profile.txt` (and `content/en/profile.txt` for English) has three optional keys: `EYEBROW` (small line above the name), `HEADLINE` (positioning line), and `INTRO` (one short paragraph).
+`content/en/profile.txt` has three optional keys: `EYEBROW` (small line above the name), `HEADLINE` (positioning line), and `INTRO` (one short paragraph).
 
 ### Skill groups
 
-Each tool in `content/id/tools.txt` has a `GRUP:` value: `komputasi`, `perangkat-statistik`, `analitik`, `pengembangan`, or `produktivitas`. A tool without `GRUP` goes into "Other Tools". Group names are in `ui.txt` (`SKILL_GROUP_...`).
+Each tool in `content/en/tools.txt` has a `GRUP:` value: `komputasi`, `perangkat-statistik`, `analitik`, `pengembangan`, or `produktivitas`. A tool without `GRUP` goes into "Other Tools". Group names are in `ui.txt` (`SKILL_GROUP_...`).
 
 ### Adding a featured project
 
-1. Copy any file in `content/id/projects/` and rename it, for example `new-project.txt`.
+1. Copy any file in `content/en/projects/` and rename it, for example `new-project.txt`.
 2. Put screenshots in `assets/projects/new-project/` (16:10, about 1600×1000 px). List them under `GAMBAR:`; the first is the main image and the rest become thumbnails.
 3. Add `- new-project` under `PROYEK:` in `content/manifest.txt`. The order there is the order on the page, and rows alternate sides automatically.
-4. Add `content/en/projects/new-project.txt` with the English text for the keys shown on the site.
 
 Optional keys: `TUJUAN` (goal), `TEKNIK` (methods), `HASIL` (the first two points appear on the page, all of them in method notes), `KONTRIBUSI`, `LINK_DEMO`, `LABEL_DEMO`, `LINK_REPO`.
 
 ### Adding a smaller project
 
-1. Copy `content/id/more-projects/_template.txt` to a new file, for example `my-analysis.txt`, and fill it in.
+1. Copy `content/en/more-projects/_template.txt` to a new file, for example `my-analysis.txt`, and fill it in.
 2. Optional: add a screenshot in `assets/projects/my-analysis/` and list it under `GAMBAR:` (or `THUMBNAIL:`).
 3. List `- my-analysis` under `PROYEK_LAINNYA:` in `content/manifest.txt`.
 
@@ -161,17 +159,17 @@ Optional keys: `TUJUAN` (goal), `TEKNIK` (methods), `HASIL` (the first two point
 
 ### Adding a publication
 
-Copy `content/id/publications/_template.txt`, fill it in, and list the file name under `PUBLIKASI:` in `content/manifest.txt`. `STATUS: proses` shows "In progress"; anything else shows "Published".
+Copy `content/en/publications/_template.txt`, fill it in, and list the file name under `PUBLIKASI:` in `content/manifest.txt`. `STATUS: proses` shows "In progress"; anything else shows "Published".
 
-Unpublished papers go in More Research: copy `content/id/research/_template.txt`, put the PDF in `assets/research/<slug>.pdf`, set `PDF:` to that path, and list the slug under `RISET_LAINNYA:` in `content/manifest.txt`. `STATUS: belum terbit` shows "Not yet published".
+Unpublished papers go in More Research: copy `content/en/research/_template.txt`, put the PDF in `assets/research/<slug>.pdf`, set `PDF:` to that path, and list the slug under `RISET_LAINNYA:` in `content/manifest.txt`. `STATUS: belum terbit` shows "Not yet published".
 
 ### Photo, CV, and certificates
 
 | Item | Location | Then set |
 |---|---|---|
-| Profile photo (transparent background, square, at least 720 px) | `assets/personal/` | `FOTO:` in `content/id/profile.txt` |
-| CV (PDF) | `assets/documents/` | `CV:` in `content/id/profile.txt`; a Download CV button then replaces Contact me in the hero |
-| Certificate image / PDF | `assets/certificates/` | `GAMBAR:`, `PDF:`, `LINK:` in `content/id/certificates.txt` |
+| Profile photo (transparent background, square, at least 720 px) | `assets/personal/` | `FOTO:` in `content/en/profile.txt` |
+| CV (PDF) | `assets/documents/` | `CV:` in `content/en/profile.txt`; a Download CV button then replaces Contact me in the hero |
+| Certificate image / PDF | `assets/certificates/` | `GAMBAR:`, `PDF:`, `LINK:` in `content/en/certificates.txt` |
 | Social preview (1200×630) | `assets/social/og-image.png` | Referenced in `index.html` |
 
 ## Deployment

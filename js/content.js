@@ -1,4 +1,4 @@
-// Pembaca konten .txt: parser format "KUNCI: nilai" + loader dua bahasa.
+// Pembaca konten .txt: parser format "KUNCI: nilai" + loader.
 //
 // Aturan format (lihat juga README.md):
 //   KUNCI: nilai             -> kunci huruf besar (A-Z, 0-9, _) di awal baris
@@ -53,19 +53,6 @@ function finalize(record) {
   return out;
 }
 
-// Gabungkan versi bahasa lain di atas versi dasar (Indonesia).
-// Entri dicocokkan menurut urutan; kunci yang tidak ada di versi lain memakai versi dasar.
-function merge(base, over) {
-  return base.map((record, i) => {
-    const extra = over[i] || {};
-    const merged = { ...record };
-    for (const [k, v] of Object.entries(extra)) {
-      if (v !== "" && !(Array.isArray(v) && !v.length)) merged[k] = v;
-    }
-    return merged;
-  });
-}
-
 export class ContentError extends Error {
   constructor(file, status) {
     super(`${file} (${status})`);
@@ -87,21 +74,12 @@ async function fetchText(path) {
 
 const cache = new Map();
 
-/** Muat file konten. `file` relatif terhadap content/<bahasa>/, misalnya "about.txt". */
+/** Muat file konten. `file` relatif terhadap content/en/, misalnya "about.txt". */
 export async function load(file, lang = "id", { shared = false } = {}) {
   const id = `${lang}:${shared}:${file}`;
   if (cache.has(id)) return cache.get(id);
 
-  const promise = (async () => {
-    if (shared) return parse(await fetchText(`content/${file}`));
-    const base = parse(await fetchText(`content/id/${file}`));
-    if (lang === "id") return base;
-    try {
-      return merge(base, parse(await fetchText(`content/${lang}/${file}`)));
-    } catch {
-      return base; // terjemahan belum ada: tampilkan versi Indonesia
-    }
-  })();
+  const promise = (async () => parse(await fetchText(shared ? `content/${file}` : `content/${lang}/${file}`)))();
 
   cache.set(id, promise);
   promise.catch(() => cache.delete(id));

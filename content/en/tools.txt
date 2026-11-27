@@ -1,4 +1,83 @@
-# English version of tools.txt.
-# Tool names are the same in both languages, so nothing needs translating.
-# Add NAMA lines here only if a tool needs a different English name
-# (entries must follow the same order as content/id/tools.txt).
+# ============================================================
+# TOOLS / TECHNICAL SKILLS
+# ------------------------------------------------------------
+# Daftar ini hanya ditampilkan; tidak terhubung ke proyek.
+# IKON kosong = ditampilkan inisial.
+# Urutan di file ini = urutan ikon di kartu Technical Skills.
+# GRUP: kelompok ikon. Pilihan: komputasi, perangkat-statistik, analitik,
+#       pengembangan, produktivitas. Kosong = masuk kelompok "lainnya".
+#       Nama kelompok yang tampil diatur di ui.txt (SKILL_GROUP_...).
+#
+# Disembunyikan (ikonnya tetap ada di assets/tools/, tinggal tambahkan lagi blok-nya):
+#   NAMA: PostgreSQL | IKON: assets/tools/postgresql.png
+#   NAMA: SSMS       | IKON: assets/tools/ssms.png
+#   NAMA: Minitab    | IKON: assets/tools/minitab.webp
+# ============================================================
+
+NAMA: R
+GRUP: komputasi
+IKON: assets/tools/r.webp
+---
+NAMA: RStudio
+GRUP: komputasi
+IKON: assets/tools/rstudio.png
+---
+NAMA: Python
+GRUP: komputasi
+IKON: assets/tools/python.webp
+---
+NAMA: SQL
+GRUP: pengembangan
+IKON: assets/tools/sql.webp
+---
+NAMA: PHP
+GRUP: pengembangan
+IKON: 
+---
+NAMA: VS Code
+GRUP: pengembangan
+IKON: assets/tools/vscode.png
+---
+NAMA: Jupyter
+GRUP: komputasi
+IKON: assets/tools/jupyter.webp
+---
+NAMA: Google Colab
+GRUP: komputasi
+IKON: assets/tools/colab.png
+---
+NAMA: Power BI
+GRUP: analitik
+IKON: assets/tools/powerbi.webp
+---
+NAMA: SPSS
+GRUP: perangkat-statistik
+IKON: assets/tools/spss-transparent.png
+---
+NAMA: Winsteps
+GRUP: perangkat-statistik
+IKON: assets/tools/winsteps.png
+---
+NAMA: SmartPLS
+GRUP: perangkat-statistik
+IKON: assets/tools/smartpls.png
+---
+NAMA: Excel
+GRUP: analitik
+IKON: assets/tools/excel.webp
+---
+NAMA: Google Sheets
+GRUP: analitik
+IKON: assets/tools/sheets.png
+---
+NAMA: Word
+GRUP: produktivitas
+IKON: assets/tools/word.webp
+---
+NAMA: PowerPoint
+GRUP: produktivitas
+IKON: assets/tools/ppt.webp
+---
+NAMA: Canva
+GRUP: produktivitas
+IKON: assets/tools/canva.png

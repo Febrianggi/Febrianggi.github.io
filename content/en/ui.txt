@@ -1,4 +1,8 @@
-# English interface text. Keys must match content/id/ui.txt.
+# ============================================================
+# TEKS ANTARMUKA (label tombol, menu, judul bagian, pesan)
+# Ubah teks di kanan titik dua. Jangan ubah nama kunci di kiri.
+# {n}, {total}, {i}, {file}, {tool}, {email} diganti otomatis.
+# ============================================================
 
 SKIP: Skip to main content
 NAV_ABOUT: About
@@ -11,12 +15,10 @@ NAV_CONTACT: Contact
 NAV_MENU: Menu
 LANG_BUTTON: ID
 LANG_LABEL: Tampilkan dalam Bahasa Indonesia
-
 HERO_CTA: Explore my work
 HERO_CONTACT: Contact me
 SCROLL_CUE: Scroll to About
 BACK_TO_TOP: Back to top
-
 ABOUT_TITLE: About & Core Competencies
 ABOUT_ME: About Me
 EDUCATION: Education
@@ -35,7 +37,6 @@ COPY_EMAIL: Copy email
 EMAIL_ME: Email me
 CV: Download CV
 PHOTO_PENDING: Photo coming soon
-
 PROJECTS_TITLE: Selected Projects
 PROJECTS_LEAD: Case studies in statistical analysis, dashboards, and data-driven applications.
 MORE_TITLE: More Projects
@@ -47,8 +48,6 @@ RESEARCH_TITLE: More Research
 RESEARCH_LEAD: Research papers that have not been published yet. Each one can be read as a PDF.
 ACHIEVEMENTS_TITLE: Achievements & Certificates
 CERTIFICATES_TITLE: Certificates
-
-
 PROJECT_DETAIL: Method notes
 PROJECT_REPO: GitHub repository
 PROJECT_DEMO: Open dashboard
@@ -65,7 +64,6 @@ PROJECT_PENDING: This part has not been written yet.
 IMAGE_PENDING: Screenshot coming soon
 IMAGE_ZOOM: Enlarge image
 IMAGE_SHOW: Show image {i}
-
 PUB_READ: Read the article
 PUB_BOOK: View the book
 PUB_PUBLISHED: Published
@@ -73,7 +71,6 @@ PUB_IN_PROGRESS: In progress
 PUB_UNPUBLISHED: Not yet published
 PUB_PDF_PREVIEW: Read the paper
 PUB_PDF_OPEN: Open PDF in a new tab
-
 CERT_VIEW: View certificate
 CERT_PDF: Preview PDF
 CERT_PREV: Previous certificate
@@ -81,23 +78,18 @@ CERT_NEXT: Next certificate
 CERT_COUNTER: {i} of {n}
 CERT_PENDING: Certificate image coming soon
 CERT_PICK: Show certificate {i}
-
-
 CONTACT_TITLE: Let's work with data that matters.
 TOAST_COPIED: Email copied!
 TOAST_COPY_FAIL: Could not copy automatically. Email: {email}
-
 CLOSE: Close
 PREV: Previous
 NEXT: Next
 ZOOM_IN: Zoom in
 ZOOM_OUT: Zoom out
-
 LOADING: Loading content
 ERROR: Could not load content ({file}).
 RETRY: Try again
 EMPTY: Nothing here yet.
-
 LICENSES: Licenses:
 LICENSE_MDPI: Sustainability article page · CC BY 4.0, © 2026 the authors
 FOOTER: Built with HTML, CSS, and JavaScript. Hosted on GitHub Pages.

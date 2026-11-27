@@ -1,9 +1,25 @@
-# English version. Same order as content/id/achievements.txt.
+# ============================================================
+# PRESTASI
+# ------------------------------------------------------------
+# Satu prestasi per blok, pisahkan dengan ---
+# LINK: tautan bukti. "#cert:<nama file sertifikat>" membuka sertifikat itu
+#       dan menggeser carousel Certificates ke sana.
+# ============================================================
 
 JUDUL: 1st Place, Most Outstanding Student (Mapres), Statistics Class of 2024
 PENYELENGGARA: Statistics Study Program, Universitas Padjadjaran
+TAHUN: 2026
+KETERANGAN: 
+LINK: #cert:mapres-statistika-2024
 ---
 JUDUL: 1st Place, Statistics Olympiad RASIO 10.0
+PENYELENGGARA: Padjadjaran Statistics Olympiad
+TAHUN: 2026
 KETERANGAN: Final round: a multilevel analysis of factors behind students' mathematics achievement, with team Astral Express.
+LINK: #cert:rasio-juara-1
 ---
 JUDUL: Best Presentation, Statistics Olympiad RASIO 10.0
+PENYELENGGARA: Padjadjaran Statistics Olympiad
+TAHUN: 2026
+KETERANGAN: 
+LINK: #cert:rasio-best-presentation

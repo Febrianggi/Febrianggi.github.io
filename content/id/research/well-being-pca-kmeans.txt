@@ -1,6 +1,0 @@
-JUDUL: Analisis Well-Being Global dengan Reduksi Dimensi dan Clustering
-JENIS: Naskah penelitian
-STATUS: belum terbit
-PENULIS: Rahiyang Raja Niskala Prabasmoro, Febrianggi Caesar Immanuel, Intan Maharani, Gregorius Adiyatma Pradana
-RINGKASAN: Profil kesejahteraan 147 negara dari World Happiness Report 2025 diringkas dengan PCA, lalu dikelompokkan dengan K-Means. Tiga komponen utama menjelaskan 88,17% keragaman, dan dua klaster (67 dan 78 negara) memisahkan negara berkembang dari negara dengan kesejahteraan lebih tinggi.
-PDF: assets/research/well-being-pca-kmeans.pdf

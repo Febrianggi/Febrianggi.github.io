@@ -1,6 +1,18 @@
 JUDUL: Forecasting Jakarta Air Temperature with SSA
+TAHUN: 2026
 RINGKASAN: Singular Spectrum Analysis of Jakarta's monthly air temperature from July 2013 to June 2023 (120 months), with a 12-month forecast. Out-of-sample accuracy over 24 months: MAPE 3.33%.
 TEKNIK: Singular Spectrum Analysis (L = 48), Linear Recurrent Formula
+TOOLS: R, JavaScript
 GAMBAR:
 - assets/projects/ssa-jakarta-temperature/1.webp | Jakarta air temperature SSA dashboard: summary cards with MAPE and parameters, a chart of actual data, reconstruction, and the 12-month forecast, and the key findings
+LINK_REPO: https://github.com/gregopradana-ship-it/SSAUdaraJakarta
+LINK_DEMO: https://gregopradana-ship-it.github.io/SSAUdaraJakarta/
 LABEL_DEMO: Open dashboard
+METODE: Monthly air temperature in Jakarta from July 2013 to June 2023 (120 months) is split into 96 in-sample and 24 out-of-sample months. The in-sample series is embedded into a trajectory (Hankel) matrix with window L = 48 and decomposed with SVD.
+
+Components are grouped into a trend (component 1) and three seasonal pairs (2–3, 4–5, 6–7), checked with W-correlation, reconstructed by diagonal averaging, and forecast 12 months ahead with the Linear Recurrent Formula. Computed in R with the Rssa package.
+HASIL:
+- Out-of-sample accuracy over 24 months: MAPE 3.33%, MAD 0.888 °C, MSE 1.251.
+- The trend explains 99.95% of the variance; the largest W-correlation between groups is 0.046.
+- The July 2023 to June 2024 forecast lies between 26.20 and 27.54 °C, peaking in September 2023.
+- 21 of 24 out-of-sample residuals are negative, so the forecast tends to sit above the actual data.

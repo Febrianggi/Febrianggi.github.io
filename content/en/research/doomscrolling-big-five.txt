@@ -1,2 +1,6 @@
+JUDUL: Doomscrolling among Gen Z Students: The Role of the Big Five Personality Traits, Fear of Missing Out, and Social Media Use
 JENIS: Research manuscript
+STATUS: belum terbit
+PENULIS: Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel
 RINGKASAN: A survey of Universitas Padjadjaran students tests how the Big Five (BFI-10), FOMO, social media time, and demographics relate to doomscrolling. The regression model is not significant (p = 0.134, R² = 0.088), suggesting doomscrolling depends more on situational factors than on personality.
+PDF: assets/research/doomscrolling-big-five.pdf

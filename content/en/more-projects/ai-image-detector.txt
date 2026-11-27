@@ -1,5 +1,14 @@
+JUDUL: AI Image Detector
+TAHUN: 2026
 RINGKASAN: A web app that guesses whether an image is a real photo or AI-generated. An EfficientNetV2-B0 model runs in the browser with TensorFlow.js, so images never leave the device.
 TEKNIK: Image classification, EfficientNetV2-B0 transfer learning
+TOOLS: Python, TensorFlow, JavaScript
 GAMBAR:
 - assets/projects/ai-image-detector/1.webp | AI Image Detector page: the headline Real photo or AI-generated? and the Choose an image panel showing Model ready
+LINK_REPO: https://github.com/rayyanif/ai-image-detector
+LINK_DEMO: https://rayyanif.github.io/ai-image-detector/index.html
 LABEL_DEMO: Try the app
+METODE: A fine-tuned EfficientNetV2-B0 classifier with 320 × 320 input and one sigmoid output (the probability that an image is AI-generated). The model is converted to TensorFlow.js, so predictions run in the visitor's browser and images are never sent to a server.
+HASIL:
+- The app shows the prediction and the probability of each class for the chosen image.
+- A small diagnostic test showed the model tends to label flat graphic designs and some real photos as AI-generated, so results should be read with care.

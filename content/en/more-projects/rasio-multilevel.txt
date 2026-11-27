@@ -1,26 +1,19 @@
+# PROYEK: Dashboard analisis multilevel, babak final RASIO 10.0
+# TODO: isi TOOLS (software yang dipakai untuk model dan dashboard) agar proyek ini ikut terfilter.
+
 JUDUL: Multilevel Analysis Dashboard on RASIO 10.0
 SUBJUDUL: Factors behind students' mathematics achievement, RASIO 10.0 final round
+TAHUN: 2026
+RINGKASAN: The dashboard from the final round of the Padjadjaran Statistics Olympiad (RASIO). The question: is the variation in students' math scores mostly down to the students themselves, or also to the school they attend?
+METODE: The organizers' survey data cover 900 students drawn from 30 schools (30 students per school), so the data are hierarchical: students nested in schools. Students in the same school tend to score alike, so they cannot be treated as independent observations.
 
-RINGKASAN: The dashboard from the final round of the Padjadjaran Statistics Olympiad
-(RASIO). The question: is the variation in students' math scores mostly down to the
-students themselves, or also to the school they attend?
-
-METODE: The organizers' survey data cover 900 students drawn from 30 schools
-(30 students per school), so the data are hierarchical: students nested in schools.
-Students in the same school tend to score alike, so they cannot be treated as
-independent observations.
-
-Linear Mixed Models were therefore built step by step from M1 to M4: variance
-decomposition, then student traits (prior score, socioeconomic status, study hours),
-school traits (facility quality, teacher experience), and a study-hours slope allowed
-to vary across schools, followed by model diagnostics.
-
+Linear Mixed Models were therefore built step by step from M1 to M4: variance decomposition, then student traits (prior score, socioeconomic status, study hours), school traits (facility quality, teacher experience), and a study-hours slope allowed to vary across schools, followed by model diagnostics.
 HASIL:
 - 1st Place and Best Presentation in the RASIO 10.0 final round.
-
 KONTRIBUSI: Built together with Gregorius Adiyatma Pradana as team Astral Express.
-
+TEKNIK: Linear Mixed Models (M1 to M4), variance decomposition, random slope
+TOOLS: Google Colab
 GAMBAR:
 - assets/projects/rasio-multilevel/1.webp | Background page of the RASIO multilevel dashboard: problem context and survey design
-
-TEKNIK: Linear Mixed Models (M1 to M4), variance decomposition, random slope
+LINK_REPO: https://github.com/Febrianggi/final-round-RASIO
+LINK_DEMO: https://febrianggi.github.io/final-round-RASIO/

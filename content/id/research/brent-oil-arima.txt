@@ -1,6 +1,0 @@
-JUDUL: Peramalan Harga Minyak Brent Crude dengan Metode ARIMA
-JENIS: Naskah penelitian
-STATUS: belum terbit
-PENULIS: Febrianggi Caesar Immanuel, Azmi Syafiq Ismail, Defi Yusti Faidah
-RINGKASAN: Harga bulanan minyak mentah Brent dari Mei 1987 sampai Mei 2026 (468 observasi, data EIA) dimodelkan dengan pendekatan Box-Jenkins. Setelah transformasi Box-Cox dan differencing orde satu, ARIMA(1,1,2) terpilih dari 25 kandidat dan dipakai untuk meramal 6 bulan ke depan.
-PDF: assets/research/brent-oil-arima.pdf

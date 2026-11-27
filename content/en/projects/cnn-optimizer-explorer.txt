@@ -1,24 +1,23 @@
+# ============================================================
+# PROYEK: CNN Optimizer Explorer
+# Kunci sama dengan currency-control-chart.txt.
+# ============================================================
+
+JUDUL: CNN Optimizer Explorer
 SUBJUDUL: An interactive dashboard of how a small CNN reads an image, layer by layer
-
-RINGKASAN: A web page that opens up a small convolutional neural network and shows
-what it does with an image, layer by layer. Visitors can switch between datasets
-(CIFAR-10 and Fashion-MNIST) and eight optimizers, upload their own picture, and see
-where the model gets things right and wrong. The CNN runs in the browser.
-
-METODE: The MLP and CNN were trained with eight optimizers from identical starting
-weights (10 epochs, batch 128, seed 42), so differences come from the optimizer. A
-second part compares the MLP, the CNN, and an ImageNet-pretrained EfficientNetV2B0
-under one controlled protocol: a fixed split, paired seeds, and checkpoints chosen on
-validation macro-F1. That gives 19 models per dataset, each tested on 10,000 test images.
-
+TAHUN: 2026
+RINGKASAN: A web page that opens up a small convolutional neural network and shows what it does with an image, layer by layer. Visitors can switch between datasets (CIFAR-10 and Fashion-MNIST) and eight optimizers, upload their own picture, and see where the model gets things right and wrong. The CNN runs in the browser.
+METODE: The MLP and CNN were trained with eight optimizers from identical starting weights (10 epochs, batch 128, seed 42), so differences come from the optimizer. A second part compares the MLP, the CNN, and an ImageNet-pretrained EfficientNetV2B0 under one controlled protocol: a fixed split, paired seeds, and checkpoints chosen on validation macro-F1. That gives 19 models per dataset, each tested on 10,000 test images.
 HASIL:
 - Convolution matters most on harder color images: the CNN beats the MLP by 20.21 percentage points on CIFAR-10 and 3.23 points on Fashion-MNIST.
 - EfficientNetV2B0 fine-tuned on 3,000 images reaches 90.51% on CIFAR-10, far ahead of the small CNN trained on 45,000 images (69.42 ± 1.19%).
 - The fine-tuning optimizer barely matters: Adam 90.51%, AdamW 90.51%, and Nadam 89.98%.
-
+KONTRIBUSI: 
 TEKNIK: CNN, MLP, EfficientNetV2B0 transfer learning, comparison of 8 optimizers
-
+TOOLS: Python, TensorFlow, Keras, JavaScript
 GAMBAR:
 - assets/projects/cnn-optimizer-explorer/1.webp | The Accuracy section of CNN Explorer: dataset, model, and optimizer pickers with the test accuracy ranking of 19 CIFAR-10 models
 - assets/projects/cnn-optimizer-explorer/2.webp | The Network flow section: a truck image passing through conv1, max_pool1, conv2, max_pool2, and dense layers to the class probabilities
 - assets/projects/cnn-optimizer-explorer/3.webp | The Model details section for CNN · Adam: accuracy and loss curves, per-class accuracy, and the confusion matrix
+LINK_REPO: https://github.com/Febrianggi/CNN-Implementer
+LINK_DEMO: https://febrianggi.github.io/CNN-Implementer/
