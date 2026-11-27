@@ -285,11 +285,6 @@ main:focus { outline: none; }
 .section { padding-top: var(--section-gap); }
 .hero + .section { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
 .section-head { display: grid; gap: var(--s3); margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem); max-width: 48rem; }
-.section-index {
-  display: inline-flex; align-items: center; gap: var(--s3);
-  font-size: var(--fs-meta); font-weight: 700; color: var(--accent); letter-spacing: 0.12em; font-variant-numeric: tabular-nums;
-}
-.section-index::after { content: ""; width: 2.5rem; height: 1px; background: var(--accent-line); }
 .section-title { font-size: var(--fs-section); font-weight: 800; }
 .section-lead { color: var(--text-2); max-width: 58ch; }
 
@@ -737,7 +732,6 @@ main:focus { outline: none; }
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(40rem 18rem at 50% 0%, rgba(86, 198, 207, 0.14), transparent 70%);
 }
-.contact-card .section-index::before { content: ""; width: 2.5rem; height: 1px; background: var(--accent-line); }
 .contact-title { font-size: var(--fs-section); font-weight: 800; max-width: 20ch; }
 .contact-card [data-slot="contact"] { display: grid; justify-items: center; gap: var(--s5); width: 100%; }
 .contact-lead { color: var(--text-2); max-width: 52ch; }

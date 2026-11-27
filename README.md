@@ -29,7 +29,7 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 |---|---|---|
 | Background | `#101517` | Page |
 | Surface / elevated | `#182124` / `#1A292D` | Panels, cards, dialogs |
-| Accent / hover | `#56C6CF` / `#79DCE3` | Section numbers, links, active states, primary buttons |
+| Accent / hover | `#56C6CF` / `#79DCE3` | Links, active states, primary buttons |
 | Accent tint | `rgba(86,198,207,0.12)` | Selected filters, badges |
 | Text / secondary / muted | `#ECF9FA` / `#B4C5C9` / `#95A9AE` | Body copy and metadata |
 | Border | `rgba(236,249,250,0.10)` | Separators |

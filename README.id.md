@@ -29,7 +29,7 @@ Tata letak editorial gelap dengan aksen ilmiah. Token warnanya ada di bagian ata
 |---|---|---|
 | Latar | `#101517` | Halaman |
 | Permukaan / terangkat | `#182124` / `#1A292D` | Panel, kartu, dialog |
-| Aksen / hover | `#56C6CF` / `#79DCE3` | Nomor bagian, tautan, status aktif, tombol utama |
+| Aksen / hover | `#56C6CF` / `#79DCE3` | Tautan, status aktif, tombol utama |
 | Aksen tipis | `rgba(86,198,207,0.12)` | Filter terpilih, lencana |
 | Teks / sekunder / redup | `#ECF9FA` / `#B4C5C9` / `#95A9AE` | Isi teks dan metadata |
 | Garis | `rgba(236,249,250,0.10)` | Pemisah |
