@@ -487,7 +487,7 @@ function renderMore(el, { more }) {
 /* ------------------------------------------------------------------
    Riset & publikasi: daftar bernomor
 ------------------------------------------------------------------- */
-function renderPublications(el, pubs) {
+function renderPublications(el, pubs, wrap = pubs.length) {
   if (!pubs.length) return el.replaceChildren(emptyBox());
   const me = norm((state.profile.NAMA || "Febrianggi").split(" ")[0]);
   el.replaceChildren(h("ol", { class: "pub-items" }, pubs.map((pub, index) => {
@@ -499,7 +499,7 @@ function renderPublications(el, pubs) {
     const authors = splitList(pub.PENULIS).map((name, i, list) => [
       norm(name).includes(me) ? h("strong", { text: name }) : name, i < list.length - 1 ? ", " : ""]);
     return h("li", { class: `pub reveal${pub.SAMPUL ? " pub-with-cover" : ""}` },
-      h("p", { class: "pub-num", "aria-hidden": "true", text: pad2(index + 1) }),
+      h("p", { class: "pub-num", "aria-hidden": "true", text: pad2((index % wrap) + 1) }),
       h("article", { class: "pub-main", "aria-labelledby": `pub-${pub.slug}` },
         h("p", { class: "pub-meta" },
           h("span", { class: `status ${published ? "is-published" : "is-progress"}`, text: t(published ? "PUB_PUBLISHED" : status === "proses" ? "PUB_IN_PROGRESS" : "PUB_UNPUBLISHED") }),
@@ -518,6 +518,63 @@ function renderPublications(el, pubs) {
         onclick: e => openLightbox([{ type: "image", src: pub.SAMPUL, alt: pub.SAMPUL_ALT || pub.JUDUL }], 0, e.currentTarget),
       }, h("img", { src: pub.SAMPUL, alt: pub.SAMPUL_ALT || pub.JUDUL, loading: "lazy", width: 700, height: 990 })));
   })));
+}
+
+/* More Research: deretan kartu yang terus bergeser ke kiri, bisa digeser sendiri. */
+function renderResearch(el, pubs) {
+  const n = pubs.length;
+  const loop = n > 1 && !reducedMotion();
+  renderPublications(el, loop ? [...pubs, ...pubs.map(p => ({ ...p, slug: `${p.slug}-copy` }))] : pubs, n || 1);
+  const list = $(".pub-items", el);
+  if (!list || !loop) return;
+  // salinan hanya untuk putaran tanpa ujung: disembunyikan dari pembaca layar dan tombol Tab
+  for (const li of [...list.children].slice(n)) {
+    li.setAttribute("aria-hidden", "true");
+    for (const x of $$("a, button", li)) x.tabIndex = -1;
+  }
+  autoScroll(list, n);
+}
+
+function autoScroll(list, n) {
+  const SPEED = 32; // px per detik
+  let pos = 0, last = 0, hold = 0, drag = null, visible = false;
+  // Selalu bergerak; hanya berhenti sebentar saat pengunjung sendiri menggeser.
+  const pause = () => { hold = performance.now() + 1200; };
+  const loopWidth = () => list.children[n].offsetLeft - list.children[0].offsetLeft;
+
+  for (const type of ["wheel", "touchstart", "touchmove"]) list.addEventListener(type, pause, { passive: true });
+
+  // geser dengan mouse (sentuh dan trackpad sudah bisa bawaan browser)
+  list.addEventListener("pointerdown", e => {
+    pause();
+    if (e.pointerType === "mouse" && e.button === 0) drag = { x: e.clientX, left: list.scrollLeft, moved: false };
+  });
+  addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) drag.moved = true;
+    if (drag.moved) { list.scrollLeft = drag.left - dx; list.classList.add("is-dragging"); pause(); }
+  });
+  addEventListener("pointerup", () => {
+    if (drag?.moved) list.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
+    drag = null;
+    list.classList.remove("is-dragging");
+  });
+
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(list);
+
+  const step = now => {
+    const dt = Math.min(now - (last || now), 64) / 1000;
+    last = now;
+    const w = loopWidth();
+    if (!visible || drag || now < hold || document.hidden) pos = list.scrollLeft;
+    else pos += SPEED * dt;
+    if (w > 0 && pos >= w) pos -= w;
+    if (w > 0 && pos < 0) pos += w;
+    if (Math.abs(list.scrollLeft - pos) >= 0.5) list.scrollLeft = pos;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 /* ------------------------------------------------------------------
@@ -554,11 +611,11 @@ function renderCertificates(el, certs) {
       if (e.key === "ArrowRight") { e.preventDefault(); selectCert(state.certIndex + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); selectCert(state.certIndex - 1); }
     },
-  }, h("div", { class: "cert-stage" }, cards),
+  }, h("div", { class: "cert-stage" }, cards,
+    multiple && h("button", { class: "icon-btn cert-arrow cert-prev", type: "button", "aria-label": t("CERT_PREV"), onclick: () => selectCert(state.certIndex - 1) }, svgIcon("M15 5l-7 7 7 7")),
+    multiple && h("button", { class: "icon-btn cert-arrow cert-next", type: "button", "aria-label": t("CERT_NEXT"), onclick: () => selectCert(state.certIndex + 1) }, svgIcon("M9 5l7 7-7 7"))),
   multiple && h("div", { class: "cert-controls" },
-    h("button", { class: "icon-btn", type: "button", "aria-label": t("CERT_PREV"), onclick: () => selectCert(state.certIndex - 1) }, svgIcon("M15 5l-7 7 7 7")),
-    h("span", { class: "cert-count", "aria-live": "polite" }),
-    h("button", { class: "icon-btn", type: "button", "aria-label": t("CERT_NEXT"), onclick: () => selectCert(state.certIndex + 1) }, svgIcon("M9 5l7 7-7 7"))),
+    h("span", { class: "cert-count", "aria-live": "polite" })),
   multiple && h("div", { class: "cert-dots" }, certs.map((_, i) =>
     h("button", { type: "button", class: "dot", "aria-label": t("CERT_PICK", { i: i + 1 }), onclick: () => selectCert(i) }))));
 
@@ -635,7 +692,7 @@ async function renderAllContent() {
     fill("more", loadProjects, renderMore),
     fill("tools", () => all("tools.txt"), renderTools),
     fill("publications", () => loadList("PUBLIKASI", "publications"), renderPublications),
-    fill("research", () => loadList("RISET_LAINNYA", "research"), renderPublications),
+    fill("research", () => loadList("RISET_LAINNYA", "research"), renderResearch),
     fill("certificates", () => all("certificates.txt"), renderCertificates),
     fill("contact", () => first("contact.txt"), renderContact),
   ]);
@@ -843,9 +900,10 @@ function setupReveal() {
   if (reducedMotion() || !("IntersectionObserver" in window)) return;
   revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-in");
-      revealObserver.unobserve(entry.target);
+      // Muncul tiap kali masuk dari bawah (scroll ke bawah). Kalau elemen keluar lewat
+      // bawah layar (scroll ke atas), status di-reset supaya animasinya diputar lagi.
+      if (entry.isIntersecting) entry.target.classList.add("is-in");
+      else if (entry.boundingClientRect.top > 0) entry.target.classList.remove("is-in");
     }
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
   document.documentElement.classList.add("reveal-ready");

@@ -468,21 +468,21 @@ main:focus { outline: none; }
 /* ---------------------------------------------------------------------
    Proyek unggulan: studi kasus editorial, gambar selang-seling
 --------------------------------------------------------------------- */
-.feature-list { display: grid; gap: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+.feature-list { display: grid; gap: clamp(2.5rem, 2rem + 2.5vw, 4rem); }
 .feature {
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   grid-template-areas: "media body";
   gap: clamp(1.75rem, 1rem + 3vw, 4rem); align-items: center;
 }
 /* DOM selalu: media lalu teks. Urutan visual dibalik untuk baris genap di layar lebar. */
-.feature:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "body media"; }
+.feature:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); grid-template-areas: "body media"; }
 .feature[hidden] { display: none; }
 .feature-media { grid-area: media; min-width: 0; }
-.feature-body { grid-area: body; display: grid; gap: var(--s4); align-content: start; min-width: 0; }
+.feature-body { grid-area: body; display: grid; gap: var(--s3); align-content: start; min-width: 0; }
 .feature-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); font-size: var(--fs-small); color: var(--text-2); font-weight: 500; }
 .feature-num { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; padding-right: var(--s3); border-right: 1px solid var(--line-strong); }
-.feature-title { font-size: var(--fs-project); font-weight: 800; }
-.feature-desc { color: var(--text-2); max-width: 60ch; }
+.feature-title { font-size: var(--fs-card); font-weight: 700; line-height: 1.35; }
+.feature-desc { color: var(--text-2); font-size: 0.95rem; max-width: 72ch; }
 .meta-list { display: grid; border-top: 1px solid var(--line); }
 .meta-list > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
 .meta-list dt { color: var(--muted); font-weight: 600; font-size: var(--fs-small); padding-top: 0.1rem; }
@@ -642,14 +642,14 @@ main:focus { outline: none; }
 /* More Research: kartu berjajar ke samping, digeser horizontal. */
 [data-slot="research"] .pub-items {
   grid-auto-flow: column; grid-auto-columns: minmax(17rem, 22rem); gap: var(--s4);
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; cursor: grab;
   border-top: 0; padding-bottom: var(--s3);
 }
 [data-slot="research"] .pub {
   grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--s3);
   padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
-  scroll-snap-align: start;
 }
+[data-slot="research"] .pub-items.is-dragging { cursor: grabbing; user-select: none; }
 [data-slot="research"] .pub-num { font-size: 1rem; }
 [data-slot="research"] .pub-main { grid-template-rows: auto auto auto 1fr auto; }
 [data-slot="research"] .pub-main h3 { font-size: 1.05rem; }
@@ -696,6 +696,21 @@ main:focus { outline: none; }
 .cert-seal { width: 3.25rem; height: 3.25rem; border: 1px dashed var(--accent-line); border-radius: 50%; }
 .cert-info { padding: var(--s4) var(--s5) var(--s5); display: grid; gap: var(--s2); }
 .cert-info h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+/* Panah di tengah sisi kiri/kanan sertifikat yang aktif (tinggi gambar = lebar kartu / 1.414). */
+.cert-arrow {
+  --card: min(30rem, 82%);
+  grid-area: 1 / 1; z-index: 3; align-self: start; justify-self: center;
+  margin-top: calc(var(--card) / 1.414 / 2 - 22px);
+  border-radius: 50%; background: rgba(24, 33, 36, 0.9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.cert-prev { transform: translateX(calc(-1 * (min(15rem, 41cqw) + 34px))); }
+.cert-next { transform: translateX(calc(min(15rem, 41cqw) + 34px)); }
+.cert-stage { container-type: inline-size; }
+@media (max-width: 34rem) {
+  .cert-arrow { --card: 88%; }
+  .cert-prev { transform: translateX(calc(-44cqw + 12px)); }
+  .cert-next { transform: translateX(calc(44cqw - 12px)); }
+}
 .cert-controls { display: flex; align-items: center; justify-content: center; gap: var(--s4); margin-top: var(--s2); }
 .cert-count { min-width: 5rem; text-align: center; font-size: var(--fs-small); color: var(--text-2); font-variant-numeric: tabular-nums; }
 .cert-dots { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
