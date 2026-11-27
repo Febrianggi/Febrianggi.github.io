@@ -55,7 +55,6 @@ const state = {
   ui: {},
   profile: {},
   contact: {},
-  filter: null,
   category: null,
   certIndex: 0,
 };
@@ -242,24 +241,14 @@ function renderAchievements(el, entries) {
 }
 
 /* ------------------------------------------------------------------
-   Technical skills (berkelompok) + filter proyek
+   Technical skills (berkelompok)
 ------------------------------------------------------------------- */
-function countTools(projects) {
-  const counts = new Map();
-  for (const project of projects) {
-    if (project.error) continue;
-    for (const tool of new Set(splitList(project.TOOLS).map(norm))) counts.set(tool, (counts.get(tool) || 0) + 1);
-  }
-  return counts;
-}
-
 const GROUP_ORDER = ["komputasi", "perangkat-statistik", "analitik", "pengembangan", "produktivitas", "lainnya"];
 const groupLabel = key => t(`SKILL_GROUP_${key.toUpperCase().replace(/-/g, "_")}`, {}, key);
 
-function renderTools(el, { tools, projects, more }) {
+function renderTools(el, tools) {
   const list = tools.filter(tool => tool.NAMA);
   if (!list.length) return el.replaceChildren(emptyBox());
-  const counts = countTools([...projects, ...more]);
 
   const groups = new Map();
   for (const tool of list) {
@@ -272,67 +261,28 @@ function renderTools(el, { tools, projects, more }) {
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
   });
 
-  const item = tool => {
-    const n = counts.get(norm(tool.NAMA)) || 0;
-    const icon = tool.IKON
+  const item = tool => h("li", {}, h("div", { class: "tech-item" },
+    h("span", { class: "tech-icon" }, tool.IKON
       ? h("img", { src: tool.IKON, alt: "", width: 28, height: 28, loading: "lazy" })
-      : h("span", { class: "monogram", "aria-hidden": "true", text: tool.NAMA.slice(0, 3) });
-    const inner = [h("span", { class: "tech-icon" }, icon), h("span", { class: "tech-name", text: tool.NAMA }),
-      n > 0 && h("span", { class: "tech-count", "aria-hidden": "true", text: n })];
-    const countLabel = n === 1 ? t("TOOLS_COUNT_ONE") : t("TOOLS_COUNT", { n });
-    return h("li", {}, n > 0
-      ? h("button", { class: "tech-item is-used", type: "button", dataset: { tool: norm(tool.NAMA) }, "aria-label": `${tool.NAMA}, ${countLabel}`, "aria-pressed": "false", onclick: () => toggleFilter(tool.NAMA) }, inner)
-      : h("div", { class: "tech-item" }, inner));
-  };
+      : h("span", { class: "monogram", "aria-hidden": "true", text: tool.NAMA.slice(0, 3) })),
+    h("span", { class: "tech-name", text: tool.NAMA })));
 
-  el.replaceChildren(h("div", { class: "skill-groups", role: "group", "aria-label": t("SKILLS_FILTER_LABEL") }, keys.map(key =>
+  el.replaceChildren(h("div", { class: "skill-groups" }, keys.map(key =>
     h("div", { class: "skill-group" },
       h("p", { class: "skill-group-title", text: groupLabel(key) }),
       h("ul", { class: "tech-grid" }, groups.get(key).map(item))))));
-  applyFilter();
 }
 
-function toggleFilter(name) {
-  const same = state.filter && norm(state.filter) === norm(name);
-  state.filter = same ? null : name;
-  applyFilter();
-  if (!same) $("#projects").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-}
-
+/* Filter kategori untuk "Proyek lainnya". */
 function applyFilter() {
-  const key = state.filter ? norm(state.filter) : null;
   const cat = state.category;
-  const items = $$("[data-project-tools]");
-  let shown = 0;
-  for (const item of items) {
-    const toolMatch = !key || item.dataset.projectTools.split("|").includes(key);
-    const catMatch = !cat || !item.dataset.category || item.dataset.category === cat;
-    const match = toolMatch && catMatch;
+  for (const item of $$("[data-category]")) {
+    const match = !cat || item.dataset.category === cat;
     const wasHidden = item.hidden;
     item.hidden = !match;
-    if (match) {
-      shown++;
-      if (wasHidden && !reducedMotion()) { item.classList.remove("is-filtered-in"); void item.offsetWidth; item.classList.add("is-filtered-in"); }
-    }
-    for (const chip of $$("[data-chip]", item)) chip.classList.toggle("is-match", Boolean(key) && chip.dataset.chip === key);
+    if (match && wasHidden && !reducedMotion()) { item.classList.remove("is-filtered-in"); void item.offsetWidth; item.classList.add("is-filtered-in"); }
   }
-  for (const button of $$(".tech-item[data-tool]")) button.setAttribute("aria-pressed", String(button.dataset.tool === key));
   for (const button of $$("[data-category-filter]")) button.setAttribute("aria-pressed", String((button.dataset.categoryFilter || null) === (cat || null)));
-
-  const status = $("#filter-status");
-  status.hidden = !key;
-  const toolItems = items.filter(i => !i.dataset.category || !cat || i.dataset.category === cat);
-  $("#filter-text").textContent = key ? t("FILTER_STATUS_TOOL", { n: shown, total: toolItems.length, tool: state.filter }) : "";
-  for (const slot of ["projects", "more"]) {
-    const el = slotEl(slot);
-    const own = $$("[data-project-tools]", el);
-    const visible = own.some(item => !item.hidden);
-    let empty = $(".filter-empty", el);
-    if ((key || cat) && !visible && own.length) {
-      if (!empty) el.append(empty = h("p", { class: "state state-empty filter-empty" }));
-      empty.textContent = t("FILTER_EMPTY");
-    } else empty?.remove();
-  }
 }
 
 /* ------------------------------------------------------------------
@@ -407,12 +357,12 @@ function stepLightbox(delta) {
    Proyek unggulan: studi kasus editorial
 ------------------------------------------------------------------- */
 async function loadProjects() {
-  const [tools, projects, more] = await Promise.all([all("tools.txt"), loadList("PROYEK", "projects"), loadList("PROYEK_LAINNYA", "more-projects")]);
-  return { tools, projects, more };
+  const [projects, more] = await Promise.all([loadList("PROYEK", "projects"), loadList("PROYEK_LAINNYA", "more-projects")]);
+  return { projects, more };
 }
 
 const toolChips = tools => tools.length > 0 &&
-  h("ul", { class: "chips" }, tools.map(tool => h("li", { dataset: { chip: norm(tool) }, text: tool })));
+  h("ul", { class: "chips" }, tools.map(tool => h("li", { text: tool })));
 
 function projectActions(project, { detail = true } = {}) {
   return h("div", { class: "actions" },
@@ -424,7 +374,7 @@ function projectActions(project, { detail = true } = {}) {
 
 function featureRow(project, index) {
   if (project.error) {
-    return h("article", { class: "feature", dataset: { projectTools: "" } }, errorBox(project.error, () => renderAllContent()));
+    return h("article", { class: "feature" }, errorBox(project.error, () => renderAllContent()));
   }
   const tools = splitList(project.TOOLS);
   const results = listOf(project.HASIL);
@@ -433,7 +383,7 @@ function featureRow(project, index) {
     project.TEKNIK && [t("PROJECT_TECHNIQUE"), project.TEKNIK],
   ].filter(Boolean);
 
-  return h("article", { class: "feature reveal", dataset: { projectTools: tools.map(norm).join("|") }, "aria-labelledby": `p-${project.slug}` },
+  return h("article", { class: "feature reveal", "aria-labelledby": `p-${project.slug}` },
     h("div", { class: "feature-media" }, mediaGallery(parseImages(project.GAMBAR))),
     h("div", { class: "feature-body" },
       h("p", { class: "feature-kicker" },
@@ -452,7 +402,6 @@ function featureRow(project, index) {
 
 function renderProjects(el, { projects }) {
   el.replaceChildren(...(projects.length ? projects.map(featureRow) : [emptyBox()]));
-  applyFilter();
 }
 
 function openProject(project, trigger) {
@@ -482,12 +431,12 @@ function openProject(project, trigger) {
    Proyek lainnya: galeri kartu + filter kategori
 ------------------------------------------------------------------- */
 function moreCard(project) {
-  if (project.error) return h("article", { class: "more-card", dataset: { projectTools: "" } }, errorBox(project.error, () => renderAllContent()));
+  if (project.error) return h("article", { class: "more-card" }, errorBox(project.error, () => renderAllContent()));
   const tools = splitList(project.TOOLS);
   const images = parseImages(project.THUMBNAIL || project.GAMBAR);
   const cat = project.KATEGORI ? norm(project.KATEGORI) : "";
   const results = listOf(project.HASIL);
-  return h("article", { class: "more-card reveal", dataset: { projectTools: tools.map(norm).join("|"), category: cat || null }, "aria-labelledby": `m-${project.slug}` },
+  return h("article", { class: "more-card reveal", dataset: { category: cat || null }, "aria-labelledby": `m-${project.slug}` },
     images.length
       ? h("button", { class: "more-thumb", type: "button", "aria-label": `${t("IMAGE_ZOOM")}: ${images[0].alt || project.JUDUL}`,
         onclick: e => openLightbox(images.map(i => ({ type: "image", src: i.src, alt: i.alt || project.JUDUL })), 0, e.currentTarget) },
@@ -675,7 +624,7 @@ async function renderAllContent() {
     fill("achievements", () => all("achievements.txt"), renderAchievements),
     fill("projects", loadProjects, renderProjects),
     fill("more", loadProjects, renderMore),
-    fill("tools", loadProjects, renderTools),
+    fill("tools", () => all("tools.txt"), renderTools),
     fill("publications", () => loadList("PUBLIKASI", "publications"), renderPublications),
     fill("certificates", () => all("certificates.txt"), renderCertificates),
     fill("contact", () => first("contact.txt"), renderContact),
@@ -923,12 +872,6 @@ async function boot() {
   setupDialogs();
   setupCursorGlow();
   setupReveal();
-  $("#filter-clear").addEventListener("click", () => {
-    const pressed = $('.tech-item[aria-pressed="true"]');
-    state.filter = null;
-    applyFilter();
-    pressed?.focus({ preventScroll: true });
-  });
   document.addEventListener("click", event => {
     if (event.target.closest("[data-copy-email]")) copyEmail();
   });

@@ -1,8 +1,7 @@
 # ============================================================
 # TOOLS / TECHNICAL SKILLS
 # ------------------------------------------------------------
-# NAMA harus SAMA PERSIS dengan yang ditulis di baris TOOLS: pada
-# file proyek, agar filter proyek bekerja (huruf besar/kecil bebas).
+# Daftar ini hanya ditampilkan; tidak terhubung ke proyek.
 # IKON kosong = ditampilkan inisial.
 # Urutan di file ini = urutan ikon di kartu Technical Skills.
 # GRUP: kelompok ikon. Pilihan: komputasi, perangkat-statistik, analitik,

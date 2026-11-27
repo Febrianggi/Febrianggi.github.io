@@ -462,41 +462,8 @@ main:focus { outline: none; }
 .tech-icon img { width: 70%; height: 70%; object-fit: contain; }
 .monogram { font-weight: 800; font-size: 0.68rem; color: #12343a; }
 .tech-name { font-size: 0.88rem; font-weight: 500; color: var(--text-2); }
-.tech-count {
-  min-width: 1.35rem; height: 1.35rem; padding: 0 0.35rem;
-  display: grid; place-items: center; border-radius: 999px;
-  background: var(--accent-tint); color: var(--accent); border: 1px solid var(--accent-line);
-  font-size: 0.72rem; font-weight: 800; font-variant-numeric: tabular-nums;
-}
-button.tech-item { cursor: pointer; border-color: var(--line-strong); transition: border-color var(--t-hover), background-color var(--t-hover), transform var(--t-hover) var(--ease); }
-button.tech-item .tech-name { color: var(--text); font-weight: 600; }
-button.tech-item:hover { border-color: var(--accent); transform: translateY(-1px); }
-button.tech-item[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tint); box-shadow: inset 0 0 0 1px var(--accent); }
-button.tech-item[aria-pressed="true"] .tech-count { background: var(--accent); color: var(--on-accent); }
-button.tech-item[aria-pressed="true"]::after {
-  content: ""; width: 0.9rem; height: 0.9rem; margin-left: 0.1rem;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  color: var(--accent);
-}
-@media (prefers-reduced-motion: reduce) { button.tech-item:hover { transform: none; } }
-
 @media (max-width: 55rem) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------------------------------------------------------------------
-   Status filter aktif
---------------------------------------------------------------------- */
-.filter-status {
-  position: sticky; top: calc(var(--header-h) + 0.5rem); z-index: 5;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3);
-  margin: 0 0 var(--s6);
-  padding: var(--s2) var(--s2) var(--s2) var(--s5);
-  border: 1px solid var(--accent-line); border-radius: var(--r-lg); background: rgba(24, 41, 44, 0.94);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-}
-.filter-status[hidden] { display: none; }
-.filter-status p { font-weight: 600; font-size: 0.95rem; }
 
 /* ---------------------------------------------------------------------
    Proyek unggulan: studi kasus editorial, gambar selang-seling
@@ -535,7 +502,6 @@ button.tech-item[aria-pressed="true"]::after {
   font-size: 0.82rem; font-weight: 500; color: var(--text-2);
   transition: border-color var(--t-hover), color var(--t-hover), background-color var(--t-hover);
 }
-.chips li.is-match { border-color: var(--accent); color: var(--text); background: var(--accent-tint); font-weight: 700; }
 
 /* media: gambar utama (rasio asli, tidak terpotong) + thumbnail */
 .media { display: grid; gap: var(--s3); }

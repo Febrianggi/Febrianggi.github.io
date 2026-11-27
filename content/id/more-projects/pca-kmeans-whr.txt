@@ -2,7 +2,7 @@
 
 JUDUL: PCA dan K-Means Clustering
 SUBJUDUL: Pengelompokan negara berdasarkan data World Happiness Report
-TAHUN:
+TAHUN: 2026
 
 RINGKASAN: Negara-negara dalam World Happiness Report dikelompokkan dengan
 K-Means setelah dimensi datanya diringkas menggunakan Principal Component Analysis.
@@ -22,7 +22,8 @@ TEKNIK: Principal Component Analysis, K-Means
 TOOLS: R
 
 GAMBAR:
-- assets/projects/pca-kmeans-whr/1.webp | Slide daftar negara pada Kluster 1 dan Kluster 2 hasil K-Means
+- assets/projects/pca-kmeans-whr/1.webp | Slide pembuka presentasi analisis well-being global di halaman slide daring
 
 LINK_REPO: https://github.com/Febrianggi/global-well-being
-LINK_DEMO:
+LINK_DEMO: https://febrianggi.github.io/global-well-being/
+LABEL_DEMO: Lihat slide

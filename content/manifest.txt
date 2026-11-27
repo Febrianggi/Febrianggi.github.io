@@ -10,14 +10,17 @@
 BAHASA_DEFAULT: en
 
 PROYEK:
+- spatial-weights-critique
+- cnn-optimizer-explorer
+- biomass-paradox
 - currency-control-chart
-- rasio-multilevel
-- pca-kmeans-whr
-- gff-farma
 
 # Proyek kecil / tambahan untuk bagian "Proyek Lainnya".
 # File-nya di content/id/more-projects/<slug>.txt (lihat _template.txt).
 PROYEK_LAINNYA:
+- rasio-multilevel
+- pca-kmeans-whr
+- gff-farma
 
 PUBLIKASI:
 - rupiah-control-chart

@@ -1,0 +1,27 @@
+SUBJUDUL: Energy-climate regimes of 189 countries from six SDG 7 and SDG 13 indicators
+
+RINGKASAN: Traditional biomass counts as renewable energy even where few households
+cook with clean fuels. This R analysis and interactive map explore that paradox across
+189 countries (8.02 billion people) using UN SDG Indicators Database and World Bank
+data for 2019 and 2023, with projections to 2027.
+
+METODE: Six indicators are evaluated jointly: electricity access, clean cooking,
+renewable share, renewable power capacity per capita, energy intensity, and CO2 per
+capita. The three skewed indicators are log(1 + x) transformed, then all six are standardized.
+
+Four clustering methods (K-Means, PAM, Ward D2, and GMM) are compared for k = 2 to 6
+on internal validity indices and bootstrap Jaccard stability (B = 500). 2019 positions
+are mapped onto the 2023 regime structure, and multi-target Elastic Net models validated
+on 2019 to 2023 project the indicators to 2027.
+
+HASIL:
+- K-Means with k = 4 gives four regimes (27, 41, 95, and 26 countries) with a mean bootstrap Jaccard of 0.9533.
+- Regime R1 has the highest median renewable share (78.98%), yet its median electricity access is only 40.5% and clean cooking 5%.
+- Between 2019 and 2023, 6 countries moved to a better regime and none regressed; Indonesia has only 47.4 W of renewable power per person, while Viet Nam in the same regime has 476.3 W.
+
+TEKNIK: K-Means, PAM, Ward D2, GMM, bootstrap Jaccard stability, Elastic Net
+
+GAMBAR:
+- assets/projects/biomass-paradox/1.webp | Biomass Paradox home page: the headline on high renewable share and low clean cooking access over a tropical forest photo
+
+LABEL_DEMO: Open the project site

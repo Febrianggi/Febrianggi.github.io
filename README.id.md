@@ -44,7 +44,7 @@ Tata letak editorial gelap dengan aksen ilmiah. Token warnanya ada di bagian ata
 | # | Bagian | Isi |
 |---|---|---|
 | | **Hero** | Teks kecil, nama, kalimat posisi, pengantar singkat, tombol Explore my work / Contact me, tautan sosial, foto profil |
-| 01 | **About & Core Competencies** | About Me, pendidikan, sorotan prestasi, technical skills berkelompok yang menyaring proyek |
+| 01 | **About & Core Competencies** | About Me, pendidikan, sorotan prestasi, technical skills berkelompok |
 | 02 | **Selected Projects** | Satu studi kasus per baris dengan screenshot besar (sisi bergantian di desktop), metode, tools, hasil utama, tautan, dan catatan metodologi |
 | 03 | **More Projects** | Galeri kartu (3 / 2 / 1 kolom) dengan filter kategori opsional; catatan rapi saat daftarnya masih kosong |
 | 04 | **Research & Publications** | Daftar bernomor berisi status, jenis, tanggal, penulis, wadah, ringkasan, DOI atau tautan, dan sampul buku |
@@ -55,7 +55,7 @@ Tata letak editorial gelap dengan aksen ilmiah. Token warnanya ada di bagian ata
 
 - **Konten dari file `.txt`**, dimuat saat halaman dibuka dengan `fetch()` dan parser kecil. Tiap bagian punya skeleton saat memuat, pesan galat dengan tombol coba lagi, dan tampilan kosong. Semua teks dimasukkan lewat `textContent`, tidak pernah sebagai HTML.
 - **Situs berbahasa Inggris, konten berlapis.** File dasar ada di `content/id/`; `content/en/` berisi teks Inggris yang menimpa kunci yang sama. Kunci yang tidak ada di versi Inggris memakai file dasar. Ubah `BAHASA_DEFAULT: id` di `manifest.txt` untuk menampilkan teks Indonesia.
-- **Filter skill.** Tools yang dipakai di proyek menampilkan angka. Memilih salah satu akan menyaring kedua bagian proyek, menyorot chip tools yang cocok, menampilkan "Showing n of N" dengan tombol reset, dan pesan kosong jika satu bagian tidak punya proyek yang cocok.
+- **Technical skills** tampil berkelompok sebagai daftar biasa. Bagian ini tidak menautkan atau menyaring proyek.
 - **Filter kategori** di More Projects, dibuat dari nilai `KATEGORI`. Hanya muncul jika proyeknya memakai dua kategori atau lebih.
 - **Media proyek:** screenshot besar ditampilkan utuh (tidak dipotong), thumbnail jika proyek punya beberapa gambar, dan lightbox dengan zoom serta navigasi tombol panah. PDF dibuka di tempat.
 - **Navigasi:** header lengket yang menjadi solid setelah di-scroll, garis bawah pada bagian yang sedang terlihat, menu HP yang aksesibel (tertutup saat tautan dipilih, Escape, atau klik di luar), dan tombol kembali ke atas.
@@ -130,7 +130,7 @@ JUDUL: Entri berikutnya (entri dipisahkan dengan ---)
 
 - Kunci ditulis huruf besar di awal baris.
 - Nilai kosong (misalnya `LINK_DEMO:`) menyembunyikan tombol atau blok itu. Tidak ada tombol mati yang ditampilkan.
-- Nama di `TOOLS:` pada file proyek harus sama dengan `NAMA:` di `tools.txt` agar filter skill bekerja.
+- Baris `TOOLS:` pada file proyek hanya mengisi chip tools di kartunya; tidak perlu sama dengan `tools.txt`.
 - Teks antarmuka (tombol, judul, pesan) ada di `ui.txt`, baik di `content/id/` maupun `content/en/`.
 
 ### Teks hero

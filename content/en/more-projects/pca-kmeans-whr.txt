@@ -13,4 +13,6 @@ HASIL:
 - Cluster 2 includes Singapore, Norway, Switzerland, Malaysia, and Chile among others.
 
 GAMBAR:
-- assets/projects/pca-kmeans-whr/1.webp | Slide listing the countries in Cluster 1 and Cluster 2 from K-Means
+- assets/projects/pca-kmeans-whr/1.webp | Opening slide of the global well-being presentation on the online slides page
+
+LABEL_DEMO: View the slides

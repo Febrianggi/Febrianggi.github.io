@@ -1,0 +1,32 @@
+JUDUL: When the Definition of Neighbours Changes Spatial Reality
+SUBJUDUL: A critique of Moran's I, Geary's C, and LISA through weights-matrix sensitivity
+
+RINGKASAN: The same Columbus, Ohio (1980) crime data analysed under 32 spatial
+weights matrices. The project measures how far Moran's I, Geary's C, and LISA move
+when only the definition of neighbour changes, and recommends which matrix to use
+when nothing else is known about the spatial process.
+
+METODE: 49 Columbus neighbourhoods, focusing on CRIME (residential burglaries and
+vehicle thefts per 1,000 households). The 32 matrices cover Queen, Rook, k-NN
+(k = 2 to 8), six distance bands, and 1/d and 1/d², each in binary and
+row-standardized form.
+
+Global tests use 9,999 permutations. Local tests use LISA with conditional permutation
+and Benjamini–Hochberg FDR correction, plus Local Geary and Getis–Ord Gi*. A jackknife
+checks the influence of single neighbourhoods, and a simulation of five known spatial
+processes tests how robust each matrix is. Everything is computed in R Markdown and
+published as a bilingual report and dashboard.
+
+HASIL:
+- Neighbourhoods with significant LISA (5% FDR) range from 0 to 30 across the 32 matrices; the Queen · W reference gives 4.
+- Moran's I for the same data ranges from 0.153 to 0.607 (Geary's C 0.325 to 0.846), yet CRIME is significantly clustered under every matrix.
+- In the simulation, 1/d · W loses at most 12 percentage points of power; k = 2 and wide distance bands lose up to 39.
+
+KONTRIBUSI: Built with Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, and Bijan Ramadhan Aditri.
+
+TEKNIK: Moran's I, Geary's C, LISA, Gi*, 32 spatial weights matrices, robustness simulation
+
+GAMBAR:
+- assets/projects/spatial-weights-critique/1.webp | Spatial Weights Critique home page: the Columbus 1980 burglary and vehicle theft headline, a house and car illustration, and the Open Dashboard button
+
+LABEL_DEMO: Open the project site

@@ -21,8 +21,6 @@ ABOUT_TITLE: About & Core Competencies
 ABOUT_ME: About Me
 EDUCATION: Education
 SKILLS: Technical Skills
-SKILLS_HINT: Tools with a number are used in projects. Select one to filter the projects.
-SKILLS_FILTER_LABEL: Filter projects by tool
 SKILL_GROUP_KOMPUTASI: Programming & Statistical Computing
 SKILL_GROUP_PERANGKAT_STATISTIK: Statistical Software
 SKILL_GROUP_ANALITIK: Data Analytics & Visualization
@@ -48,9 +46,6 @@ PUBLICATIONS_TITLE: Research & Publications
 ACHIEVEMENTS_TITLE: Achievements & Certificates
 CERTIFICATES_TITLE: Certificates
 
-FILTER_STATUS_TOOL: Showing {n} of {total} projects that use {tool}
-FILTER_CLEAR: Show all projects
-FILTER_EMPTY: No projects in this section use this tool yet.
 
 PROJECT_DETAIL: Method notes
 PROJECT_REPO: GitHub repository
@@ -82,8 +77,6 @@ CERT_COUNTER: {i} of {n}
 CERT_PENDING: Certificate image coming soon
 CERT_PICK: Show certificate {i}
 
-TOOLS_COUNT: {n} projects
-TOOLS_COUNT_ONE: 1 project
 
 CONTACT_TITLE: Let's work with data that matters.
 TOAST_COPIED: Email copied!

@@ -44,7 +44,7 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 | # | Section | Contents |
 |---|---|---|
 | | **Hero** | Eyebrow, name, positioning line, short intro, Explore my work / Contact me, social links, profile photo |
-| 01 | **About & Core Competencies** | About Me, Education, achievement highlights, technical skills in groups that filter the projects |
+| 01 | **About & Core Competencies** | About Me, Education, achievement highlights, technical skills in groups |
 | 02 | **Selected Projects** | One case study per row with a large screenshot (sides alternate on desktop), methods, tools, key results, links, and method notes |
 | 03 | **More Projects** | Card gallery (3 / 2 / 1 columns) with optional category filter; tidy empty state while the list is empty |
 | 04 | **Research & Publications** | Numbered list with status, type, date, authors, venue, abstract, DOI or link, and book cover |
@@ -55,7 +55,7 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 
 - **Content in `.txt` files**, loaded at runtime with `fetch()` and a small parser. Each section shows a loading skeleton, an error message with a retry button, and an empty state. All text is inserted with `textContent`, never as HTML.
 - **English site, layered content.** Base files live in `content/id/`; `content/en/` holds the English text and overrides matching keys. Any key missing in English falls back to the base file. Setting `BAHASA_DEFAULT: id` in `manifest.txt` shows the Indonesian text.
-- **Skill filter.** Tools that appear in projects show a count. Selecting one filters both project sections, highlights the matching tool chips, shows "Showing n of N" with a reset button, and shows an empty message if a section has no match.
+- **Technical skills** are shown in groups as a plain list. They do not link to or filter the projects.
 - **Category filter** in More Projects, built from the `KATEGORI` values. It only appears when the projects use two or more categories.
 - **Project media:** a large screenshot shown whole (no cropping), thumbnails when a project has several images, and a lightbox with zoom and arrow-key navigation. PDFs open in place.
 - **Navigation:** sticky header that turns solid after scrolling, an underline on the section in view, an accessible mobile menu (closes on link, Escape, or outside click), and a back-to-top button.
@@ -130,7 +130,7 @@ JUDUL: Next entry (entries are separated by ---)
 
 - Keys are uppercase and come first on the line.
 - An empty value (for example `LINK_DEMO:`) hides that button or block. No dead buttons are rendered.
-- Names in a project's `TOOLS:` must match `NAMA:` in `tools.txt` for the skill filter to work.
+- A project's `TOOLS:` line only fills the tool chips on its card; it does not need to match `tools.txt`.
 - Interface text (buttons, headings, messages) is in `ui.txt`, in both `content/id/` and `content/en/`.
 
 ### Hero text

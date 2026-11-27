@@ -25,8 +25,6 @@ ABOUT_TITLE: Tentang & Kompetensi Inti
 ABOUT_ME: Tentang Saya
 EDUCATION: Pendidikan
 SKILLS: Technical Skills
-SKILLS_HINT: Alat yang berangka dipakai di proyek. Pilih salah satu untuk menyaring proyek.
-SKILLS_FILTER_LABEL: Saring proyek berdasarkan alat
 SKILL_GROUP_KOMPUTASI: Pemrograman & Komputasi Statistik
 SKILL_GROUP_PERANGKAT_STATISTIK: Perangkat Lunak Statistik
 SKILL_GROUP_ANALITIK: Analitik & Visualisasi Data
@@ -52,9 +50,6 @@ PUBLICATIONS_TITLE: Riset & Publikasi
 ACHIEVEMENTS_TITLE: Prestasi & Sertifikat
 CERTIFICATES_TITLE: Sertifikat
 
-FILTER_STATUS_TOOL: Menampilkan {n} dari {total} proyek yang memakai {tool}
-FILTER_CLEAR: Tampilkan semua proyek
-FILTER_EMPTY: Belum ada proyek di bagian ini yang memakai alat ini.
 
 PROJECT_DETAIL: Catatan metodologi
 PROJECT_REPO: Repositori GitHub
@@ -86,8 +81,6 @@ CERT_COUNTER: {i} dari {n}
 CERT_PENDING: Gambar sertifikat menyusul
 CERT_PICK: Tampilkan sertifikat {i}
 
-TOOLS_COUNT: {n} proyek
-TOOLS_COUNT_ONE: 1 proyek
 
 CONTACT_TITLE: Mari bekerja dengan data yang berarti.
 TOAST_COPIED: Email berhasil disalin!
