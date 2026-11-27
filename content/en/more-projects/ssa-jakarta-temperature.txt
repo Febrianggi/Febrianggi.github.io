@@ -1,4 +1,4 @@
-JUDUL: Jakarta Air Temperature SSA Analysis
+JUDUL: Forecasting Jakarta Air Temperature with SSA
 RINGKASAN: Singular Spectrum Analysis of Jakarta's monthly air temperature from July 2013 to June 2023 (120 months), with a 12-month forecast. Out-of-sample accuracy over 24 months: MAPE 3.33%.
 TEKNIK: Singular Spectrum Analysis (L = 48), Linear Recurrent Formula
 GAMBAR:
