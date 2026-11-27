@@ -1,0 +1,26 @@
+# PROYEK: GFF Farma
+# Gambar menyusul. Taruh screenshot di assets/projects/gff-farma/1.webp sampai 4.webp
+# (16:10, sekitar 1600x1000 px), lalu tulis di GAMBAR seperti proyek lain.
+
+JUDUL: GFF Farma
+SUBJUDUL: Website apotek, proyek akhir mata kuliah Basis Data
+TAHUN: 2025
+
+RINGKASAN: Website apotek berbasis PHP dengan basis data MySQL, dibuat sebagai
+proyek akhir mata kuliah Basis Data.
+
+METODE:
+
+HASIL:
+
+KONTRIBUSI:
+
+TEKNIK: 
+TOOLS: PHP, SQL
+
+GAMBAR:
+- assets/projects/gff-farma/1.webp | Tampilan demo website GFF Farma: halaman beranda apotek dengan menu Home, Tentang, Tabel, dan Kontak
+
+LINK_REPO: https://github.com/Febrianggi/php-mysql-pharmacy-database
+LINK_DEMO: https://febrianggi.github.io/php-mysql-pharmacy-database/
+LABEL_DEMO: Coba demo website

@@ -1,0 +1,25 @@
+# ============================================================
+# PRESTASI
+# ------------------------------------------------------------
+# Satu prestasi per blok, pisahkan dengan ---
+# LINK: tautan bukti. "#cert:<nama file sertifikat>" membuka sertifikat itu
+#       dan menggeser carousel Certificates ke sana.
+# ============================================================
+
+JUDUL: Juara 1 Mahasiswa Berprestasi (Mapres), Statistika Angkatan 2024
+PENYELENGGARA: Program Studi Statistika, Universitas Padjadjaran
+TAHUN: 2026
+KETERANGAN:
+LINK: #cert:mapres-statistika-2024
+---
+JUDUL: Juara 1, Statistics Olympiad RASIO 10.0
+PENYELENGGARA: Padjadjaran Statistics Olympiad
+TAHUN: 2026
+KETERANGAN: Babak final: analisis multilevel faktor yang memengaruhi prestasi matematika siswa, bersama tim Astral Express.
+LINK: #cert:rasio-juara-1
+---
+JUDUL: Best Presentation, Statistics Olympiad RASIO 10.0
+PENYELENGGARA: Padjadjaran Statistics Olympiad
+TAHUN: 2026
+KETERANGAN:
+LINK: #cert:rasio-best-presentation

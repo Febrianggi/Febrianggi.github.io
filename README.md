@@ -4,6 +4,8 @@
 
 Statistics student at Universitas Padjadjaran · Data analysis with R, Python, and Excel
 
+**English** · [Bahasa Indonesia](README.id.md)
+
 
 [**febrianggi.github.io**](https://febrianggi.github.io)
 

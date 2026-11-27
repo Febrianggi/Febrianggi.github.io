@@ -1,0 +1,10 @@
+JUDUL: AI Image Detector
+TAHUN: 2026
+RINGKASAN: Aplikasi web yang menebak apakah sebuah gambar foto asli atau buatan AI. Model EfficientNetV2-B0 berjalan langsung di browser dengan TensorFlow.js, jadi gambar tidak dikirim ke server.
+TEKNIK: Klasifikasi gambar, transfer learning EfficientNetV2-B0
+TOOLS: Python, TensorFlow, JavaScript
+GAMBAR:
+- assets/projects/ai-image-detector/1.webp | Halaman AI Image Detector: judul Real photo or AI-generated? dan panel Choose an image dengan status Model ready
+LINK_REPO: https://github.com/rayyanif/ai-image-detector
+LINK_DEMO: https://rayyanif.github.io/ai-image-detector/index.html
+LABEL_DEMO: Coba aplikasinya

@@ -1,0 +1,10 @@
+JUDUL: Dashboard SSA Suhu Udara Jakarta
+TAHUN: 2026
+RINGKASAN: Singular Spectrum Analysis pada suhu udara bulanan Jakarta Juli 2013 sampai Juni 2023 (120 bulan), dengan ramalan 12 bulan ke depan. Akurasi out-sample 24 bulan: MAPE 3,33%.
+TEKNIK: Singular Spectrum Analysis (L = 48), Linear Recurrent Formula
+TOOLS: R, JavaScript
+GAMBAR:
+- assets/projects/ssa-jakarta-temperature/1.webp | Dashboard SSA suhu udara Jakarta: kartu ringkasan MAPE dan parameter, grafik data aktual, rekonstruksi, dan ramalan 12 bulan, serta temuan utama
+LINK_REPO: https://github.com/gregopradana-ship-it/SSAUdaraJakarta
+LINK_DEMO: https://gregopradana-ship-it.github.io/SSAUdaraJakarta/
+LABEL_DEMO: Buka dashboard
