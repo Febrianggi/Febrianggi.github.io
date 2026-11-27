@@ -102,4 +102,6 @@ ERROR: Konten gagal dimuat ({file}).
 RETRY: Coba lagi
 EMPTY: Belum ada isi di bagian ini.
 
+LICENSES: Lisensi:
+LICENSE_MDPI: Halaman artikel Sustainability · CC BY 4.0, © 2026 para penulis
 FOOTER: Dibuat dengan HTML, CSS, dan JavaScript. Di-hosting di GitHub Pages.

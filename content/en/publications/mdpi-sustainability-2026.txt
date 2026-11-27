@@ -5,3 +5,4 @@ RINGKASAN: A scoping review of 35 articles on calibrating ensemble rainfall fore
 Bayesian Model Averaging, following PRISMA-ScR and paired with a bibliometric analysis.
 Gaussian-based approaches still dominate, while the Gamma distribution, better suited to
 skewed rainfall data, remains little studied.
+SAMPUL_ALT: First page of the article in Sustainability (MDPI): title, authors, and abstract

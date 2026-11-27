@@ -98,4 +98,6 @@ ERROR: Could not load content ({file}).
 RETRY: Try again
 EMPTY: Nothing here yet.
 
+LICENSES: Licenses:
+LICENSE_MDPI: Sustainability article page · CC BY 4.0, © 2026 the authors
 FOOTER: Built with HTML, CSS, and JavaScript. Hosted on GitHub Pages.

@@ -757,6 +757,7 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s5); }
 .footer-inner .text-link { color: var(--text-2); }
+.footer-licenses { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s4); color: var(--text-2); font-size: var(--fs-small); }
 
 .to-top {
   position: fixed; right: clamp(1rem, 3vw, 1.75rem); bottom: clamp(1rem, 3vw, 1.75rem); z-index: 35;

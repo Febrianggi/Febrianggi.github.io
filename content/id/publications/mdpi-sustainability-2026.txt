@@ -8,6 +8,7 @@ RINGKASAN: Scoping review atas 35 artikel tentang kalibrasi prakiraan ensemble c
 dengan Bayesian Model Averaging, mengikuti kerangka PRISMA-ScR dan dilengkapi analisis
 bibliometrik. Pendekatan berbasis Gaussian masih dominan, sementara distribusi Gamma
 yang lebih cocok untuk data curah hujan yang menceng masih jarang diteliti.
-SAMPUL:
+SAMPUL: assets/publications/mdpi-sustainability-2026.webp
+SAMPUL_ALT: Halaman pertama artikel di jurnal Sustainability (MDPI): judul, penulis, dan abstrak
 LINK: https://www.mdpi.com/2071-1050/18/12/6121
 DOI: 10.3390/su18126121
