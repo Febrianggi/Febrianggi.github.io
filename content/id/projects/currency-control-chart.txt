@@ -37,6 +37,8 @@ TOOLS: Python, Google Colab, Excel
 
 GAMBAR:
 - assets/projects/currency-control-chart/1.webp | Tampilan Overview dashboard: rupiah berada di atas batas kendali atas pada April 2026
+- assets/projects/currency-control-chart/2.webp | Bagian vs World: z-score rupiah, peringkat 7 dari 159 mata uang, dan control chart dunia untuk bulan terbaru
+- assets/projects/currency-control-chart/3.webp | Bagian vs ASEAN: control chart sepuluh mata uang ASEAN dengan rupiah di atas batas kendali
 
 LINK_REPO: https://github.com/Febrianggi/currency-wars
 LINK_DEMO: https://febrianggi.github.io/currency-wars/

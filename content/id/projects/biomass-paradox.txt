@@ -34,6 +34,8 @@ TOOLS: R, JavaScript
 
 GAMBAR:
 - assets/projects/biomass-paradox/1.webp | Halaman depan Biomass Paradox: judul energi terbarukan tinggi dengan akses memasak bersih rendah di atas foto hutan tropis
+- assets/projects/biomass-paradox/2.webp | Tab Regime Map di dashboard: peta dunia empat rezim K-Means 2023 dengan panel profil Indonesia
+- assets/projects/biomass-paradox/3.webp | Tab Biomass Paradox di dashboard: pangsa energi terbarukan terhadap kapasitas listrik terbarukan per orang, serta tabel kecukupan data
 
 LINK_REPO: https://github.com/Febrianggi/biomass-paradox
 LINK_DEMO: https://febrianggi.github.io/biomass-paradox/

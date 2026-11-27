@@ -28,5 +28,7 @@ TEKNIK: Moran's I, Geary's C, LISA, Gi*, 32 spatial weights matrices, robustness
 
 GAMBAR:
 - assets/projects/spatial-weights-critique/1.webp | Spatial Weights Critique home page: the Columbus 1980 burglary and vehicle theft headline, a house and car illustration, and the Open Dashboard button
+- assets/projects/spatial-weights-critique/2.webp | The LISA comparison tab of the dashboard: Queen · W LISA classes (4 of 49 significant) next to 1/d · W (21 of 49)
+- assets/projects/spatial-weights-critique/3.webp | The Sensitivity tab of the dashboard: Moran and Geary z-score curves against k and distance threshold, and z across 32 specifications
 
 LABEL_DEMO: Open the project site

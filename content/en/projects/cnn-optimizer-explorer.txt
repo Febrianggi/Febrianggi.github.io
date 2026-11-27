@@ -20,3 +20,5 @@ TEKNIK: CNN, MLP, EfficientNetV2B0 transfer learning, comparison of 8 optimizers
 
 GAMBAR:
 - assets/projects/cnn-optimizer-explorer/1.webp | The Accuracy section of CNN Explorer: dataset, model, and optimizer pickers with the test accuracy ranking of 19 CIFAR-10 models
+- assets/projects/cnn-optimizer-explorer/2.webp | The Network flow section: a truck image passing through conv1, max_pool1, conv2, max_pool2, and dense layers to the class probabilities
+- assets/projects/cnn-optimizer-explorer/3.webp | The Model details section for CNN · Adam: accuracy and loss curves, per-class accuracy, and the confusion matrix

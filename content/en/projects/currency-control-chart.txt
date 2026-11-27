@@ -18,5 +18,7 @@ HASIL:
 
 GAMBAR:
 - assets/projects/currency-control-chart/1.webp | Dashboard overview: the rupiah sits above the upper control limit in April 2026
+- assets/projects/currency-control-chart/2.webp | The vs World section: the rupiah z-score, rank 7 of 159 currencies, and the world control chart for the latest month
+- assets/projects/currency-control-chart/3.webp | The vs ASEAN section: the control chart of ten ASEAN currencies with the rupiah above the control limit
 
 TEKNIK: x̄ control chart, ±2 standard deviation control limits

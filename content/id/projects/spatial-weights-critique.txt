@@ -35,6 +35,8 @@ TOOLS: R, R Markdown, Python
 
 GAMBAR:
 - assets/projects/spatial-weights-critique/1.webp | Halaman depan Spatial Weights Critique: judul pencurian rumah dan kendaraan di Columbus 1980, ilustrasi rumah dan mobil, serta tombol Open Dashboard
+- assets/projects/spatial-weights-critique/2.webp | Tab LISA comparison di dashboard: peta kelas LISA Queen · W (4 dari 49 signifikan) di samping 1/d · W (21 dari 49)
+- assets/projects/spatial-weights-critique/3.webp | Tab Sensitivity di dashboard: kurva z-score Moran dan Geary terhadap k dan ambang jarak, serta z di 32 spesifikasi
 
 LINK_REPO: https://github.com/Febrianggi/spatial-weights-critique
 LINK_DEMO: https://febrianggi.github.io/spatial-weights-critique/

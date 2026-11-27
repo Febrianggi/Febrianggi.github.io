@@ -293,9 +293,15 @@ function mediaPlaceholder() {
 }
 
 // Gambar utama besar (rasio asli dijaga dengan object-fit: contain) + thumbnail bila gambar > 1.
-function mediaGallery(images, { lazy = true } = {}) {
+function mediaGallery(images, { lazy = true, tiles = false } = {}) {
   if (!images.length) return mediaPlaceholder();
   const items = images.map(img => ({ type: "image", src: img.src, alt: img.alt }));
+  // Proyek unggulan: gambar utama + screenshot lain sebagai ubin besar, semua membuka lightbox.
+  if (tiles) return h("div", { class: "media media-tiled" }, images.map((img, i) =>
+    h("button", { class: i ? "media-tile" : "media-main", type: "button", "aria-label": `${t("IMAGE_ZOOM")}: ${img.alt}`,
+      onclick: e => openLightbox(items, i, e.currentTarget) },
+    h("img", { src: img.src, alt: img.alt, loading: lazy ? "lazy" : null, decoding: "async" }),
+    !i && h("span", { class: "media-zoom", "aria-hidden": "true" }, svgIcon("M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7")))));
   let current = 0;
   const mainImg = h("img", { src: images[0].src, alt: images[0].alt, loading: lazy ? "lazy" : null, decoding: "async" });
   const main = h("button", {
@@ -384,7 +390,7 @@ function featureRow(project, index) {
   ].filter(Boolean);
 
   return h("article", { class: "feature reveal", "aria-labelledby": `p-${project.slug}` },
-    h("div", { class: "feature-media" }, mediaGallery(parseImages(project.GAMBAR))),
+    h("div", { class: "feature-media" }, mediaGallery(parseImages(project.GAMBAR), { tiles: true })),
     h("div", { class: "feature-body" },
       h("p", { class: "feature-kicker" },
         h("span", { class: "feature-num", text: pad2(index + 1) }),
