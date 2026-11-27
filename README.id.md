@@ -48,8 +48,9 @@ Tata letak editorial gelap dengan aksen ilmiah. Token warnanya ada di bagian ata
 | 02 | **Selected Projects** | Satu studi kasus per baris dengan screenshot besar (sisi bergantian di desktop), metode, tools, hasil utama, tautan, dan catatan metodologi |
 | 03 | **More Projects** | Galeri kartu (3 / 2 / 1 kolom) dengan filter kategori opsional; catatan rapi saat daftarnya masih kosong |
 | 04 | **Research & Publications** | Daftar bernomor berisi status, jenis, tanggal, penulis, wadah, ringkasan, DOI atau tautan, dan sampul buku |
-| 05 | **Achievements & Certificates** | Linimasa prestasi dengan tautan bukti, dan carousel sertifikat |
-| 06 | **Contact** | Email sebagai tombol utama, salin satu klik, LinkedIn, GitHub, Instagram |
+| 05 | **More Research** | Paper yang belum dipublikasikan dalam daftar bernomor yang sama, berlabel "Not yet published", masing-masing dengan pembaca PDF di halaman dan tautan untuk membuka PDF |
+| 06 | **Achievements & Certificates** | Linimasa prestasi dengan tautan bukti, dan carousel sertifikat |
+| 07 | **Contact** | Email sebagai tombol utama, salin satu klik, LinkedIn, GitHub, Instagram |
 
 ## Fitur
 
@@ -161,6 +162,8 @@ Kunci opsional: `TUJUAN`, `TEKNIK`, `HASIL` (dua poin pertama tampil di halaman,
 ### Menambah publikasi
 
 Salin `content/id/publications/_template.txt`, isi, lalu tulis nama filenya di bawah `PUBLIKASI:` pada `content/manifest.txt`. `STATUS: proses` menampilkan "In progress"; nilai lain menampilkan "Published".
+
+Paper yang belum dipublikasikan masuk ke More Research: salin `content/id/research/_template.txt`, taruh PDF-nya di `assets/research/<slug>.pdf`, isi `PDF:` dengan path itu, lalu tulis slug-nya di bawah `RISET_LAINNYA:` pada `content/manifest.txt`. `STATUS: belum terbit` menampilkan "Not yet published".
 
 ### Foto, CV, dan sertifikat
 

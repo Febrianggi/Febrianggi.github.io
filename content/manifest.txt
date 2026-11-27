@@ -22,6 +22,15 @@ PROYEK_LAINNYA:
 - pca-kmeans-whr
 - gff-farma
 
+# Paper yang belum dipublikasikan untuk bagian "More Research".
+# File-nya di content/id/research/<slug>.txt, PDF di assets/research/<slug>.pdf.
+RISET_LAINNYA:
+- well-being-pca-kmeans
+- brent-oil-arima
+- bauxite-grey-markov
+- doomscrolling-big-five
+- hdi-gdi-multivariate
+
 PUBLIKASI:
 - rupiah-control-chart
 - mdpi-sustainability-2026

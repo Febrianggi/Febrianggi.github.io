@@ -1,0 +1,3 @@
+JUDUL: Grey-Markov Forecasting of Bauxite Reserve Trends to Inform National Mining Policy
+JENIS: Research manuscript
+RINGKASAN: Indonesia's 2019 to 2024 bauxite reserve data from BPS have only a few observations, so Grey models are used. Grey-Markov reaches a MAPE of 3.95%, lower than 4.32% for Grey GM(1,1), and is used to project reserves for 2025 to 2027.

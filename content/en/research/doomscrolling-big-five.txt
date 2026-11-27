@@ -1,0 +1,2 @@
+JENIS: Research manuscript
+RINGKASAN: A survey of Universitas Padjadjaran students tests how the Big Five (BFI-10), FOMO, social media time, and demographics relate to doomscrolling. The regression model is not significant (p = 0.134, R² = 0.088), suggesting doomscrolling depends more on situational factors than on personality.

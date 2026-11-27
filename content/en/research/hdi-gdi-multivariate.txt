@@ -1,0 +1,3 @@
+JUDUL: Multivariate Regression and Discriminant Analysis of the Factors behind Indonesia's Human Development Index and Gender Development Index
+JENIS: Research manuscript
+RINGKASAN: The factors behind the Human Development Index and Gender Development Index across 38 provinces are analysed jointly with multivariate regression (Wilks' Lambda 0.088), and provinces are grouped with Linear Discriminant Analysis. Life expectancy, poverty, decent housing, and sanitation affect the HDI; only sanitation affects the GDI.

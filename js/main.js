@@ -486,7 +486,8 @@ function renderPublications(el, pubs) {
   const me = norm((state.profile.NAMA || "Febrianggi").split(" ")[0]);
   el.replaceChildren(h("ol", { class: "pub-items" }, pubs.map((pub, index) => {
     if (pub.error) return h("li", { class: "pub" }, errorBox(pub.error, () => renderAllContent()));
-    const published = norm(pub.STATUS || "terbit") !== "proses";
+    const status = norm(pub.STATUS || "terbit");
+    const published = status !== "proses" && status !== "belum terbit";
     const type = norm(pub.JENIS || "");
     const isBook = type.startsWith("buku") || type === "book";
     const authors = splitList(pub.PENULIS).map((name, i, list) => [
@@ -495,13 +496,15 @@ function renderPublications(el, pubs) {
       h("p", { class: "pub-num", "aria-hidden": "true", text: pad2(index + 1) }),
       h("article", { class: "pub-main", "aria-labelledby": `pub-${pub.slug}` },
         h("p", { class: "pub-meta" },
-          h("span", { class: `status ${published ? "is-published" : "is-progress"}`, text: t(published ? "PUB_PUBLISHED" : "PUB_IN_PROGRESS") }),
+          h("span", { class: `status ${published ? "is-published" : "is-progress"}`, text: t(published ? "PUB_PUBLISHED" : status === "proses" ? "PUB_IN_PROGRESS" : "PUB_UNPUBLISHED") }),
           [pub.JENIS, pub.TANGGAL].filter(Boolean).map(v => h("span", { class: "muted", text: v }))),
         h("h3", { id: `pub-${pub.slug}`, text: pub.JUDUL }),
         authors.length > 0 && h("p", { class: "authors" }, authors.flat()),
         pub.WADAH && h("p", { class: "venue", text: pub.WADAH }),
         pub.RINGKASAN && h("p", { class: "summary", text: pub.RINGKASAN }),
-        (pub.LINK || pub.DOI) && h("div", { class: "actions" },
+        (pub.LINK || pub.DOI || pub.PDF) && h("div", { class: "actions" },
+          pub.PDF && h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: e => openLightbox([{ type: "pdf", src: pub.PDF, alt: pub.JUDUL }], 0, e.currentTarget) }, svgIcon(ICON.doc), t("PUB_PDF_PREVIEW")),
+          pub.PDF && h("a", { class: "text-link", href: pub.PDF, ...external }, t("PUB_PDF_OPEN"), svgIcon(ICON.external)),
           pub.LINK && h("a", { class: "text-link", href: pub.LINK, ...external }, t(isBook ? "PUB_BOOK" : "PUB_READ"), svgIcon(ICON.external)),
           pub.DOI && h("a", { class: "text-link", href: `https://doi.org/${pub.DOI}`, ...external }, `doi.org/${pub.DOI}`))),
       pub.SAMPUL && h("button", {
@@ -626,6 +629,7 @@ async function renderAllContent() {
     fill("more", loadProjects, renderMore),
     fill("tools", () => all("tools.txt"), renderTools),
     fill("publications", () => loadList("PUBLIKASI", "publications"), renderPublications),
+    fill("research", () => loadList("RISET_LAINNYA", "research"), renderPublications),
     fill("certificates", () => all("certificates.txt"), renderCertificates),
     fill("contact", () => first("contact.txt"), renderContact),
   ]);

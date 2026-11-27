@@ -1,0 +1,3 @@
+JUDUL: Global Well-Being Analysis with Dimension Reduction and Clustering
+JENIS: Research manuscript
+RINGKASAN: The well-being profiles of 147 countries in the World Happiness Report 2025 are reduced with PCA and then grouped with K-Means. Three principal components explain 88.17% of the variance, and two clusters (67 and 78 countries) separate developing countries from those with higher well-being.

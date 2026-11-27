@@ -48,8 +48,9 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 | 02 | **Selected Projects** | One case study per row with a large screenshot (sides alternate on desktop), methods, tools, key results, links, and method notes |
 | 03 | **More Projects** | Card gallery (3 / 2 / 1 columns) with optional category filter; tidy empty state while the list is empty |
 | 04 | **Research & Publications** | Numbered list with status, type, date, authors, venue, abstract, DOI or link, and book cover |
-| 05 | **Achievements & Certificates** | Achievement timeline with proof links, and a certificate carousel |
-| 06 | **Contact** | Email as the main action, one-click copy, LinkedIn, GitHub, Instagram |
+| 05 | **More Research** | Unpublished papers in the same numbered list, labelled "Not yet published", each with an in-page PDF reader and a link to open the PDF |
+| 06 | **Achievements & Certificates** | Achievement timeline with proof links, and a certificate carousel |
+| 07 | **Contact** | Email as the main action, one-click copy, LinkedIn, GitHub, Instagram |
 
 ## Features
 
@@ -161,6 +162,8 @@ Optional keys: `TUJUAN` (goal), `TEKNIK` (methods), `HASIL` (the first two point
 ### Adding a publication
 
 Copy `content/id/publications/_template.txt`, fill it in, and list the file name under `PUBLIKASI:` in `content/manifest.txt`. `STATUS: proses` shows "In progress"; anything else shows "Published".
+
+Unpublished papers go in More Research: copy `content/id/research/_template.txt`, put the PDF in `assets/research/<slug>.pdf`, set `PDF:` to that path, and list the slug under `RISET_LAINNYA:` in `content/manifest.txt`. `STATUS: belum terbit` shows "Not yet published".
 
 ### Photo, CV, and certificates
 

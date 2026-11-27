@@ -47,6 +47,8 @@ MORE_EMPTY: Proyek lain sedang disiapkan. Karya baru akan muncul di sini setelah
 MORE_FILTER_LABEL: Saring menurut kategori
 FILTER_ALL: Semua proyek
 PUBLICATIONS_TITLE: Riset & Publikasi
+RESEARCH_TITLE: Riset Lainnya
+RESEARCH_LEAD: Paper penelitian yang belum dipublikasikan. Setiap paper bisa dibaca sebagai PDF.
 ACHIEVEMENTS_TITLE: Prestasi & Sertifikat
 CERTIFICATES_TITLE: Sertifikat
 
@@ -72,6 +74,9 @@ PUB_READ: Baca artikel
 PUB_BOOK: Lihat buku
 PUB_PUBLISHED: Terbit
 PUB_IN_PROGRESS: Dalam proses
+PUB_UNPUBLISHED: Belum dipublikasikan
+PUB_PDF_PREVIEW: Baca paper
+PUB_PDF_OPEN: Buka PDF di tab baru
 
 CERT_VIEW: Lihat sertifikat
 CERT_PDF: Pratinjau PDF

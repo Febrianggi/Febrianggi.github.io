@@ -1,0 +1,15 @@
+# ============================================================
+# TEMPLATE RISET LAINNYA (file ini tidak ditampilkan)
+# Untuk paper yang belum dipublikasikan.
+# 1. Salin file ini, ganti namanya, misalnya paper-baru.txt
+# 2. Taruh PDF-nya di assets/research/paper-baru.pdf
+# 3. Tambahkan "- paper-baru" ke daftar RISET_LAINNYA di content/manifest.txt
+# STATUS: belum terbit  -> label "Not yet published"
+# ============================================================
+
+JUDUL:
+JENIS: Naskah penelitian
+STATUS: belum terbit
+PENULIS:
+RINGKASAN:
+PDF:

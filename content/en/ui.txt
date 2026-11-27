@@ -43,6 +43,8 @@ MORE_EMPTY: More projects are on the way. New work will appear here as it is pub
 MORE_FILTER_LABEL: Filter by category
 FILTER_ALL: All projects
 PUBLICATIONS_TITLE: Research & Publications
+RESEARCH_TITLE: More Research
+RESEARCH_LEAD: Research papers that have not been published yet. Each one can be read as a PDF.
 ACHIEVEMENTS_TITLE: Achievements & Certificates
 CERTIFICATES_TITLE: Certificates
 
@@ -68,6 +70,9 @@ PUB_READ: Read the article
 PUB_BOOK: View the book
 PUB_PUBLISHED: Published
 PUB_IN_PROGRESS: In progress
+PUB_UNPUBLISHED: Not yet published
+PUB_PDF_PREVIEW: Read the paper
+PUB_PDF_OPEN: Open PDF in a new tab
 
 CERT_VIEW: View certificate
 CERT_PDF: Preview PDF
