@@ -21,6 +21,8 @@ PROYEK_LAINNYA:
 - rasio-multilevel
 - pca-kmeans-whr
 - gff-farma
+- ssa-jakarta-temperature
+- ai-image-detector
 
 # Paper yang belum dipublikasikan untuk bagian "More Research".
 # File-nya di content/id/research/<slug>.txt, PDF di assets/research/<slug>.pdf.
