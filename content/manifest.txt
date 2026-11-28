@@ -30,6 +30,7 @@ RISET_LAINNYA:
 - bauxite-grey-markov
 - doomscrolling-big-five
 - hdi-gdi-multivariate
+- asean-financial-resilience-ppom
 
 PUBLIKASI:
 - rupiah-control-chart

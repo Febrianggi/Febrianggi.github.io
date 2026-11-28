@@ -1,0 +1,6 @@
+JUDUL: Financial Resilience in ASEAN Countries: A Confirmatory Study of Demographic, Socioeconomic, and Digital Access Factors with a Partial Proportional Odds Model
+JENIS: Research manuscript
+STATUS: belum terbit
+PENULIS: Febrianggi Caesar Immanuel, Rahiyang Raja Niskala Prabasmoro, I Gede Nyoman Mindra Jaya
+RINGKASAN: Using Global Findex 2021–2023 microdata from six ASEAN countries (5,359 respondents), this confirmatory study models emergency-fund resilience with a Partial Proportional Odds Model after proportional odds fail. Allowing non-proportional effects for education, urbanicity, and internet access lowers AIC from 10,214.5 to 10,192.18 (LRT p < 0.001), confirming that higher income, older age, and saving raise resilience while country gaps remain wide.
+PDF: assets/research/asean-financial-resilience-ppom.pdf
