@@ -31,6 +31,7 @@ RISET_LAINNYA:
 - doomscrolling-big-five
 - hdi-gdi-multivariate
 - asean-financial-resilience-ppom
+- indonesia-carbon-hydropower-arima
 
 PUBLIKASI:
 - rupiah-control-chart

@@ -70,7 +70,7 @@ PUB_PUBLISHED: Published
 PUB_IN_PROGRESS: In progress
 PUB_UNPUBLISHED: Not yet published
 PUB_PDF_PREVIEW: Read the paper
-PUB_PDF_OPEN: Open PDF in a new tab
+PUB_PDF_OPEN: Open in new tab
 CERT_VIEW: View certificate
 CERT_PDF: Preview PDF
 CERT_PREV: Previous certificate

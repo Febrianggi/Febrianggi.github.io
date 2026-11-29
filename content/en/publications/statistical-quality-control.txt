@@ -7,6 +7,11 @@ PENULIS: Prof. Yuyun Hidayat, Febrianggi C. I., Rayyan I. F., Rovita D. P., Greg
 WADAH: 
 TANGGAL: 
 RINGKASAN: An introductory book on statistical quality control, written as a team under the guidance of Prof. Yuyun Hidayat.
+TEKNIK: Statistical Quality Control, control charts, process monitoring
+TOOLS: 
+METODE: Collaborative textbook compilation covering foundational statistical quality control principles, control-chart construction, and process monitoring examples under the supervision of Prof. Yuyun Hidayat.
+HASIL:
+- Published as a collaborative introductory reference book on statistical quality control, available on Google Play Books.
 SAMPUL: assets/publications/statistical-quality-control.webp
 SAMPUL_ALT: Cover of the book Statistical Quality Control, white title over a gold chart
 LINK: https://play.google.com/store/books/details?id=x0sCEgAAQBAJ

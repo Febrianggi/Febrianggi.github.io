@@ -641,19 +641,33 @@ main:focus { outline: none; }
 
 /* More Research: kartu berjajar ke samping, digeser horizontal. */
 [data-slot="research"] .pub-items {
-  grid-auto-flow: column; grid-auto-columns: minmax(17rem, 22rem); gap: var(--s4);
+  grid-auto-flow: column; grid-auto-columns: min(22rem, 86vw); gap: var(--s4);
   overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; cursor: grab;
   border-top: 0; padding-bottom: var(--s3);
 }
 [data-slot="research"] .pub {
-  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--s3);
-  padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--s2);
+  padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
 }
 [data-slot="research"] .pub-items.is-dragging { cursor: grabbing; user-select: none; }
-[data-slot="research"] .pub-num { font-size: 1rem; }
-[data-slot="research"] .pub-main { grid-template-rows: auto auto auto 1fr auto; }
-[data-slot="research"] .pub-main h3 { font-size: 1.05rem; }
-[data-slot="research"] .summary { font-size: 0.9rem; }
+[data-slot="research"] .pub-num { font-size: 0.9rem; line-height: 1.2; }
+[data-slot="research"] .pub-main { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+[data-slot="research"] .pub-main h3 {
+  font-size: 1rem; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+[data-slot="research"] .authors {
+  font-size: 0.85rem; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+[data-slot="research"] .summary {
+  font-size: 0.88rem; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+[data-slot="research"] .chips { margin-top: var(--s1); }
+[data-slot="research"] .actions { margin-top: auto; padding-top: var(--s1); gap: var(--s1) var(--s3); }
+[data-slot="research"] .actions .btn-sm { min-height: 2.25rem; padding-inline: 0.75rem; font-size: 0.85rem; }
+[data-slot="research"] .actions .text-link { min-height: 2.25rem; font-size: 0.85rem; }
 
 /* ---------------------------------------------------------------------
    Prestasi (linimasa) & sertifikat (carousel)

@@ -3,4 +3,12 @@ JENIS: Research manuscript
 STATUS: belum terbit
 PENULIS: Rahiyang Raja Niskala Prabasmoro, Febrianggi Caesar Immanuel, Intan Maharani, Gregorius Adiyatma Pradana
 RINGKASAN: The well-being profiles of 147 countries in the World Happiness Report 2025 are reduced with PCA and then grouped with K-Means. Three principal components explain 88.17% of the variance, and two clusters (67 and 78 countries) separate developing countries from those with higher well-being.
+TEKNIK: Principal Component Analysis (PCA), K-Means Clustering, KMO & Bartlett's test, Silhouette & Elbow evaluation
+TOOLS: R
+METODE: Six core indicators from the World Happiness Report 2025 across 147 countries (Log GDP per Capita, Social Support, Healthy Life Expectancy, Freedom to Make Life Choices, Generosity, and Perceptions of Corruption) were preprocessed and tested for factorability. Generosity was dropped after scoring a KMO of 0.36, while Bartlett's test confirmed significant inter-variable correlation (chi-square = 271.634, p = 1.513e-56).
+
+Principal Component Analysis reduced the remaining indicators to three components capturing 88.17% of total variance, and K-Means clustering was evaluated using both Elbow (k = 4) and Silhouette (k = 2) criteria, selecting k = 2 for the strongest separation and compactness.
+HASIL:
+- Three principal components explain 88.17% of the variance across 147 countries.
+- Silhouette optimization selects k = 2 clusters (67 and 78 countries after outlier/missing handling), separating developing nations from higher well-being countries such as Finland, Denmark, and Sweden.
 PDF: assets/research/well-being-pca-kmeans.pdf

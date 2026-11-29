@@ -3,4 +3,13 @@ JENIS: Research manuscript
 STATUS: belum terbit
 PENULIS: Febrianggi Caesar Immanuel, Rahiyang Raja Niskala Prabasmoro, I Gede Nyoman Mindra Jaya
 RINGKASAN: Using Global Findex 2021–2023 microdata from six ASEAN countries (5,359 respondents), this confirmatory study models emergency-fund resilience with a Partial Proportional Odds Model after proportional odds fail. Allowing non-proportional effects for education, urbanicity, and internet access lowers AIC from 10,214.5 to 10,192.18 (LRT p < 0.001), confirming that higher income, older age, and saving raise resilience while country gaps remain wide.
+TEKNIK: Partial Proportional Odds Model (PPOM), ordinal logistic regression, VIF check, nominal_test, Likelihood Ratio Test
+TOOLS: R, RStudio
+METODE: Global Findex 2021–2023 microdata covering 5,359 respondents across six ASEAN countries were screened for multicollinearity (VIF) and tested for the proportional odds assumption in RStudio using nominal_test() and cumulative link models (clm).
+
+Because education, urbanicity, and internet access violated proportional odds, a Partial Proportional Odds Model (PPOM) was fitted to relax those slopes while keeping proportional effects for the remaining predictors, and evaluated via AIC and the Likelihood Ratio Test.
+HASIL:
+- Relaxing proportional odds for education, urbanicity, and internet access improves model fit, lowering AIC from 10,214.5 to 10,192.18 (LRT p < 0.001).
+- Higher income quintiles, older age, saving behavior, and internet access significantly increase emergency-fund resilience, while being out of the workforce reduces it.
+- Substantial cross-country disparities persist across the six ASEAN economies even after controlling for individual traits.
 PDF: assets/research/asean-financial-resilience-ppom.pdf

@@ -3,4 +3,13 @@ JENIS: Research manuscript
 STATUS: belum terbit
 PENULIS: Febrianggi Caesar Immanuel, Azmi Syafiq Ismail, Defi Yusti Faidah
 RINGKASAN: Monthly Brent crude prices from May 1987 to May 2026 (468 observations, EIA data) are modelled with the Box-Jenkins approach. After a Box-Cox transformation and first differencing, ARIMA(1,1,2) is chosen from 25 candidates and used to forecast six months ahead.
+TEKNIK: Box-Jenkins ARIMA(1,1,2), Box-Cox transformation, Augmented Dickey-Fuller test, residual diagnostics
+TOOLS: R
+METODE: Monthly Brent crude oil prices from the U.S. Energy Information Administration (May 1987 to May 2026, 468 observations) were modeled using the three-stage Box-Jenkins workflow: identification, parameter estimation, and diagnostic checking.
+
+Variance was stabilized with a Box-Cox transformation (lambda = -0.38) and mean stationarity was achieved through first-order differencing, confirmed by the Augmented Dickey-Fuller test (p = 0.01). Twenty-five candidate ARIMA specifications were compared using parameter significance, AIC, and BIC.
+HASIL:
+- ARIMA(1,1,2) was selected as the best model with all terms significant (p < 0.001) and a forecast MAPE of 2.628%.
+- Residual diagnostics passed normality (p = 0.078), white noise (p = 0.8301), and variance homogeneity (p = 0.8369).
+- Six-month forecasts indicate a gradual downward trend with widening confidence intervals reflecting commodity volatility.
 PDF: assets/research/brent-oil-arima.pdf

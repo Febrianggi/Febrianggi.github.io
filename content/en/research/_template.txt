@@ -5,6 +5,7 @@
 # 2. Taruh PDF-nya di assets/research/paper-baru.pdf
 # 3. Tambahkan "- paper-baru" ke daftar RISET_LAINNYA di content/manifest.txt
 # STATUS: belum terbit  -> label "Not yet published"
+# TOOLS: dipisah koma, harus sama dengan NAMA di tools.txt
 # ============================================================
 
 JUDUL:
@@ -12,4 +13,9 @@ JENIS: Naskah penelitian
 STATUS: belum terbit
 PENULIS:
 RINGKASAN:
+TEKNIK:
+TOOLS:
+METODE:
+HASIL:
+- 
 PDF:

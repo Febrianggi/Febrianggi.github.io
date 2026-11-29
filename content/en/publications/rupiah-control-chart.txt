@@ -16,5 +16,13 @@ PENULIS: Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrian
 WADAH: BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70
 TANGGAL: 10 August 2026
 RINGKASAN: Monthly exchange rates for 155 currencies from April 2021 to April 2026 are analyzed with control charts and standardized comparisons to assess the rupiah's position.
+TEKNIK: X-bar control chart, ±2 standard deviation control limits, standardized cross-currency comparison
+TOOLS: Python, Google Colab, Excel
+METODE: Monthly exchange rate series for 155 global currencies from April 2021 to April 2026 were evaluated using an X-bar control chart with ±2 standard deviation upper and lower control limits around the center line.
+
+Standardized comparisons were then computed across currencies to benchmark the Indonesian rupiah's relative stability and out-of-control movements over the observation window.
+HASIL:
+- Published in BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70 (10 August 2026).
+- Benchmarks the rupiah's monthly exchange-rate performance against 155 global currencies using statistical control limits.
 SAMPUL: 
 LINK: https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365

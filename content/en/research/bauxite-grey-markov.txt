@@ -3,4 +3,12 @@ JENIS: Research manuscript
 STATUS: belum terbit
 PENULIS: Azmi Syafiq Ismail, Febrianggi Caesar Immanuel
 RINGKASAN: Indonesia's 2019 to 2024 bauxite reserve data from BPS have only a few observations, so Grey models are used. Grey-Markov reaches a MAPE of 3.95%, lower than 4.32% for Grey GM(1,1), and is used to project reserves for 2025 to 2027.
+TEKNIK: Grey GM(1,1), Grey-Markov(1,1), Markov Chain residual correction, MAPE comparison
+TOOLS: 
+METODE: Because Indonesia's bauxite reserve series from BPS (2019 to 2024) has only six annual observations with a fluctuating pattern, classical time series models are unsuitable. A baseline Grey GM(1,1) model was first fitted to capture the underlying trend.
+
+Residual errors from GM(1,1) were then partitioned into states and modeled with a Markov Chain transition matrix (Grey-Markov) to adaptively correct forecast deviations, with accuracy compared using Mean Absolute Percentage Error (MAPE).
+HASIL:
+- Grey-Markov(1,1) improves forecasting accuracy over baseline Grey GM(1,1), reducing MAPE from 4.32% to 3.95%.
+- Projections for 2025 to 2027 indicate a relatively stable, slightly declining reserve trend to inform national mineral resource planning.
 PDF: assets/research/bauxite-grey-markov.pdf

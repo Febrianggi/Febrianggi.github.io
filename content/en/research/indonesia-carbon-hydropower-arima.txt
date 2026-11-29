@@ -1,0 +1,15 @@
+JUDUL: Forecasting Indonesia's Carbon Emissions: Assessing Hydropower as a Renewable Energy Alternative
+JENIS: Research manuscript
+STATUS: belum terbit
+PENULIS: Febrianggi Caesar Immanuel, Gregorius Adiyatma Pradana, Rayyan Ilyas Fadani, Rahiyang Raja Niskala Prabasmoro, Defi Yusti Faidah
+RINGKASAN: Indonesia's annual per-capita CO₂ emissions from 1889 to 2024 (136 observations, Our World in Data) are forecast with ARIMA(2,1,2), reaching a test-set MAPE of 12.08% and projecting a rise from 2.90 tons in 2025 to 3.38 tons in 2034. Comparing energy sources by output, life-cycle emissions, and mortality points to expanding hydropower and mini-hydropower as a practical pathway for Indonesia's energy transition.
+TEKNIK: ARIMA(2,1,2), Box-Cox transformation, ADF & KPSS stationarity tests, Ljung-Box & Jarque-Bera diagnostics, descriptive energy comparison
+TOOLS: 
+METODE: Annual Indonesian per-capita CO₂ emissions from Our World in Data (1889 to 2024, 136 observations) were split into training (1889–2014) and test (2015–2024) sets. Variance was adjusted with a Box-Cox transformation (lambda = 0.9468) and first-order differencing (d = 1) achieved stationarity (ADF = -5.285, p <= 0.01).
+
+Candidate ARIMA(p,1,q) orders (0 to 5) were screened by ACF/PACF and AIC, selecting ARIMA(2,1,2) (AIC = -322.01) before refitting on the full series for a 10-year forecast (95% CI). In parallel, descriptive statistics compared electricity generation, life-cycle greenhouse gas emissions, and mortality rates across energy sources.
+HASIL:
+- ARIMA(2,1,2) achieved a test-set MAPE of 12.08% (RMSE = 0.367, MAE = 0.306 tons CO₂ per capita) with no residual autocorrelation (Ljung-Box p > 0.90).
+- Per-capita CO₂ emissions are projected to rise from 2.90 tons in 2025 (95% CI: 2.73–3.06) to 3.38 tons in 2034 (95% CI: 2.78–3.99), alongside coal's 61.5% share of 2024 electricity generation.
+- Hydropower offers far lower life-cycle emissions (24 vs. 970 tCO₂e/GWh) and mortality (1.3 vs. >24 deaths/TWh) than coal, with Indonesia's 2025 output (31.85 TWh) leaving wide room for large-scale and mini-hydropower expansion.
+PDF: assets/research/indonesia-carbon-hydropower-arima.pdf

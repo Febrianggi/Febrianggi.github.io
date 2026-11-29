@@ -505,6 +505,44 @@ function renderMore(el, { more }) {
 /* ------------------------------------------------------------------
    Riset & publikasi: daftar bernomor
 ------------------------------------------------------------------- */
+function pubActions(pub, { detail = true } = {}) {
+  const type = norm(pub.JENIS || "");
+  const isBook = type.startsWith("buku") || type === "book";
+  const hasNotes = detail && Boolean(pub.METODE || pub.TEKNIK || pub.HASIL || pub.RINGKASAN);
+  return h("div", { class: "actions" },
+    pub.PDF && h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: e => openLightbox([{ type: "pdf", src: pub.PDF, alt: pub.JUDUL }], 0, e.currentTarget) }, svgIcon(ICON.doc), t("PUB_PDF_PREVIEW")),
+    hasNotes && h("button", { class: "text-link", type: "button", onclick: e => openResearch(pub, e.currentTarget) }, t("PROJECT_DETAIL")),
+    pub.PDF && h("a", { class: "text-link", href: pub.PDF, ...external }, t("PUB_PDF_OPEN"), svgIcon(ICON.external)),
+    pub.LINK && h("a", { class: "text-link", href: pub.LINK, ...external }, t(isBook ? "PUB_BOOK" : "PUB_READ"), svgIcon(ICON.external)),
+    pub.DOI && h("a", { class: "text-link", href: `https://doi.org/${pub.DOI}`, ...external }, `doi.org/${pub.DOI}`));
+}
+
+function openResearch(pub, trigger) {
+  const dialog = $("#project-dialog");
+  const status = norm(pub.STATUS || "terbit");
+  const tools = splitList(pub.TOOLS);
+  const results = listOf(pub.HASIL);
+  const pending = () => h("p", { class: "muted", text: t("PROJECT_PENDING") });
+
+  $("#project-dialog-kicker").textContent = [
+    pub.JENIS,
+    pub.TANGGAL || (status === "belum terbit" ? t("PUB_UNPUBLISHED") : status === "proses" ? t("PUB_IN_PROGRESS") : ""),
+  ].filter(Boolean).join(" · ");
+  $("#project-dialog-title").textContent = pub.JUDUL;
+  $("#project-dialog-body").replaceChildren(
+    (pub.TEKNIK || tools.length > 0) && h("dl", { class: "meta-list sheet-meta" },
+      pub.TEKNIK && h("div", {}, h("dt", { text: t("PROJECT_TECHNIQUE") }), h("dd", { text: pub.TEKNIK })),
+      tools.length > 0 && h("div", {}, h("dt", { text: t("PROJECT_TOOLS") }), h("dd", {}, toolChips(tools)))),
+    h("section", {}, h("h3", { text: t("PROJECT_SUMMARY") }), ...(pub.RINGKASAN ? paragraphs(pub.RINGKASAN) : [pending()])),
+    h("section", {}, h("h3", { text: t("PROJECT_METHOD") }), ...(pub.METODE ? paragraphs(pub.METODE) : [pending()])),
+    h("section", {}, h("h3", { text: t("PROJECT_RESULTS") }),
+      results.length ? h("ul", { class: "result-list" }, results.map(r => h("li", { text: r }))) : pending()),
+    pub.KONTRIBUSI && h("section", {}, h("h3", { text: t("PROJECT_CONTRIBUTION") }), ...paragraphs(pub.KONTRIBUSI)),
+    (pub.PDF || pub.LINK || pub.DOI) && pubActions(pub, { detail: false }));
+  openDialog(dialog, trigger);
+  dialog.scrollTop = 0;
+}
+
 function renderPublications(el, pubs, wrap = pubs.length) {
   if (!pubs.length) return el.replaceChildren(emptyBox());
   const me = norm((state.profile.NAMA || "Febrianggi").split(" ")[0]);
@@ -512,10 +550,10 @@ function renderPublications(el, pubs, wrap = pubs.length) {
     if (pub.error) return h("li", { class: "pub" }, errorBox(pub.error, () => renderAllContent()));
     const status = norm(pub.STATUS || "terbit");
     const published = status !== "proses" && status !== "belum terbit";
-    const type = norm(pub.JENIS || "");
-    const isBook = type.startsWith("buku") || type === "book";
+    const tools = splitList(pub.TOOLS);
     const authors = splitList(pub.PENULIS).map((name, i, list) => [
       norm(name).includes(me) ? h("strong", { text: name }) : name, i < list.length - 1 ? ", " : ""]);
+    const hasActions = Boolean(pub.LINK || pub.DOI || pub.PDF || pub.METODE || pub.TEKNIK || pub.HASIL || pub.RINGKASAN);
     return h("li", { class: `pub reveal${pub.SAMPUL ? " pub-with-cover" : ""}` },
       h("p", { class: "pub-num", "aria-hidden": "true", text: pad2((index % wrap) + 1) }),
       h("article", { class: "pub-main", "aria-labelledby": `pub-${pub.slug}` },
@@ -526,11 +564,8 @@ function renderPublications(el, pubs, wrap = pubs.length) {
         authors.length > 0 && h("p", { class: "authors" }, authors.flat()),
         pub.WADAH && h("p", { class: "venue", text: pub.WADAH }),
         pub.RINGKASAN && h("p", { class: "summary", text: pub.RINGKASAN }),
-        (pub.LINK || pub.DOI || pub.PDF) && h("div", { class: "actions" },
-          pub.PDF && h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: e => openLightbox([{ type: "pdf", src: pub.PDF, alt: pub.JUDUL }], 0, e.currentTarget) }, svgIcon(ICON.doc), t("PUB_PDF_PREVIEW")),
-          pub.PDF && h("a", { class: "text-link", href: pub.PDF, ...external }, t("PUB_PDF_OPEN"), svgIcon(ICON.external)),
-          pub.LINK && h("a", { class: "text-link", href: pub.LINK, ...external }, t(isBook ? "PUB_BOOK" : "PUB_READ"), svgIcon(ICON.external)),
-          pub.DOI && h("a", { class: "text-link", href: `https://doi.org/${pub.DOI}`, ...external }, `doi.org/${pub.DOI}`))),
+        tools.length > 0 && toolChips(tools),
+        hasActions && pubActions(pub)),
       pub.SAMPUL && h("button", {
         class: "pub-cover", type: "button", "aria-label": `${t("IMAGE_ZOOM")}: ${pub.SAMPUL_ALT || pub.JUDUL}`,
         onclick: e => openLightbox([{ type: "image", src: pub.SAMPUL, alt: pub.SAMPUL_ALT || pub.JUDUL }], 0, e.currentTarget),
