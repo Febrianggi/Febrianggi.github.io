@@ -510,8 +510,7 @@ function pubActions(pub, { detail = true } = {}) {
   const isBook = type.startsWith("buku") || type === "book";
   const hasNotes = detail && Boolean(pub.METODE || pub.TEKNIK || pub.HASIL || pub.RINGKASAN);
   return h("div", { class: "actions" },
-    pub.PDF && h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: e => openLightbox([{ type: "pdf", src: pub.PDF, alt: pub.JUDUL }], 0, e.currentTarget) }, svgIcon(ICON.doc), t("PUB_PDF_PREVIEW")),
-    hasNotes && h("button", { class: "text-link", type: "button", onclick: e => openResearch(pub, e.currentTarget) }, t("PROJECT_DETAIL")),
+    hasNotes && h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: e => openResearch(pub, e.currentTarget) }, svgIcon(ICON.doc), t("PROJECT_DETAIL")),
     pub.PDF && h("a", { class: "text-link", href: pub.PDF, ...external }, t("PUB_PDF_OPEN"), svgIcon(ICON.external)),
     pub.LINK && h("a", { class: "text-link", href: pub.LINK, ...external }, t(isBook ? "PUB_BOOK" : "PUB_READ"), svgIcon(ICON.external)),
     pub.DOI && h("a", { class: "text-link", href: `https://doi.org/${pub.DOI}`, ...external }, `doi.org/${pub.DOI}`));

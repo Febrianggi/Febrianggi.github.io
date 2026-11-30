@@ -665,9 +665,9 @@ main:focus { outline: none; }
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 [data-slot="research"] .chips { margin-top: var(--s1); }
-[data-slot="research"] .actions { margin-top: auto; padding-top: var(--s1); gap: var(--s1) var(--s3); }
-[data-slot="research"] .actions .btn-sm { min-height: 2.25rem; padding-inline: 0.75rem; font-size: 0.85rem; }
-[data-slot="research"] .actions .text-link { min-height: 2.25rem; font-size: 0.85rem; }
+[data-slot="research"] .actions { margin-top: auto; padding-top: var(--s2); gap: var(--s2) var(--s3); }
+[data-slot="research"] .actions .btn-sm { padding-inline: 0.85rem; font-size: 0.85rem; }
+[data-slot="research"] .actions .text-link { font-size: 0.85rem; }
 
 /* ---------------------------------------------------------------------
    Prestasi (linimasa) & sertifikat (carousel)
