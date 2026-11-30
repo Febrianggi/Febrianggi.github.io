@@ -65,12 +65,12 @@ IMAGE_PENDING: Screenshot coming soon
 IMAGE_ZOOM: Enlarge image
 IMAGE_SHOW: Show image {i}
 PUB_READ: Read the article
-PUB_BOOK: View the book
+PUB_BOOK: Read the book
 PUB_PUBLISHED: Published
 PUB_IN_PROGRESS: In progress
 PUB_UNPUBLISHED: Not yet published
 PUB_PDF_PREVIEW: Read the paper
-PUB_PDF_OPEN: Open in new tab
+PUB_PDF_OPEN: Read the paper
 CERT_VIEW: View certificate
 CERT_PDF: Preview PDF
 CERT_PREV: Previous certificate
