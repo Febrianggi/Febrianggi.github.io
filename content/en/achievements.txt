@@ -1,9 +1,9 @@
 # ============================================================
-# PRESTASI
+# ACHIEVEMENTS
 # ------------------------------------------------------------
-# Satu prestasi per blok, pisahkan dengan ---
-# LINK: tautan bukti. "#cert:<nama file sertifikat>" membuka sertifikat itu
-#       dan menggeser carousel Certificates ke sana.
+# One achievement per block, separated by ---
+# LINK: proof link. "#cert:<certificate filename>" opens that
+#       certificate and moves the Certificates carousel to it.
 # ============================================================
 
 JUDUL: 1st Place, Most Outstanding Student (Mapres), Statistics Class of 2024

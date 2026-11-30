@@ -1,13 +1,12 @@
 # ============================================================
-# PUBLIKASI
+# PUBLICATION
 # ------------------------------------------------------------
-# JENIS: Artikel jurnal / Buku / Prosiding / Naskah (bebas)
-# STATUS: terbit  atau  proses   (proses = belum dipublikasikan)
-# SAMPUL: path gambar sampul (opsional, hanya untuk buku)
-# LINK: tautan publikasi. Kosong = tombol tidak muncul.
+# JENIS: Journal article / Book / Proceedings / Manuscript
+# STATUS: terbit (Published) or proses (In progress)
+# SAMPUL: cover image path (optional)
+# LINK: publication URL (empty hides the link)
 # ============================================================
-# TODO: cek ulang penulis, volume, dan halaman. Detail ini diambil
-# dari situs rekan penulis karena halaman jurnal terkunci verifikasi.
+# Note: verify authors, volume, and page range once journal access opens.
 
 JUDUL: Analysis of the Rupiah's Performance Against Global Currencies Using an X Control Chart
 JENIS: Journal article

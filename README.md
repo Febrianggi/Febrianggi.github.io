@@ -35,8 +35,8 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 | Text / secondary / muted | `#ECF9FA` / `#B4C5C9` / `#95A9AE` | Body copy and metadata |
 | Border | `rgba(236,249,250,0.10)` | Separators |
 
-- **Type:** Plus Jakarta Sans with a fluid scale from `clamp()`: hero 42 to 72 px, section titles 32 to 44 px, project titles 26 to 36 px, card titles 18 to 22 px, body 15 to 17 px, metadata 13 to 14 px.
-- **Spacing:** 4 px steps (`--s1` to `--s9`), content width 1280 px, section gap 72 to 120 px.
+- **Type:** Plus Jakarta Sans with a fluid scale from `clamp()`: hero 42 to 72 px, section titles 32 to 44 px, card titles 18 to 22 px, body 15 to 17 px, metadata 13 to 14 px.
+- **Spacing:** 4 px steps (`--s1` to `--s6`), content width 1280 px, section gap 72 to 120 px.
 - **Radius:** 6 px chips, 10 px buttons, 16 px cards and images.
 - **Contrast:** every text and background pair is at least 6:1 (WCAG AA).
 
@@ -48,8 +48,8 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 | 01 | **About & Core Competencies** | About Me, Education, achievement highlights, technical skills in groups |
 | 02 | **Selected Projects** | One case study per row with a large screenshot (sides alternate on desktop), methods, tools, key results, links, and method notes |
 | 03 | **More Projects** | Card gallery (3 / 2 / 1 columns) with optional category filter; tidy empty state while the list is empty |
-| 04 | **Research & Publications** | Numbered list with status, type, date, authors, venue, abstract, DOI or link, and book cover |
-| 05 | **More Research** | Unpublished papers in the same numbered list, labelled "Not yet published", each with an in-page PDF reader and a link to open the PDF |
+| 04 | **Research & Publications** | Numbered list with status, type, date, authors, venue, abstract, tool chips, method notes, DOI or link, and book cover |
+| 05 | **More Research** | Horizontal scrolling card row of unpublished papers labelled "Not yet published", each with tool chips, method notes, and a direct PDF link |
 | 06 | **Achievements & Certificates** | Achievement timeline with proof links, and a certificate carousel |
 | 07 | **Contact** | Email as the main action, one-click copy, LinkedIn, GitHub, Instagram |
 
@@ -59,7 +59,7 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 - **English only.** All site text lives in `content/en/`, one complete file per section.
 - **Technical skills** are shown in groups as a plain list. They do not link to or filter the projects.
 - **Category filter** in More Projects, built from the `KATEGORI` values. It only appears when the projects use two or more categories.
-- **Project media:** a large screenshot shown whole (no cropping), thumbnails when a project has several images, and a lightbox with zoom and arrow-key navigation. PDFs open in place.
+- **Project media:** a large screenshot shown whole (no cropping), thumbnails when a project has several images, and a lightbox with zoom and arrow-key navigation. Certificate PDFs preview in the lightbox; research paper PDFs open in a new tab.
 - **Navigation:** sticky header that turns solid after scrolling, an underline on the section in view, an accessible mobile menu (closes on link, Escape, or outside click), and a back-to-top button.
 - **Motion (moderate):** staggered hero entrance, scroll reveal with `IntersectionObserver`, a slowly floating profile photo, hover lifts on cards, and a subtle cursor glow. Everything stops when the device asks for reduced motion, and content is never hidden if the observer is missing or fails.
 - **SEO and sharing:** description, canonical URL, Open Graph and Twitter cards with `assets/social/og-image.png`, `Person` structured data, and an SVG favicon.

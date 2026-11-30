@@ -1,9 +1,7 @@
 # ============================================================
-# TENTANG AKU
+# ABOUT ME
 # ------------------------------------------------------------
-# Tulis bebas. Pisahkan paragraf dengan satu baris kosong.
-# Teks di bawah hanya draf dari fakta yang sudah kamu berikan,
-# silakan tulis ulang dengan gayamu sendiri.
+# Separate paragraphs with a blank line.
 # ============================================================
 
 TEKS: I am a Statistics student at Universitas Padjadjaran, class of 2024. Most of my work is in data analysis: preparing the data, choosing the method, and presenting the results in a form people can read.

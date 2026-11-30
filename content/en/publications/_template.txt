@@ -1,16 +1,22 @@
 # ============================================================
-# TEMPLATE PUBLIKASI BARU (file ini tidak ditampilkan)
-# 1. Salin file ini, ganti namanya, misalnya paper-baru.txt
-# 2. Isi kunci di bawah. Untuk naskah yang belum terbit tulis STATUS: proses
-# 3. Tambahkan "- paper-baru" ke daftar PUBLIKASI di content/manifest.txt
+# PUBLICATION TEMPLATE (not displayed on the site)
+# 1. Copy this file and rename it, e.g. new-paper.txt
+# 2. Fill in the keys below. Use STATUS: proses for manuscripts in progress.
+# 3. Add "- new-paper" under PUBLIKASI in content/manifest.txt
 # ============================================================
 
 JUDUL:
-JENIS: Artikel jurnal
+JENIS: Journal article
 STATUS: proses
 PENULIS:
 WADAH:
 TANGGAL:
 RINGKASAN:
+TEKNIK:
+TOOLS:
+METODE:
+HASIL:
+-
 SAMPUL:
 LINK:
+DOI:

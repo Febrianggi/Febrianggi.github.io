@@ -1,12 +1,12 @@
-// Pembaca konten .txt: parser format "KUNCI: nilai" + loader.
+// Plain .txt content loader and "KEY: value" parser.
 //
-// Aturan format (lihat juga README.md):
-//   KUNCI: nilai             -> kunci huruf besar (A-Z, 0-9, _) di awal baris
-//   baris lanjutan           -> menyambung nilai kunci sebelumnya
-//   (baris kosong)           -> pemisah paragraf
-//   - item                   -> jika semua baris diawali "- ", nilainya jadi daftar
-//   ---                      -> pemisah entri (untuk file berisi banyak entri)
-//   # komentar               -> diabaikan
+// Format rules (see also README.md):
+//   KEY: value               -> uppercase key (A-Z, 0-9, _) at the start of a line
+//   continuation line        -> appends to the previous key's value
+//   (blank line)             -> separates paragraphs
+//   - item                   -> if all non-empty lines start with "- ", parsed as a list
+//   ---                      -> separates records in multi-entry files
+//   # comment                -> ignored
 
 const KEY_LINE = /^([A-Z][A-Z0-9_]*):[ \t]?(.*)$/;
 
@@ -46,7 +46,7 @@ function finalize(record) {
     if (filled.length && filled.every(l => l.startsWith("- "))) {
       out[key] = filled.map(l => l.slice(2).trim());
     } else {
-      // gabungkan baris menjadi paragraf, baris kosong = paragraf baru
+      // Join wrapped lines into paragraphs; blank lines start a new paragraph.
       out[key] = lines.join("\n").split(/\n{2,}/).map(p => p.replace(/\n/g, " ").trim()).filter(Boolean).join("\n\n");
     }
   }
@@ -74,23 +74,23 @@ async function fetchText(path) {
 
 const cache = new Map();
 
-/** Muat file konten. `file` relatif terhadap content/en/, misalnya "about.txt". */
-export async function load(file, lang = "id", { shared = false } = {}) {
-  const id = `${lang}:${shared}:${file}`;
+/** Load a content file. `file` is relative to content/en/ (or content/ when shared is true). */
+export async function load(file, { shared = false } = {}) {
+  const id = `${shared}:${file}`;
   if (cache.has(id)) return cache.get(id);
 
-  const promise = (async () => parse(await fetchText(shared ? `content/${file}` : `content/${lang}/${file}`)))();
+  const promise = (async () => parse(await fetchText(shared ? `content/${file}` : `content/en/${file}`)))();
 
   cache.set(id, promise);
   promise.catch(() => cache.delete(id));
   return promise;
 }
 
-/** Ubah "a, b, c" menjadi ["a","b","c"]. */
+/** Convert "a, b, c" into ["a", "b", "c"]. */
 export const splitList = value => (Array.isArray(value) ? value : (value || "").split(","))
   .map(s => s.trim()).filter(Boolean);
 
-/** Ubah daftar "path | alt" menjadi [{src, alt}]. */
+/** Convert "path | alt" entries into [{ src, alt }]. */
 export const parseImages = value => (Array.isArray(value) ? value : (value ? [value] : []))
   .map(item => {
     const [src, ...alt] = item.split("|");

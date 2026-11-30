@@ -1,33 +1,31 @@
 # ============================================================
-# TEMPLATE PROYEK LAINNYA (file ini tidak ditampilkan)
+# MORE PROJECTS TEMPLATE (not displayed on the site)
 # ------------------------------------------------------------
-# Untuk proyek kecil yang cukup tampil sebagai kartu ringkas.
-# 1. Salin file ini, ganti namanya, misalnya analisis-survei.txt
-# 2. Isi kunci di bawah.
-# 3. Tambahkan "- analisis-survei" ke daftar PROYEK_LAINNYA
-#    di content/manifest.txt
-# 4. Opsional: buat content/en/more-projects/analisis-survei.txt
-#    berisi kunci yang diterjemahkan saja.
+# For smaller projects displayed as compact cards.
+# 1. Copy this file and rename it, e.g. survey-analysis.txt
+# 2. Fill in the keys below.
+# 3. Add "- survey-analysis" under PROYEK_LAINNYA in content/manifest.txt
 #
-# Semua kunci opsional kecuali JUDUL. Yang kosong tidak ditampilkan.
-# KATEGORI:  misalnya Dashboard, Riset, R / Statistik. Tombol filter
-#            kategori muncul otomatis jika ada 2 kategori atau lebih.
-# RINGKASAN: 1-2 kalimat. Jika kosong, kartu menampilkan 2 poin HASIL.
-# GAMBAR:    screenshot untuk kartu (rasio 16:10), format "path | alt".
-#            THUMBNAIL: boleh dipakai jika gambar kartu berbeda.
+# All keys are optional except JUDUL. Empty keys are hidden.
+# KATEGORI:  e.g. Dashboard, Research, R / Statistics. Category filter
+#            buttons appear automatically when 2+ categories are used.
+# RINGKASAN: 1-2 sentences. If empty, the card shows 2 HASIL points.
+# GAMBAR:    card screenshot (16:10 ratio), formatted as "path | alt text".
+#            THUMBNAIL: optional if the card preview uses a different image.
 # ============================================================
 
 JUDUL:
 TAHUN:
 KATEGORI:
 RINGKASAN:
+METODE:
 HASIL:
-- temuan atau capaian pertama
-- temuan atau capaian kedua
+- first finding or highlight
+- second finding or highlight
 TEKNIK:
 TOOLS:
 GAMBAR:
-- assets/projects/nama-proyek/1.webp | Deskripsi singkat gambar
+- assets/projects/project-slug/1.webp | Short image description
 LINK_REPO:
 LINK_DEMO:
 LINK_LAPORAN:

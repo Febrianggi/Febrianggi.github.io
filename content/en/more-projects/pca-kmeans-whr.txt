@@ -1,4 +1,4 @@
-# PROYEK: PCA dan K-Means pada World Happiness Report
+# PROJECT: PCA and K-Means on the World Happiness Report
 
 JUDUL: PCA and K-Means Clustering
 SUBJUDUL: Grouping countries with World Happiness Report data

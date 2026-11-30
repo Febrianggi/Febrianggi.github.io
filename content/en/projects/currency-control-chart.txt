@@ -1,13 +1,13 @@
 # ============================================================
-# PROYEK: Currency Control Chart
+# PROJECT: Currency Control Chart
 # ------------------------------------------------------------
-# Kunci yang tersedia:
-#   JUDUL, SUBJUDUL, TAHUN, RINGKASAN, METODE (boleh beberapa paragraf),
-#   HASIL (daftar, tiap baris diawali "- "), KONTRIBUSI,
-#   TEKNIK (ringkasan metode satu baris, tampil di kartu),
-#   TOOLS (dipisah koma, harus sama dengan NAMA di tools.txt),
-#   GAMBAR (daftar "path | teks alt", maksimal 4 untuk grid 2x2),
-#   LINK_REPO, LINK_DEMO, LABEL_DEMO (teks tombol demo; kosong = "Buka dashboard")
+# Available keys:
+#   JUDUL, SUBJUDUL, TAHUN, RINGKASAN, METODE (supports multiple paragraphs),
+#   HASIL (list, each line starting with "- "), KONTRIBUSI,
+#   TEKNIK (one-line method summary shown on the card),
+#   TOOLS (comma-separated software/tool chips),
+#   GAMBAR (list of "path | alt text", up to 4 for the tiled gallery),
+#   LINK_REPO, LINK_DEMO, LABEL_DEMO (demo button text; empty = "Open dashboard")
 # ============================================================
 
 JUDUL: Currency Control Chart

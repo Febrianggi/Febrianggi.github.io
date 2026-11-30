@@ -1,4 +1,4 @@
-# TODO: pastikan link buku ini (diambil dari situs rekan penulis).
+# Note: verify book store link if updated.
 
 JUDUL: Statistical Quality Control
 JENIS: Book

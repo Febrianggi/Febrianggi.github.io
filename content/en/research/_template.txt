@@ -1,15 +1,15 @@
 # ============================================================
-# TEMPLATE RISET LAINNYA (file ini tidak ditampilkan)
-# Untuk paper yang belum dipublikasikan.
-# 1. Salin file ini, ganti namanya, misalnya paper-baru.txt
-# 2. Taruh PDF-nya di assets/research/paper-baru.pdf
-# 3. Tambahkan "- paper-baru" ke daftar RISET_LAINNYA di content/manifest.txt
-# STATUS: belum terbit  -> label "Not yet published"
-# TOOLS: dipisah koma, harus sama dengan NAMA di tools.txt
+# MORE RESEARCH TEMPLATE (not displayed on the site)
+# For unpublished research manuscripts with a local PDF.
+# 1. Copy this file and rename it, e.g. new-paper.txt
+# 2. Place the PDF at assets/research/new-paper.pdf
+# 3. Add "- new-paper" under RISET_LAINNYA in content/manifest.txt
+# STATUS: belum terbit -> shows "Not yet published"
+# TOOLS: comma-separated software/tool chips
 # ============================================================
 
 JUDUL:
-JENIS: Naskah penelitian
+JENIS: Research manuscript
 STATUS: belum terbit
 PENULIS:
 RINGKASAN:
@@ -17,5 +17,5 @@ TEKNIK:
 TOOLS:
 METODE:
 HASIL:
-- 
+-
 PDF:

@@ -1,8 +1,8 @@
 # ============================================================
-# KONTAK
+# CONTACT
 # ------------------------------------------------------------
-# Kosongkan nilai untuk menyembunyikan tautan (misalnya WHATSAPP).
-# WHATSAPP diisi nomor format internasional tanpa +, contoh 6281234567890
+# Leave a value empty to hide that link (for example WHATSAPP).
+# WHATSAPP uses international format without +, e.g. 6281234567890.
 # ============================================================
 
 EMAIL: febrianggicaesarimmanuel@gmail.com

@@ -34,8 +34,8 @@ Tata letak editorial gelap dengan aksen ilmiah. Token warnanya ada di bagian ata
 | Teks / sekunder / redup | `#ECF9FA` / `#B4C5C9` / `#95A9AE` | Isi teks dan metadata |
 | Garis | `rgba(236,249,250,0.10)` | Pemisah |
 
-- **Huruf:** Plus Jakarta Sans dengan skala fluid dari `clamp()`: hero 42 sampai 72 px, judul bagian 32 sampai 44 px, judul proyek 26 sampai 36 px, judul kartu 18 sampai 22 px, isi 15 sampai 17 px, metadata 13 sampai 14 px.
-- **Jarak:** kelipatan 4 px (`--s1` sampai `--s9`), lebar konten 1280 px, jarak antarbagian 72 sampai 120 px.
+- **Huruf:** Plus Jakarta Sans dengan skala fluid dari `clamp()`: hero 42 sampai 72 px, judul bagian 32 sampai 44 px, judul kartu 18 sampai 22 px, isi 15 sampai 17 px, metadata 13 sampai 14 px.
+- **Jarak:** kelipatan 4 px (`--s1` sampai `--s6`), lebar konten 1280 px, jarak antarbagian 72 sampai 120 px.
 - **Radius:** 6 px chip, 10 px tombol, 16 px kartu dan gambar.
 - **Kontras:** setiap pasangan teks dan latar minimal 6:1 (WCAG AA).
 
@@ -47,8 +47,8 @@ Tata letak editorial gelap dengan aksen ilmiah. Token warnanya ada di bagian ata
 | 01 | **About & Core Competencies** | About Me, pendidikan, sorotan prestasi, technical skills berkelompok |
 | 02 | **Selected Projects** | Satu studi kasus per baris dengan screenshot besar (sisi bergantian di desktop), metode, tools, hasil utama, tautan, dan catatan metodologi |
 | 03 | **More Projects** | Galeri kartu (3 / 2 / 1 kolom) dengan filter kategori opsional; catatan rapi saat daftarnya masih kosong |
-| 04 | **Research & Publications** | Daftar bernomor berisi status, jenis, tanggal, penulis, wadah, ringkasan, DOI atau tautan, dan sampul buku |
-| 05 | **More Research** | Paper yang belum dipublikasikan dalam daftar bernomor yang sama, berlabel "Not yet published", masing-masing dengan pembaca PDF di halaman dan tautan untuk membuka PDF |
+| 04 | **Research & Publications** | Daftar bernomor berisi status, jenis, tanggal, penulis, wadah, ringkasan, chip tools, catatan metodologi, DOI atau tautan, dan sampul buku |
+| 05 | **More Research** | Deretan kartu horizontal berisi paper yang belum dipublikasikan ("Not yet published"), masing-masing dengan chip tools, catatan metodologi, dan tautan langsung ke PDF |
 | 06 | **Achievements & Certificates** | Linimasa prestasi dengan tautan bukti, dan carousel sertifikat |
 | 07 | **Contact** | Email sebagai tombol utama, salin satu klik, LinkedIn, GitHub, Instagram |
 
@@ -58,7 +58,7 @@ Tata letak editorial gelap dengan aksen ilmiah. Token warnanya ada di bagian ata
 - **Hanya bahasa Inggris.** Semua teks situs ada di `content/en/`, satu file lengkap per bagian.
 - **Technical skills** tampil berkelompok sebagai daftar biasa. Bagian ini tidak menautkan atau menyaring proyek.
 - **Filter kategori** di More Projects, dibuat dari nilai `KATEGORI`. Hanya muncul jika proyeknya memakai dua kategori atau lebih.
-- **Media proyek:** screenshot besar ditampilkan utuh (tidak dipotong), thumbnail jika proyek punya beberapa gambar, dan lightbox dengan zoom serta navigasi tombol panah. PDF dibuka di tempat.
+- **Media proyek:** screenshot besar ditampilkan utuh (tidak dipotong), thumbnail jika proyek punya beberapa gambar, dan lightbox dengan zoom serta navigasi tombol panah. PDF sertifikat dibuka di lightbox; PDF paper riset dibuka di tab baru.
 - **Navigasi:** header lengket yang menjadi solid setelah di-scroll, garis bawah pada bagian yang sedang terlihat, menu HP yang aksesibel (tertutup saat tautan dipilih, Escape, atau klik di luar), dan tombol kembali ke atas.
 - **Gerak (moderat):** hero muncul bertahap, animasi muncul saat scroll dengan `IntersectionObserver`, foto profil melayang pelan, kartu sedikit terangkat saat hover, dan cahaya kursor tipis. Semuanya berhenti jika perangkat meminta gerak dikurangi, dan konten tidak pernah tersembunyi meski observer tidak tersedia atau gagal.
 - **SEO dan pratinjau tautan:** deskripsi, URL kanonik, kartu Open Graph dan Twitter dengan `assets/social/og-image.png`, data terstruktur `Person`, dan favicon SVG.

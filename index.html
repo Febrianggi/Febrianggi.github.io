@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/personal/febrianggi.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=20261130b">
+  <link rel="stylesheet" href="css/styles.css?v=20261130c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,20 +46,19 @@
     ]
   }
   </script>
-  <script>document.documentElement.classList.add("js");</script>
-  <script type="module" src="js/main.js?v=20261130b"></script></script>
+  <script type="module" src="js/main.js?v=20261130c"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="SKIP">Skip to main content</a>
 
-  <!-- Hanya muncul jika situs dibuka langsung sebagai file (file://) -->
+  <!-- Shown only when the site is opened directly from disk (file://) -->
   <div class="file-banner" id="file-banner" role="alert" hidden>
     <strong>Content can't load because the page was opened directly from a file.</strong>
     Browsers block <code>fetch()</code> on <code>file://</code> addresses. Run it through a local server:
     right-click <code>index.html</code> and choose <em>Open with Live Server</em> in VS Code, or run
     <code>python -m http.server 8000</code> in this folder and open <code>http://localhost:8000</code>.
   </div>
-  <!-- Skrip modul tidak berjalan di file://, jadi pengecekan ini sengaja ditulis inline -->
+  <!-- Module scripts do not run on file://, so this check stays inline -->
   <script>if (location.protocol === "file:") document.getElementById("file-banner").hidden = false;</script>
 
   <div class="grid-reveal" aria-hidden="true"></div>
@@ -218,7 +217,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </a>
 
-  <!-- Detail proyek / catatan metodologi -->
+  <!-- Project & research method notes dialog -->
   <dialog class="sheet" id="project-dialog" aria-labelledby="project-dialog-title">
     <div class="sheet-head">
       <div>
@@ -232,7 +231,7 @@
     <div class="sheet-body" id="project-dialog-body"></div>
   </dialog>
 
-  <!-- Lightbox gambar & PDF -->
+  <!-- Image & certificate PDF lightbox -->
   <dialog class="lightbox" id="lightbox" aria-label="Preview">
     <div class="lightbox-bar">
       <p class="lightbox-caption" id="lightbox-caption"></p>

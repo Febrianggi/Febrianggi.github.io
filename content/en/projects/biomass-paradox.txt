@@ -1,6 +1,6 @@
 # ============================================================
-# PROYEK: Biomass Paradox
-# Kunci sama dengan currency-control-chart.txt.
+# PROJECT: Biomass Paradox
+# Uses the same keys as currency-control-chart.txt.
 # ============================================================
 
 JUDUL: The Biomass Paradox

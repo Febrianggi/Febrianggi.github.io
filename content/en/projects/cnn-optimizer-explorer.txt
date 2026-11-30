@@ -1,6 +1,6 @@
 # ============================================================
-# PROYEK: CNN Optimizer Explorer
-# Kunci sama dengan currency-control-chart.txt.
+# PROJECT: CNN Optimizer Explorer
+# Uses the same keys as currency-control-chart.txt.
 # ============================================================
 
 JUDUL: CNN Optimizer Explorer

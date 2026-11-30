@@ -1,8 +1,8 @@
 # ============================================================
-# PENDIDIKAN
+# EDUCATION
 # ------------------------------------------------------------
-# Satu entri per blok. Pisahkan entri dengan baris ---
-# KETERANGAN boleh dikosongkan (misalnya untuk IPK atau minat).
+# One entry per block, separated by ---
+# KETERANGAN is optional (e.g. notes or focus areas).
 # ============================================================
 
 INSTITUSI: Universitas Padjadjaran

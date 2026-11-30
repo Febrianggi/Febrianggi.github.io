@@ -1,5 +1,4 @@
-# PROYEK: Dashboard analisis multilevel, babak final RASIO 10.0
-# TODO: isi TOOLS (software yang dipakai untuk model dan dashboard) agar proyek ini ikut terfilter.
+# PROJECT: Multilevel Analysis Dashboard, RASIO 10.0 Final Round
 
 JUDUL: Multilevel Analysis Dashboard on RASIO 10.0
 SUBJUDUL: Factors behind students' mathematics achievement, RASIO 10.0 final round

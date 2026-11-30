@@ -1,11 +1,11 @@
 # ============================================================
-# SERTIFIKAT (tampil di carousel 3D, tab Sertifikat)
+# CERTIFICATES (3D carousel)
 # ------------------------------------------------------------
-# GAMBAR: path gambar sertifikat (landscape, sekitar 2000x1414 px),
-#         misalnya assets/certificates/rasio-juara-1.webp
-#         Kosong = kartu menampilkan placeholder.
-# PDF:    path PDF sertifikat (opsional, untuk pratinjau di lightbox).
-# LINK:   tautan ke sertifikat online. Sementara ke profil GitHub.
+# GAMBAR: certificate image path (landscape, ~2000x1414 px),
+#         e.g. assets/certificates/rasio-juara-1.webp
+#         Empty = card shows a placeholder.
+# PDF:    certificate PDF path (optional, opens in lightbox).
+# LINK:   link to online certificate.
 # ============================================================
 
 JUDUL: 1st Place, Statistics Olympiad RASIO 10.0

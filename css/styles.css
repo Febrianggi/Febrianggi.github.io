@@ -1,21 +1,20 @@
 /* =====================================================================
-   Portofolio Febrianggi Caesar Immanuel · Teal Scientific
+   Febrianggi Caesar Immanuel Portfolio · Teal Scientific
    ---------------------------------------------------------------------
-   Arah desain: portofolio editorial x antarmuka ilmiah.
-   Dial: ENERGY 2 / RHYTHM 2 / MOTION 2 (moderat).
+   Design direction: editorial portfolio x scientific interface.
+   Dials: ENERGY 2 / RHYTHM 2 / MOTION 2 (moderate).
 
-   Keputusan utama (satu baris alasan per keputusan):
-   - Warna: latar #101517 + teal #56C6CF; teal hanya untuk judul kecil,
-     tautan, status aktif, dan tombol, supaya mata tertuju ke karya.
-   - Motif: kisi titik tipis seperti kertas grafik hanya di hero, sebagai
-     penanda identitas statistik; tidak diulang di bagian lain.
-   - Tipografi: Plus Jakarta Sans (sudah self-hosted); bobot 800 untuk
-     judul, 400 untuk paragraf; skala fluid dengan clamp().
-   - Tata letak: bagian dibuka dengan nomor + judul rata kiri; hanya
-     elemen yang perlu dibandingkan (kartu proyek lain, sertifikat) yang
-     berbentuk kartu, sisanya terbuka dengan garis pemisah.
-   - Radius: 6px chip, 10px tombol, 16px kartu/gambar, 999px pil status.
-   - Bayangan/cahaya hanya di foto hero dan kartu sertifikat aktif.
+   Core decisions:
+   - Palette: #101517 dark canvas + #56C6CF teal accent reserved for
+     labels, links, active states, and primary actions so work leads.
+   - Motif: subtle dot grid in the hero as a statistical cue, not repeated
+     across other sections.
+   - Typography: self-hosted Plus Jakarta Sans (800 display, 400 body)
+     with a fluid clamp() scale.
+   - Layout: left-aligned section headers; cards reserved for comparable
+     items (More Projects, More Research, Certificates), open rules elsewhere.
+   - Radii: 6px chips, 10px buttons, 16px cards/media, 999px status pills.
+   - Glow/shadows limited to the hero photo and the active certificate card.
    ===================================================================== */
 
 @font-face { font-family: "Plus Jakarta Sans"; src: url("../assets/fonts/plus-jakarta-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -25,7 +24,7 @@
 @font-face { font-family: "Plus Jakarta Sans"; src: url("../assets/fonts/plus-jakarta-sans-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
 :root {
-  /* warna */
+  /* colors */
   --bg: #101517;
   --bg-deep: #0c1012;
   --surface: #182124;
@@ -35,7 +34,7 @@
   --line-strong: rgba(236, 249, 250, 0.18);
   --text: #ecf9fa;
   --text-2: #b4c5c9;
-  --muted: #95a9ae;          /* 6.3:1 di atas --bg */
+  --muted: #95a9ae;          /* 6.3:1 on --bg */
   --accent: #56c6cf;
   --accent-hover: #79dce3;
   --accent-tint: rgba(86, 198, 207, 0.12);
@@ -46,17 +45,16 @@
 
   --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* skala tipografi */
+  /* typography scale */
   --fs-meta: 0.8125rem;                                    /* 13px */
   --fs-small: 0.875rem;                                    /* 14px */
   --fs-body: clamp(0.95rem, 0.92rem + 0.15vw, 1.0625rem);  /* 15-17px */
   --fs-card: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);  /* 18-22px */
-  --fs-project: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);  /* 26-36px */
   --fs-section: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);      /* 32-44px */
   --fs-hero: clamp(2.6rem, 1.6rem + 3.6vw, 4.5rem);        /* 42-72px */
 
-  /* jarak (kelipatan 4px) */
-  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4rem; --s9: 6rem;
+  /* spacing (4px steps) */
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
   --section-gap: clamp(4.5rem, 3rem + 5vw, 7.5rem);
 
   --r-sm: 6px;
@@ -100,7 +98,6 @@ main:focus { outline: none; }
 .meta { font-size: var(--fs-meta); color: var(--muted); letter-spacing: 0.01em; }
 .label { font-size: var(--fs-small); font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
 .label-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--s4); }
-.hint { font-size: var(--fs-small); color: var(--muted); }
 
 .skip-link {
   position: absolute; left: var(--s4); top: -4rem; z-index: 100;
@@ -117,7 +114,7 @@ main:focus { outline: none; }
 .file-banner strong { display: block; margin-bottom: var(--s1); }
 
 /* ---------------------------------------------------------------------
-   Cahaya pengikut kursor (lebih lembut dari versi biru lama)
+   Cursor-following glow and revealed background grid
 --------------------------------------------------------------------- */
 .cursor-glow {
   position: fixed; top: 0; left: 0; z-index: 30;
@@ -129,12 +126,8 @@ main:focus { outline: none; }
 }
 .cursor-glow.is-visible { opacity: 1; }
 
-/* Grid tersembunyi yang hanya terungkap oleh cahaya kursor.
-   Lapisan ini menempel di viewport, di belakang konten (z-index -1), dan
-   seluruhnya transparan kecuali di dalam lingkaran mask yang posisinya
-   diisi oleh JS cahaya kursor yang sama (--gx, --gy). Garis grid menempel
-   pada halaman (ikut bergeser saat scroll lewat --gsy), sehingga yang
-   bergerak hanya "cahayanya", bukan strukturnya. */
+/* Hidden grid revealed only within the cursor glow mask (--gx, --gy).
+   Lines shift vertically with scroll (--gsy) so the grid stays anchored to the page. */
 .grid-reveal {
   --cell: 44px;
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -220,7 +213,7 @@ main:focus { outline: none; }
 @media (max-width: 26rem) { .brand-name > span { display: none; } }
 
 /* ---------------------------------------------------------------------
-   Tombol & tautan
+   Buttons & links
 --------------------------------------------------------------------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
@@ -261,7 +254,7 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .btn, .btn svg { transition: none; } .btn-primary:hover, .btn-primary:hover svg:last-child { transform: none; } }
 
 /* ---------------------------------------------------------------------
-   Skeleton & state
+   Skeletons & UI states
 --------------------------------------------------------------------- */
 .sk {
   display: block; height: 0.95rem; margin-block: 0.55rem; border-radius: 4px;
@@ -280,7 +273,7 @@ main:focus { outline: none; }
 .state-error { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); border-color: rgba(255, 167, 155, 0.45); color: var(--danger-text); }
 
 /* ---------------------------------------------------------------------
-   Kepala bagian: nomor + judul rata kiri
+   Sections
 --------------------------------------------------------------------- */
 .section { padding-top: var(--section-gap); }
 .hero + .section { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
@@ -338,7 +331,7 @@ main:focus { outline: none; }
 @keyframes cue { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(9px); opacity: 0.2; } }
 @media (max-height: 44rem), (max-width: 47.99rem) { .scroll-cue { display: none; } }
 
-/* foto profil */
+/* Profile photo */
 .photo {
   position: relative; width: min(18rem, 100%); aspect-ratio: 1; border-radius: 50%;
   display: grid; place-items: center; overflow: hidden;
@@ -347,7 +340,7 @@ main:focus { outline: none; }
 }
 .photo-initials { font-weight: 800; font-size: clamp(3rem, 7vw, 4.25rem); color: var(--accent); letter-spacing: 0.02em; }
 .photo-note { margin-top: var(--s2); font-size: var(--fs-meta); color: var(--muted); }
-/* Foto tanpa latar, berlapis: kisi, lingkaran cahaya, panel kaca, foto (melayang), garis cahaya */
+/* Cutout photo layers: grid, halo ring, glass arch, floating portrait, horizon line */
 .photo.has-img {
   --px: 0px; --py: 0px;
   width: min(26rem, 100%); aspect-ratio: 1;
@@ -398,7 +391,7 @@ main:focus { outline: none; }
 @keyframes photo-glow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .photo.has-img img, .photo-ring, .photo-arch { translate: none; transform: none; } }
 
-/* masuknya hero saat halaman pertama dimuat */
+/* Hero entrance animation on first load */
 @media (prefers-reduced-motion: no-preference) {
   .hero-step { animation: hero-in 0.7s var(--ease) both; }
   .hero-step:nth-child(2) { animation-delay: 80ms; }
@@ -417,7 +410,7 @@ main:focus { outline: none; }
 }
 
 /* ---------------------------------------------------------------------
-   Tentang & kompetensi
+   About & core competencies
 --------------------------------------------------------------------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
 .about-main .label { margin-bottom: var(--s4); }
@@ -441,7 +434,7 @@ main:focus { outline: none; }
 .highlight-list li:first-child { border-top: 0; padding-top: 0; }
 .highlight-list .entry-title { font-size: 0.95rem; }
 
-/* skill berkelompok */
+/* Grouped technical skills */
 .skills { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); padding-top: var(--s6); border-top: 1px solid var(--line); }
 .skills > .label-row .label { font-size: var(--fs-card); color: var(--text); letter-spacing: -0.01em; }
 .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--s5) var(--s6); }
@@ -459,9 +452,8 @@ main:focus { outline: none; }
 .tech-name { font-size: 0.88rem; font-weight: 500; color: var(--text-2); }
 @media (max-width: 55rem) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
 
-
 /* ---------------------------------------------------------------------
-   Proyek unggulan: studi kasus editorial, gambar selang-seling
+   Selected projects: editorial case studies, alternating media sides
 --------------------------------------------------------------------- */
 .feature-list { display: grid; gap: clamp(2.5rem, 2rem + 2.5vw, 4rem); }
 .feature {
@@ -469,10 +461,9 @@ main:focus { outline: none; }
   grid-template-areas: "media body";
   gap: clamp(1.75rem, 1rem + 3vw, 4rem); align-items: center;
 }
-/* DOM selalu: media lalu teks. Urutan visual dibalik untuk baris genap di layar lebar. */
+/* DOM order is always media then body; visual order flips on even rows on desktop. */
 .feature:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); grid-template-areas: "body media"; }
-.feature[hidden] { display: none; }
-.feature-media { grid-area: media; min-width: 0; }
+.feature-media { grid-area: media; align-self: center; min-width: 0; }
 .feature-body { grid-area: body; display: grid; gap: var(--s3); align-content: start; min-width: 0; }
 .feature-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); font-size: var(--fs-small); color: var(--text-2); font-weight: 500; }
 .feature-num { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; padding-right: var(--s3); border-right: 1px solid var(--line-strong); }
@@ -485,7 +476,7 @@ main:focus { outline: none; }
 .feature-results { display: grid; gap: var(--s2); padding: var(--s4); border-radius: var(--r-md); background: var(--surface); border-left: 2px solid var(--accent); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
 .feature .actions { margin-top: var(--s2); }
-/* More Projects: tombol demo di baris atas, GitHub repository kiri bawah, Method notes kanan bawah. */
+/* More Projects: demo button on top row, repository link bottom-left, Method notes bottom-right. */
 .more-foot .actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s4); }
 .more-foot .actions > .btn-ghost { grid-column: 1 / -1; justify-self: start; }
 .more-foot .actions > .text-link { grid-column: 1; justify-self: start; }
@@ -503,7 +494,7 @@ main:focus { outline: none; }
   transition: border-color var(--t-hover), color var(--t-hover), background-color var(--t-hover);
 }
 
-/* media: gambar utama (rasio asli, tidak terpotong) + thumbnail */
+/* Media: full-ratio main image + thumbnails / tiles */
 .media { display: grid; gap: var(--s3); }
 .media-main {
   position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10;
@@ -533,8 +524,7 @@ main:focus { outline: none; }
 .media-thumb { flex: none; width: 5.5rem; aspect-ratio: 16 / 10; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--surface); cursor: pointer; opacity: 0.65; transition: opacity var(--t-hover), border-color var(--t-hover); }
 .media-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .media-thumb:hover, .media-thumb[aria-pressed="true"] { opacity: 1; border-color: var(--accent); }
-/* Proyek unggulan: gambar utama di atas, screenshot lain sebagai ubin di bawahnya. */
-.feature-media { align-self: center; }
+/* Featured projects: main image on top, secondary screenshots tiled below. */
 .media-tiled { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .media-tiled .media-main { grid-column: 1 / -1; }
 .media-tiled .media-tile:only-of-type, .media-tiled .media-tile:nth-child(2):last-child { grid-column: 1 / -1; }
@@ -546,20 +536,22 @@ main:focus { outline: none; }
 .media-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s var(--ease); }
 .media-tile:hover { border-color: var(--accent-line); }
 .media-tile:hover img { transform: scale(1.03); }
-@media (prefers-reduced-motion: reduce) { .media-tile img { transition: none; } .media-tile:hover img { transform: none; } }
 .media-empty { aspect-ratio: 16 / 10; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--surface); }
 .media-placeholder {
   display: grid; place-items: center; height: 100%; color: var(--text-2); font-size: 0.9rem; font-weight: 500;
   background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(236, 249, 250, 0.025) 14px 15px);
 }
-@media (prefers-reduced-motion: reduce) { .media-main img { transition: none; } .media-main:hover img { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .media-main img, .media-tile img { transition: none; }
+  .media-main:hover img, .media-tile:hover img { transform: none; }
+}
 
 .result-list { display: grid; gap: var(--s2); color: var(--text-2); font-size: 0.95rem; }
 .result-list li { position: relative; padding-left: 1.25rem; }
 .result-list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); transform: rotate(45deg); }
 
 /* ---------------------------------------------------------------------
-   Proyek lainnya: galeri kartu 3 / 2 / 1 kolom
+   More projects: 3 / 2 / 1 column card gallery
 --------------------------------------------------------------------- */
 .more-filters { margin-bottom: var(--s5); }
 .more-filters[hidden] { display: none; }
@@ -608,7 +600,7 @@ main:focus { outline: none; }
 @keyframes filter-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------------------------------------------------------------------
-   Riset & publikasi: daftar bernomor
+   Research & publications: numbered list
 --------------------------------------------------------------------- */
 .pub-items { display: grid; border-top: 1px solid var(--line); }
 .pub {
@@ -639,7 +631,7 @@ main:focus { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pub-cover img { transition: none; } .pub-cover:hover img { transform: none; } }
 
-/* More Research: kartu berjajar ke samping, digeser horizontal. */
+/* More Research: horizontal scrollable card row */
 [data-slot="research"] .pub-items {
   grid-auto-flow: column; grid-auto-columns: min(22rem, 86vw); gap: var(--s4);
   overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; cursor: grab;
@@ -670,7 +662,7 @@ main:focus { outline: none; }
 [data-slot="research"] .actions .text-link { font-size: 0.85rem; }
 
 /* ---------------------------------------------------------------------
-   Prestasi (linimasa) & sertifikat (carousel)
+   Achievements (timeline) & certificates (3D carousel)
 --------------------------------------------------------------------- */
 .achieve-wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
 .achieve-col > .label, .cert-col > .label { display: block; margin-bottom: var(--s5); }
@@ -688,7 +680,11 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 
 .cert-carousel { border-radius: var(--r-lg); }
 .cert-carousel:focus-visible { outline-offset: 6px; }
-.cert-stage { display: grid; grid-template-columns: minmax(0, 1fr); perspective: 1400px; overflow: clip; padding-block: var(--s3) var(--s4); touch-action: pan-y; user-select: none; }
+.cert-stage {
+  container-type: inline-size;
+  display: grid; grid-template-columns: minmax(0, 1fr); perspective: 1400px;
+  overflow: clip; padding-block: var(--s3) var(--s4); touch-action: pan-y; user-select: none;
+}
 .cert-card {
   grid-area: 1 / 1; justify-self: center; width: min(30rem, 82%);
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden;
@@ -698,7 +694,7 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 .cert-card[data-pos="left"] { transform: translateX(-56%) scale(0.82) rotateY(26deg); opacity: 0.42; filter: saturate(0.5); cursor: pointer; }
 .cert-card[data-pos="right"] { transform: translateX(56%) scale(0.82) rotateY(-26deg); opacity: 0.42; filter: saturate(0.5); cursor: pointer; }
 .cert-card[data-pos="hidden"] { transform: scale(0.7); opacity: 0; visibility: hidden; }
-/* kartu samping hanya petunjuk visual: teksnya disembunyikan (juga dari pembaca layar) */
+/* Side cards act as visual cues only; hide their text visually and from screen readers. */
 .cert-card[data-pos="left"] .cert-info, .cert-card[data-pos="right"] .cert-info { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .cert-card { transition: none; } }
 .cert-media { display: block; width: 100%; aspect-ratio: 1.414 / 1; padding: var(--s2); border: 0; border-bottom: 1px solid var(--line); background: var(--surface-2); cursor: zoom-in; }
@@ -711,7 +707,7 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 .cert-seal { width: 3.25rem; height: 3.25rem; border: 1px dashed var(--accent-line); border-radius: 50%; }
 .cert-info { padding: var(--s4) var(--s5) var(--s5); display: grid; gap: var(--s2); }
 .cert-info h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
-/* Panah di tengah sisi kiri/kanan sertifikat yang aktif (tinggi gambar = lebar kartu / 1.414). */
+/* Arrows centered vertically on the active certificate image (height = card width / 1.414). */
 .cert-arrow {
   --card: min(30rem, 82%);
   grid-area: 1 / 1; z-index: 3; align-self: start; justify-self: center;
@@ -720,12 +716,6 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 }
 .cert-prev { transform: translateX(calc(-1 * (min(15rem, 41cqw) + 34px))); }
 .cert-next { transform: translateX(calc(min(15rem, 41cqw) + 34px)); }
-.cert-stage { container-type: inline-size; }
-@media (max-width: 34rem) {
-  .cert-arrow { --card: 88%; }
-  .cert-prev { transform: translateX(calc(-44cqw + 12px)); }
-  .cert-next { transform: translateX(calc(44cqw - 12px)); }
-}
 .cert-controls { display: flex; align-items: center; justify-content: center; gap: var(--s4); margin-top: var(--s2); }
 .cert-count { min-width: 5rem; text-align: center; font-size: var(--fs-small); color: var(--text-2); font-variant-numeric: tabular-nums; }
 .cert-dots { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
@@ -733,13 +723,16 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 .dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--accent); transition: background-color 0.2s, width 0.25s var(--ease); }
 .dot[aria-current="true"]::before { background: var(--accent); width: 20px; border-radius: 4px; }
 @media (max-width: 34rem) {
+  .cert-arrow { --card: 88%; }
+  .cert-prev { transform: translateX(calc(-44cqw + 12px)); }
+  .cert-next { transform: translateX(calc(44cqw - 12px)); }
   .cert-card { width: 88%; }
   .cert-card[data-pos="left"], .cert-card[data-pos="right"] { opacity: 0; visibility: hidden; }
   .dot { width: 28px; }
 }
 
 /* ---------------------------------------------------------------------
-   Kontak
+   Contact & footer
 --------------------------------------------------------------------- */
 .contact-card {
   position: relative; overflow: hidden; isolation: isolate;
@@ -789,7 +782,7 @@ button.text-link { padding: 0; border: 0; background: none; font-family: inherit
 .to-top[hidden] { display: none; }
 
 /* ---------------------------------------------------------------------
-   Dialog detail proyek
+   Method notes dialog
 --------------------------------------------------------------------- */
 dialog { color: var(--text); }
 dialog::backdrop { background: rgba(6, 10, 11, 0.74); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
@@ -855,9 +848,8 @@ dialog::backdrop { background: rgba(6, 10, 11, 0.74); backdrop-filter: blur(3px)
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; transform: translate(-50%, 0); } }
 
 /* ---------------------------------------------------------------------
-   Muncul saat scroll. Hanya aktif jika JS memasang .reveal-ready
-   (setelah IntersectionObserver siap dan gerak tidak dikurangi), jadi
-   konten tidak pernah tersembunyi permanen.
+   Scroll reveal: active only after JS adds .reveal-ready (with
+   IntersectionObserver and non-reduced motion) so content never stays hidden.
 --------------------------------------------------------------------- */
 .reveal-ready .reveal { opacity: 0; transform: translateY(18px); }
 .reveal-ready .reveal.is-in {

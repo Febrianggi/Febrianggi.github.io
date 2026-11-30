@@ -1,6 +1,4 @@
-# PROYEK: GFF Farma
-# Gambar menyusul. Taruh screenshot di assets/projects/gff-farma/1.webp sampai 4.webp
-# (16:10, sekitar 1600x1000 px), lalu tulis di GAMBAR seperti proyek lain.
+# PROJECT: GFF Farma
 
 JUDUL: GFF Farma
 SUBJUDUL: A pharmacy website, final project for the Database course

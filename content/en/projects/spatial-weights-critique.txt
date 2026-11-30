@@ -1,6 +1,6 @@
 # ============================================================
-# PROYEK: Spatial Weights Critique
-# Kunci sama dengan currency-control-chart.txt.
+# PROJECT: Spatial Weights Critique
+# Uses the same keys as currency-control-chart.txt.
 # ============================================================
 
 JUDUL: When the Definition of Neighbours Changes Spatial Reality

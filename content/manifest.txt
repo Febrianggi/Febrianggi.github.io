@@ -1,10 +1,10 @@
 # ============================================================
-# MANIFEST: daftar isi situs (berlaku untuk semua bahasa)
+# MANIFEST: site table of contents
 # ------------------------------------------------------------
-# Urutan di sini = urutan tampil di website.
-# Untuk menambah proyek: buat file content/en/projects/<slug>.txt
-# lalu tambahkan <slug> ke daftar PROYEK di bawah.
-# Baris yang diawali # adalah komentar dan tidak ditampilkan.
+# Order here = display order on the website.
+# To add a featured project: create content/en/projects/<slug>.txt
+# and add <slug> to PROYEK below.
+# Lines starting with # are comments and are not displayed.
 # ============================================================
 
 PROYEK:
@@ -13,8 +13,8 @@ PROYEK:
 - biomass-paradox
 - currency-control-chart
 
-# Proyek kecil / tambahan untuk bagian "Proyek Lainnya".
-# File-nya di content/en/more-projects/<slug>.txt (lihat _template.txt).
+# Smaller / additional projects for the "More Projects" section.
+# Files live in content/en/more-projects/<slug>.txt (see _template.txt).
 PROYEK_LAINNYA:
 - rasio-multilevel
 - pca-kmeans-whr
@@ -22,8 +22,8 @@ PROYEK_LAINNYA:
 - ssa-jakarta-temperature
 - ai-image-detector
 
-# Paper yang belum dipublikasikan untuk bagian "More Research".
-# File-nya di content/en/research/<slug>.txt, PDF di assets/research/<slug>.pdf.
+# Unpublished papers for the "More Research" section.
+# Files live in content/en/research/<slug>.txt, PDFs in assets/research/<slug>.pdf.
 RISET_LAINNYA:
 - well-being-pca-kmeans
 - brent-oil-arima

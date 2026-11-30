@@ -1,14 +1,14 @@
-import { load, splitList, parseImages, ContentError } from "./content.js?v=20261127b";
+import { load, splitList, parseImages, ContentError } from "./content.js?v=20261130c";
 
 /* ------------------------------------------------------------------
-   Utilitas
+   Utilities
 ------------------------------------------------------------------- */
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const slotEl = name => $(`[data-slot="${name}"]`);
 
-// Semua isi dinamis dibuat lewat DOM (textContent), tidak lewat innerHTML,
-// sehingga teks dari file .txt tidak pernah dibaca sebagai HTML.
+// All dynamic content is built via DOM nodes (textContent), never innerHTML,
+// so text from .txt files is never parsed as HTML.
 function h(tag, props = {}, ...children) {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
@@ -50,7 +50,6 @@ const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").match
 const pad2 = n => String(n).padStart(2, "0");
 
 const state = {
-  lang: "en",
   manifest: {},
   ui: {},
   profile: {},
@@ -65,15 +64,15 @@ function t(key, vars = {}, fallback) {
 }
 
 /* ------------------------------------------------------------------
-   State UI: memuat, gagal, kosong
+   UI states: loading, error, empty
 ------------------------------------------------------------------- */
 function errorBox(error, retry) {
   const file = error instanceof ContentError ? error.file : "content";
   return h("div", { class: "state state-error", role: "alert" },
-    h("p", { text: t("ERROR", { file }, `Konten gagal dimuat (${file}).`) }),
-    h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: retry }, t("RETRY", {}, "Coba lagi")));
+    h("p", { text: t("ERROR", { file }, `Could not load content (${file}).`) }),
+    h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: retry }, t("RETRY", {}, "Try again")));
 }
-const emptyBox = (key = "EMPTY") => h("p", { class: "state state-empty", text: t(key, {}, "Belum ada isi di bagian ini.") });
+const emptyBox = (key = "EMPTY") => h("p", { class: "state state-empty", text: t(key, {}, "Nothing here yet.") });
 
 async function fill(name, loader, render) {
   const el = slotEl(name);
@@ -90,17 +89,17 @@ async function fill(name, loader, render) {
   }
 }
 
-const first = file => load(file, state.lang).then(records => records[0] || {});
-const all = file => load(file, state.lang);
+const first = file => load(file).then(records => records[0] || {});
+const all = file => load(file);
 
 function loadList(manifestKey, folder) {
   if (!(manifestKey in state.manifest)) return Promise.reject(new ContentError("content/manifest.txt", manifestKey));
   return Promise.all(splitList(state.manifest[manifestKey]).map(slug =>
-    load(`${folder}/${slug}.txt`, state.lang).then(r => ({ slug, ...(r[0] || {}) }), error => ({ slug, error }))));
+    load(`${folder}/${slug}.txt`).then(r => ({ slug, ...(r[0] || {}) }), error => ({ slug, error }))));
 }
 
 /* ------------------------------------------------------------------
-   Teks antarmuka
+   Interface text
 ------------------------------------------------------------------- */
 function applyUI() {
   for (const el of $$("[data-i18n]")) {
@@ -122,7 +121,7 @@ function applyFields() {
 }
 
 /* ------------------------------------------------------------------
-   Kontak: daftar tautan dipakai di hero dan bagian kontak
+   Contact links (shared by hero and contact section)
 ------------------------------------------------------------------- */
 function contactLinks(contact) {
   const handle = url => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").split("/").pop();
@@ -142,7 +141,7 @@ const socialList = (contact, cls) => h("ul", { class: cls }, [
     h("img", { src: `assets/contact/${link.icon}`, alt: "", width: 20, height: 20 })))));
 
 /* ------------------------------------------------------------------
-   Hero: teks pengantar + foto
+   Hero: intro copy + layered profile photo
 ------------------------------------------------------------------- */
 function renderHero(el, [profile, contact]) {
   state.profile = profile;
@@ -179,7 +178,7 @@ function renderPhoto(el, profile) {
       h("span", { class: "photo-arch", "aria-hidden": "true" }),
       h("img", { src: profile.FOTO, alt: profile.FOTO_ALT || profile.NAMA, width: 720, height: 720, fetchpriority: "high", decoding: "async" }),
       h("span", { class: "photo-line", "aria-hidden": "true" }));
-    // Kedalaman halus: lapisan bergeser beberapa piksel mengikuti mouse (hanya mouse, mati jika gerak dikurangi)
+    // Subtle parallax: layers shift a few pixels with the pointer (mouse only, off for reduced motion).
     if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion()) {
       const hero = $(".hero") || document.body;
       let raf = 0;
@@ -219,7 +218,7 @@ function renderEducation(el, entries) {
         e.IPK && h("p", { class: "gpa", text: `${e.IPK} GPA` }))))));
 }
 
-// LINK: #cert:<nama file gambar sertifikat> membuka sertifikat itu dan menggeser carousel ke sana.
+// LINK: "#cert:<filename>" scrolls to the Certificates carousel and opens that certificate.
 const proofLink = e => {
   if (!e.LINK) return null;
   const key = e.LINK.startsWith("#cert:") ? e.LINK.slice(6) : null;
@@ -257,7 +256,7 @@ function renderAchievements(el, entries) {
 }
 
 /* ------------------------------------------------------------------
-   Technical skills (berkelompok)
+   Technical skills (grouped list)
 ------------------------------------------------------------------- */
 const GROUP_ORDER = ["komputasi", "perangkat-statistik", "analitik", "pengembangan", "produktivitas", "lainnya"];
 const groupLabel = key => t(`SKILL_GROUP_${key.toUpperCase().replace(/-/g, "_")}`, {}, key);
@@ -289,7 +288,7 @@ function renderTools(el, tools) {
       h("ul", { class: "tech-grid" }, groups.get(key).map(item))))));
 }
 
-/* Filter kategori untuk "Proyek lainnya". */
+/* Category filter for More Projects. */
 function applyFilter() {
   const cat = state.category;
   for (const item of $$("[data-category]")) {
@@ -302,17 +301,17 @@ function applyFilter() {
 }
 
 /* ------------------------------------------------------------------
-   Media proyek: gambar utama + galeri kecil, dan lightbox
+   Project media: main image + thumbnail gallery + lightbox
 ------------------------------------------------------------------- */
 function mediaPlaceholder() {
   return h("div", { class: "media media-empty" }, h("div", { class: "media-placeholder" }, h("span", { text: t("IMAGE_PENDING") })));
 }
 
-// Gambar utama besar (rasio asli dijaga dengan object-fit: contain) + thumbnail bila gambar > 1.
+// Large main screenshot (original ratio preserved via object-fit: contain) + thumbnails when > 1 image.
 function mediaGallery(images, { lazy = true, tiles = false } = {}) {
   if (!images.length) return mediaPlaceholder();
   const items = images.map(img => ({ type: "image", src: img.src, alt: img.alt }));
-  // Proyek unggulan: gambar utama + screenshot lain sebagai ubin besar, semua membuka lightbox.
+  // Featured projects: main image on top + additional screenshots as tiles below; all open the lightbox.
   if (tiles) return h("div", { class: "media media-tiled" }, images.map((img, i) =>
     h("button", { class: i ? "media-tile" : "media-main", type: "button", "aria-label": `${t("IMAGE_ZOOM")}: ${img.alt}`,
       onclick: e => openLightbox(items, i, e.currentTarget) },
@@ -351,7 +350,7 @@ function setZoom(on) {
   const button = $("#lightbox-zoom");
   stage.classList.toggle("is-zoomed", on);
   button.setAttribute("aria-pressed", String(on));
-  button.setAttribute("aria-label", t(on ? "ZOOM_OUT" : "ZOOM_IN", {}, on ? "Perkecil" : "Perbesar"));
+  button.setAttribute("aria-label", t(on ? "ZOOM_OUT" : "ZOOM_IN", {}, on ? "Zoom out" : "Zoom in"));
 }
 
 function renderLightbox() {
@@ -376,13 +375,8 @@ function stepLightbox(delta) {
 }
 
 /* ------------------------------------------------------------------
-   Proyek unggulan: studi kasus editorial
+   Selected projects: editorial case studies
 ------------------------------------------------------------------- */
-async function loadProjects() {
-  const [projects, more] = await Promise.all([loadList("PROYEK", "projects"), loadList("PROYEK_LAINNYA", "more-projects")]);
-  return { projects, more };
-}
-
 const toolChips = tools => tools.length > 0 &&
   h("ul", { class: "chips" }, tools.map(tool => h("li", { text: tool })));
 
@@ -424,7 +418,7 @@ function featureRow(project, index) {
       projectActions(project)));
 }
 
-function renderProjects(el, { projects }) {
+function renderProjects(el, projects) {
   el.replaceChildren(...(projects.length ? projects.map(featureRow) : [emptyBox()]));
 }
 
@@ -452,7 +446,7 @@ function openProject(project, trigger) {
 }
 
 /* ------------------------------------------------------------------
-   Proyek lainnya: galeri kartu + filter kategori
+   More projects: card gallery + optional category filter
 ------------------------------------------------------------------- */
 function moreCard(project) {
   if (project.error) return h("article", { class: "more-card" }, errorBox(project.error, () => renderAllContent()));
@@ -477,7 +471,7 @@ function moreCard(project) {
     h("div", { class: "more-foot" }, projectActions(project, { detailLast: true })));
 }
 
-function renderMore(el, { more }) {
+function renderMore(el, more) {
   const filters = slotEl("more-filters");
   if (!more.length) {
     filters.hidden = true;
@@ -486,7 +480,7 @@ function renderMore(el, { more }) {
       h("p", { text: t("MORE_EMPTY") })));
     return;
   }
-  // Tombol kategori hanya muncul jika data proyek benar-benar punya 2+ kategori.
+  // Category filter buttons appear only when projects use two or more categories.
   const cats = [...new Map(more.filter(p => p.KATEGORI).map(p => [norm(p.KATEGORI), p.KATEGORI.trim()])).entries()];
   if (cats.length > 1) {
     filters.hidden = false;
@@ -503,11 +497,11 @@ function renderMore(el, { more }) {
 }
 
 /* ------------------------------------------------------------------
-   Riset & publikasi: daftar bernomor
+   Research & publications: numbered list
 ------------------------------------------------------------------- */
 function pubActions(pub, { detail = true } = {}) {
   const type = norm(pub.JENIS || "");
-  const isBook = type.startsWith("buku") || type === "book";
+  const isBook = type === "book" || type.startsWith("buku");
   const hasNotes = detail && Boolean(pub.METODE || pub.TEKNIK || pub.HASIL || pub.RINGKASAN);
   return h("div", { class: "actions" },
     hasNotes && h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: e => openResearch(pub, e.currentTarget) }, svgIcon(ICON.doc), t("PROJECT_DETAIL")),
@@ -572,14 +566,14 @@ function renderPublications(el, pubs, wrap = pubs.length) {
   })));
 }
 
-/* More Research: deretan kartu yang terus bergeser ke kiri, bisa digeser sendiri. */
+/* More Research: horizontal auto-scrolling card row with manual drag/scroll. */
 function renderResearch(el, pubs) {
   const n = pubs.length;
   const loop = n > 1 && !reducedMotion();
   renderPublications(el, loop ? [...pubs, ...pubs.map(p => ({ ...p, slug: `${p.slug}-copy` }))] : pubs, n || 1);
   const list = $(".pub-items", el);
   if (!list || !loop) return;
-  // salinan hanya untuk putaran tanpa ujung: disembunyikan dari pembaca layar dan tombol Tab
+  // Duplicate set is visual-only for seamless looping: hidden from screen readers and Tab focus.
   for (const li of [...list.children].slice(n)) {
     li.setAttribute("aria-hidden", "true");
     for (const x of $$("a, button", li)) x.tabIndex = -1;
@@ -588,15 +582,15 @@ function renderResearch(el, pubs) {
 }
 
 function autoScroll(list, n) {
-  const SPEED = 32; // px per detik
+  const SPEED = 32; // px per second
   let pos = 0, last = 0, hold = 0, drag = null, visible = false;
-  // Selalu bergerak; hanya berhenti sebentar saat pengunjung sendiri menggeser.
+  // Continuously scrolls; pauses briefly when the visitor scrolls or drags.
   const pause = () => { hold = performance.now() + 1200; };
   const loopWidth = () => list.children[n].offsetLeft - list.children[0].offsetLeft;
 
   for (const type of ["wheel", "touchstart", "touchmove"]) list.addEventListener(type, pause, { passive: true });
 
-  // geser dengan mouse (sentuh dan trackpad sudah bisa bawaan browser)
+  // Mouse drag support (touch and trackpad scroll natively).
   list.addEventListener("pointerdown", e => {
     pause();
     if (e.pointerType === "mouse" && e.button === 0) drag = { x: e.clientX, left: list.scrollLeft, moved: false };
@@ -630,7 +624,7 @@ function autoScroll(list, n) {
 }
 
 /* ------------------------------------------------------------------
-   Sertifikat: carousel 3D (tanpa autoplay)
+   Certificates: 3D carousel (no autoplay)
 ------------------------------------------------------------------- */
 function renderCertificates(el, certs) {
   state.certs = certs;
@@ -672,7 +666,7 @@ function renderCertificates(el, certs) {
   multiple && h("div", { class: "cert-dots" }, certs.map((_, i) =>
     h("button", { type: "button", class: "dot", "aria-label": t("CERT_PICK", { i: i + 1 }), onclick: () => selectCert(i) }))));
 
-  // Geser (swipe/drag) di area kartu; klik tetap membuka pratinjau
+  // Swipe/drag across cards; clicking the center card still opens the lightbox.
   let startX = null;
   const stage = $(".cert-stage", carousel);
   stage.addEventListener("pointerdown", e => { startX = e.clientX; });
@@ -700,7 +694,7 @@ function selectCert(index) {
     let offset = i - state.certIndex;
     if (n > 2) { if (offset > n / 2) offset -= n; if (offset < -n / 2) offset += n; }
     card.dataset.pos = offset === 0 ? "center" : offset === -1 ? "left" : offset === 1 ? "right" : "hidden";
-    // Kartu samping tetap bisa diklik untuk memilihnya, tetapi isinya tidak bisa difokus
+    // Side cards stay clickable to bring forward, while their inner controls stay out of tab order.
     for (const f of $$("button, a", card)) f.tabIndex = offset === 0 ? 0 : -1;
     card.setAttribute("aria-hidden", String(offset !== 0));
   });
@@ -710,7 +704,7 @@ function selectCert(index) {
 }
 
 /* ------------------------------------------------------------------
-   Kontak
+   Contact
 ------------------------------------------------------------------- */
 function renderContact(el, contact) {
   const email = contact.EMAIL;
@@ -727,10 +721,9 @@ function renderContact(el, contact) {
 }
 
 /* ------------------------------------------------------------------
-   Render semua konten
+   Render all content
 ------------------------------------------------------------------- */
 async function renderAllContent() {
-  document.documentElement.lang = state.lang;
   state.ui = await first("ui.txt").catch(() => ({}));
   applyUI();
   setZoom(false);
@@ -741,8 +734,8 @@ async function renderAllContent() {
     fill("education", () => all("education.txt"), renderEducation),
     fill("achievements-preview", () => all("achievements.txt"), renderAchievementsPreview),
     fill("achievements", () => all("achievements.txt"), renderAchievements),
-    fill("projects", loadProjects, renderProjects),
-    fill("more", loadProjects, renderMore),
+    fill("projects", () => loadList("PROYEK", "projects"), renderProjects),
+    fill("more", () => loadList("PROYEK_LAINNYA", "more-projects"), renderMore),
     fill("tools", () => all("tools.txt"), renderTools),
     fill("publications", () => loadList("PUBLIKASI", "publications"), renderPublications),
     fill("research", () => loadList("RISET_LAINNYA", "research"), renderResearch),
@@ -750,13 +743,11 @@ async function renderAllContent() {
     fill("contact", () => first("contact.txt"), renderContact),
   ]);
   slotEl("profile")?.removeAttribute("aria-busy");
-  applyFilter();
   if (state.profile.NAMA) document.title = `${state.profile.NAMA} · ${state.profile.JUDUL_HALAMAN || ""}`.replace(/ · $/, "");
-  document.documentElement.classList.add("is-loaded");
 }
 
 /* ------------------------------------------------------------------
-   Dialog (detail proyek + lightbox)
+   Dialogs (method notes + lightbox)
 ------------------------------------------------------------------- */
 const triggers = new WeakMap();
 
@@ -768,7 +759,7 @@ function openDialog(dialog, trigger) {
 function setupDialogs() {
   for (const dialog of $$("dialog")) {
     dialog.addEventListener("close", () => {
-      if (dialog.id === "lightbox") $("#lightbox-stage").replaceChildren(); // hentikan iframe PDF
+      if (dialog.id === "lightbox") $("#lightbox-stage").replaceChildren(); // stop embedded PDF iframe
       const trigger = triggers.get(dialog);
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     });
@@ -791,7 +782,7 @@ function setupDialogs() {
 }
 
 /* ------------------------------------------------------------------
-   Salin email + toast
+   Copy email + toast
 ------------------------------------------------------------------- */
 let toastTimer;
 function toast(message, duration = 2600) {
@@ -818,15 +809,15 @@ async function copyEmail() {
   if (!email) return;
   try {
     await navigator.clipboard.writeText(email);
-    toast(t("TOAST_COPIED", {}, "Email berhasil disalin!"));
+    toast(t("TOAST_COPIED", {}, "Email copied!"));
   } catch {
-    if (legacyCopy(email)) toast(t("TOAST_COPIED", {}, "Email berhasil disalin!"));
+    if (legacyCopy(email)) toast(t("TOAST_COPIED", {}, "Email copied!"));
     else toast(t("TOAST_COPY_FAIL", { email }), 6000);
   }
 }
 
 /* ------------------------------------------------------------------
-   Cahaya teal pengikut kursor (lerp + requestAnimationFrame)
+   Cursor-following teal glow + revealed grid (lerp + rAF)
 ------------------------------------------------------------------- */
 function setupCursorGlow() {
   const glow = $(".cursor-glow");
@@ -838,8 +829,7 @@ function setupCursorGlow() {
   let visible = false;
   let scrollFrame = 0;
 
-  // Satu posisi (hasil lerp) menggerakkan cahaya dan pusat mask grid sekaligus,
-  // jadi keduanya selalu sinkron tanpa listener mousemove tambahan.
+  // One lerped position drives both the glow and grid mask center so they stay in sync.
   const tick = () => {
     pos.x += (target.x - pos.x) * 0.12;
     pos.y += (target.y - pos.y) * 0.12;
@@ -848,7 +838,7 @@ function setupCursorGlow() {
     grid.style.setProperty("--gy", `${pos.y.toFixed(1)}px`);
     frame = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.5 ? requestAnimationFrame(tick) : 0;
   };
-  // Garis grid ikut halaman saat scroll (pergeseran dibatasi satu sel agar angkanya kecil)
+  // Grid lines track page scroll (wrapped to one cell to keep offsets small).
   const syncScroll = () => {
     scrollFrame = 0;
     const cell = 44;
@@ -895,7 +885,7 @@ function setupCursorGlow() {
 }
 
 /* ------------------------------------------------------------------
-   Header: menu mobile, bagian aktif, status setelah scroll, tombol ke atas
+   Header: mobile menu, active section underline, scroll state, back-to-top
 ------------------------------------------------------------------- */
 function setupHeader() {
   const header = $(".site-header");
@@ -925,7 +915,7 @@ function setupHeader() {
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Penanda bagian aktif: bagian yang paling banyak menempati area atas layar
+  // Active section indicator: highlights the section occupying the upper viewport.
   const links = $$("a[href^='#']", nav);
   const sections = links.map(a => $(a.getAttribute("href"))).filter(Boolean);
   if (!("IntersectionObserver" in window) || !sections.length) return;
@@ -944,24 +934,22 @@ function setupHeader() {
 }
 
 /* ------------------------------------------------------------------
-   Animasi muncul saat scroll. Konten SELALU terlihat tanpa JS, saat
-   gerak dikurangi, atau jika IntersectionObserver tidak tersedia;
-   kelas "reveal-ready" baru dipasang setelah observer siap.
+   Scroll reveal. Content stays visible without JS, under reduced motion,
+   or without IntersectionObserver; .reveal-ready is added only once ready.
 ------------------------------------------------------------------- */
 let revealObserver = null;
 function setupReveal() {
   if (reducedMotion() || !("IntersectionObserver" in window)) return;
   revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      // Muncul tiap kali masuk dari bawah (scroll ke bawah). Kalau elemen keluar lewat
-      // bawah layar (scroll ke atas), status di-reset supaya animasinya diputar lagi.
+      // Reveal when entering from below; reset when scrolled back below the viewport.
       if (entry.isIntersecting) entry.target.classList.add("is-in");
       else if (entry.boundingClientRect.top > 0) entry.target.classList.remove("is-in");
     }
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
   document.documentElement.classList.add("reveal-ready");
   observeReveal(document);
-  // Pengaman: apa pun yang belum muncul setelah 4 detik ditampilkan
+  // Failsafe: reveal any element still hidden in the viewport after 4 seconds.
   setTimeout(() => $$(".reveal:not(.is-in)").forEach(el => {
     const r = el.getBoundingClientRect();
     if (r.top < innerHeight && r.bottom > 0) el.classList.add("is-in");
@@ -972,7 +960,7 @@ function observeReveal(root) {
   if (!revealObserver) return;
   const items = root.matches?.(".reveal") ? [root] : [];
   items.push(...$$(".reveal:not(.is-in)", root));
-  // jeda bertahap untuk elemen bersaudara
+  // Stagger sibling elements sequentially.
   const groups = new Map();
   for (const el of items) {
     const parent = el.parentElement;
@@ -984,7 +972,7 @@ function observeReveal(root) {
 }
 
 /* ------------------------------------------------------------------
-   Mulai
+   Boot
 ------------------------------------------------------------------- */
 async function boot() {
   $("[data-year]").textContent = new Date().getFullYear();
@@ -998,7 +986,7 @@ async function boot() {
   });
 
   try {
-    state.manifest = (await load("manifest.txt", "id", { shared: true }))[0] || {};
+    state.manifest = (await load("manifest.txt", { shared: true }))[0] || {};
   } catch (error) {
     console.error(error);
   }

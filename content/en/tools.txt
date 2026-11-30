@@ -1,14 +1,14 @@
 # ============================================================
 # TOOLS / TECHNICAL SKILLS
 # ------------------------------------------------------------
-# Daftar ini hanya ditampilkan; tidak terhubung ke proyek.
-# IKON kosong = ditampilkan inisial.
-# Urutan di file ini = urutan ikon di kartu Technical Skills.
-# GRUP: kelompok ikon. Pilihan: komputasi, perangkat-statistik, analitik,
-#       pengembangan, produktivitas. Kosong = masuk kelompok "lainnya".
-#       Nama kelompok yang tampil diatur di ui.txt (SKILL_GROUP_...).
+# Display-only grouped list (not linked to project filters).
+# Empty IKON displays initials.
+# Order here = display order in Technical Skills.
+# GRUP options: komputasi, perangkat-statistik, analitik,
+#   pengembangan, produktivitas. Empty = "Other Tools".
+#   Group labels live in ui.txt (SKILL_GROUP_...).
 #
-# Disembunyikan (ikonnya tetap ada di assets/tools/, tinggal tambahkan lagi blok-nya):
+# Hidden (icons kept in assets/tools/ for easy re-enabling):
 #   NAMA: PostgreSQL | IKON: assets/tools/postgresql.png
 #   NAMA: SSMS       | IKON: assets/tools/ssms.png
 #   NAMA: Minitab    | IKON: assets/tools/minitab.webp

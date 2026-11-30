@@ -1,7 +1,7 @@
 # ============================================================
-# TEKS ANTARMUKA (label tombol, menu, judul bagian, pesan)
-# Ubah teks di kanan titik dua. Jangan ubah nama kunci di kiri.
-# {n}, {total}, {i}, {file}, {tool}, {email} diganti otomatis.
+# INTERFACE TEXT (button labels, menus, section headings, messages)
+# Edit the text to the right of the colon. Do not change the key on the left.
+# {n}, {i}, {file}, {email} are replaced automatically.
 # ============================================================
 
 SKIP: Skip to main content
@@ -10,11 +10,8 @@ NAV_PROJECTS: Projects
 NAV_MORE: More
 NAV_PUBLICATIONS: Research
 NAV_ACHIEVEMENTS: Achievements
-NAV_CERTIFICATES: Certificates
 NAV_CONTACT: Contact
 NAV_MENU: Menu
-LANG_BUTTON: ID
-LANG_LABEL: Tampilkan dalam Bahasa Indonesia
 HERO_CTA: Explore my work
 HERO_CONTACT: Contact me
 SCROLL_CUE: Scroll to About
@@ -69,7 +66,6 @@ PUB_BOOK: Read the book
 PUB_PUBLISHED: Published
 PUB_IN_PROGRESS: In progress
 PUB_UNPUBLISHED: Not yet published
-PUB_PDF_PREVIEW: Read the paper
 PUB_PDF_OPEN: Read the paper
 CERT_VIEW: View certificate
 CERT_PDF: Preview PDF
@@ -86,7 +82,6 @@ PREV: Previous
 NEXT: Next
 ZOOM_IN: Zoom in
 ZOOM_OUT: Zoom out
-LOADING: Loading content
 ERROR: Could not load content ({file}).
 RETRY: Try again
 EMPTY: Nothing here yet.
