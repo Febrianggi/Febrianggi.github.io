@@ -34,6 +34,7 @@ RISET_LAINNYA:
 - hdi-gdi-multivariate
 - asean-financial-resilience-ppom
 - indonesia-carbon-hydropower-arima
+- spatial-weights-columbus-crime
 
 PUBLIKASI:
 - rupiah-control-chart

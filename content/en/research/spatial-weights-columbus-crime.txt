@@ -1,0 +1,16 @@
+JUDUL: Detecting Spatial Clustering in Columbus Crime Data: Sensitivity of Moran's I and Geary's C to Spatial Weights
+JENIS: Research manuscript
+STATUS: belum terbit
+PENULIS: Febrianggi Caesar Immanuel, Rayyan Ilyas Fadani, Bijan Ramadhan Aditri, Gregorius Adiyatma Pradana
+RINGKASAN: Using 1980 Columbus, Ohio neighbourhood crime data (49 areas), this study compares 32 spatial weights matrices on observed data and across 20,000 Monte Carlo replications under five spatial patterns. While global positive clustering holds under every specification, Moran's I spans 0.153 to 0.607, Geary's C spans 0.325 to 0.846, and significant Local Moran's I clusters (5% FDR) range from 0 to 30 areas, showing why matrix choice should be reported alongside a sensitivity check.
+TEKNIK: Moran's I, Geary's C, Local Moran's I (LISA), 32 spatial weights matrices, Monte Carlo power and minimax regret simulation
+TOOLS: R, R Markdown
+METODE: Residential burglary and vehicle theft rates per 1,000 households across 49 Columbus neighbourhoods (Anselin, 1988) are evaluated under 32 spatial weights matrices spanning Queen and Rook contiguity, k-nearest neighbours (k = 2 to 8), six distance bands, and inverse-distance weights (1/d and 1/d²), each in binary and row-standardised forms.
+
+Global inference uses 9,999 permutations, and local inference uses conditional permutation Local Moran's I with 5% Benjamini–Hochberg FDR correction. A companion 20,000-replication simulation across five spatial data-generating processes at four calibrated strength levels compares test size, statistical power, and minimax regret across all 32 matrices.
+HASIL:
+- Positive global spatial autocorrelation holds across all 32 matrices on observed data, yet Moran's I varies from 0.153 to 0.607 and Geary's C from 0.325 to 0.846.
+- Significant Local Moran's I areas after 5% FDR correction swing from 0 to 30 of 49 neighbourhoods depending solely on the spatial weights definition (Queen row-standardised identifies 4).
+- Across 20,000 simulated replications, row-standardised inverse distance (1/d · W) achieves the lowest maximum power regret for Moran's I (0.122), whereas six nearest neighbours minimises maximum regret for Geary's C (0.097).
+- Under the widest binary distance band, Geary's C maximum regret reaches 0.592, demonstrating that agreement on one observed map does not guarantee comparable detection power across spatial scales.
+PDF: assets/research/spatial-weights-columbus-crime.pdf

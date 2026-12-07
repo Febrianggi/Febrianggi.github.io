@@ -1,0 +1,705 @@
+Deteksi Clustering Spasial pada Data Kriminalitas
+ Columbus: Sensitivitas Moran’s I dan Geary’s C
+                  terhadap Spatial Weights
+
+  Detecting Spatial Clustering in Columbus Crime Data: Sensitivity of Moran’s I and
+                                   Geary’s C to Spatial Weights
+
+    Febrianggi Caesar Immanuel, Rayyan Ilyas Fadani, Bijan Ramadhan Aditri,
+                                       Gregorius Adiyatma Pradana
+
+ Departemen Statistika, Fakultas Matematika dan Ilmu Pengetahuan Alam, Universitas Padjadjaran,
+                                             Jatinangor, Sumedang, Indonesia
+
+       Email korespondensi: febrianggi24001@mail.unpad.ac.id, rayyan24001@mail.unpad.ac.id,
+                        bijan24001@mail.unpad.ac.id, gregorius24001@mail.unpad.ac.id
+
+                                                       ABSTRAK
+
+      Moran’s I dan Geary’s C dapat sepakat pada data observasi, tetapi kemampuan
+      keduanya mendeteksi pola dapat berbeda ketika definisi tetangga diganti.
+      Penelitian ini bertujuan mengukur seberapa jauh kesimpulan kedua indeks dan
+      Local Moran’s I berubah ketika hanya spatial weights matrix yang diganti. Data
+      yang dipakai adalah CRIME, yaitu jumlah pencurian rumah dan kendaraan per
+      1.000 rumah tangga di 49 wilayah Columbus, Ohio, pada 1980. Sebanyak 32
+      spatial weights matrices diuji pada data observasi dan pada lima spatial patterns
+      dengan empat tingkat kekuatan. Kedua indeks mendeteksi positive spatial
+      autocorrelation pada seluruh matriks, tetapi Moran’s I berkisar antara 0,153 dan
+      0,607 dan Geary’s C antara 0,325 dan 0,846. Setelah koreksi FDR 5%, jumlah
+      wilayah dengan local association signifikan berkisar antara 0 dan 30. Berdasarkan
+      20.000 replikasi alternatif, row-standardised inverse distance menghasilkan
+      maximum regret terkecil untuk Moran’s I (0,122), sedangkan enam nearest
+      neighbours menghasilkan nilai terkecil untuk Geary’s C (0,097). Pada binary
+      distance band terlebar, maximum regret Geary’s C mencapai 0,592. Kesepakatan
+      kedua indeks pada satu peta belum menjamin statistical power yang sebanding
+      ketika jangkauan proses spasial berubah, sehingga pilihan matriks perlu
+      dilaporkan bersama uji sensitivitasnya.
+
+      Kata kunci: spatial autocorrelation, spatial weights, Moran’s I, Geary’s C, Local
+      Moran’s I, statistical power
+
+                                                      ABSTRACT
+
+      Moran’s I and Geary’s C may agree on observed clustering yet differ in their
+      ability to detect a spatial pattern under alternative neighbourhood definitions.
+      This study measures how far the conclusions of both indices and of Local Moran’s
+      I change when only the spatial weights matrix changes. We examined residential
+      burglaries and vehicle thefts per 1,000 households across 49 neighbourhoods in
+      Columbus, Ohio, in 1980, and compared 32 spatial weights matrices on the
+      observed data and under five simulated patterns at four strength levels. Both
+      indices detected positive spatial autocorrelation under every observed
+      specification, yet Moran’s I ranged from 0.153 to 0.607 and Geary’s C from 0.325
+
+                                                            1
+                      Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+to 0.846. After 5% FDR correction, the number of neighbourhoods with
+significant local association ranged from 0 to 30. Across 20,000 replications
+under the alternative, row-standardised inverse distance yielded the lowest
+maximum regret for Moran’s I (0.122), while six nearest neighbours minimised
+maximum regret for Geary’s C (0.097). With the widest binary distance band,
+Geary’s maximum regret reached 0.592. Agreement on one observed map
+therefore provides limited evidence that the indices retain comparable power
+when the spatial reach of the generating process changes, so the choice of
+matrix should be reported together with a sensitivity check.
+Keywords: spatial autocorrelation, spatial weights, Moran’s I, Geary’s C, Local
+Moran’s I, statistical power
+
+                                                     2
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+                                                1. PENDAHULUAN
+
+Dua wilayah di Columbus dapat berbagi batas, tetapi pusat poligonnya berjauhan.
+Sebaliknya, dua pusat poligon dapat berdekatan meskipun wilayahnya tidak bersinggungan.
+Pada peta pencurian yang sama, pilihan di antara kedua definisi itu menentukan pasangan
+wilayah yang masuk ke perhitungan. Secara substantif, pertanyaannya juga berubah:
+apakah tingkat pencurian serupa di seberang batas administratif, atau apakah keserupaan
+itu menjangkau wilayah lain dalam radius tertentu? Spatial weights matrix menyatakan
+hubungan mana yang diperiksa (Anselin, 2024).
+
+Moran’s I memberi kontribusi positif pada pasangan tetangga yang sama-sama berada di
+atas atau di bawah mean kota (Anselin, 2024). Geary’s C menghitung squared difference
+pada setiap pasangan sehingga satu batas yang mempertemukan nilai sangat berbeda dapat
+memberi kontribusi besar (Anselin, 2019). Ketika jangkauan tetangga diperlebar, pasangan
+yang ditambahkan membawa informasi yang berbeda bagi kedua indeks. Nilai p yang sama-
+sama kecil pada satu matriks belum menjawab seberapa sering kedua indeks akan
+mendeteksi pola yang memang ada.
+
+Peta cluster lokal juga dipakai di luar riset. Tinjauan sistematis dan meta-analisis Braga et al.
+(2019) menemukan bahwa pengerahan patroli ke hot spots menghasilkan penurunan
+kejahatan yang kecil tetapi signifikan secara statistik. Jika batas hot spot ikut berubah ketika
+definisi tetangga diganti, wilayah yang menerima sumber daya juga ikut berubah. Karena itu,
+kepekaan peta cluster terhadap spatial weights merupakan persoalan praktis.
+
+Beberapa studi terbaru menelaah pemilihan matriks. Herrera et al. (2019) membandingkan
+kriteria untuk memilih W dari sekumpulan kandidat melalui eksperimen Monte Carlo. Kubara
+dan Kopczewska (2024) memilih jumlah tetangga KNN dengan Akaike information criterion
+dan menunjukkan bahwa W yang salah spesifikasi dapat membiaskan parameter model
+hingga sekitar 20%. Kedua pendekatan itu bertumpu pada model regresi spasial yang sudah
+ditetapkan. Untuk uji eksploratif tanpa model, Luo et al. (2019) menemukan bahwa
+keunggulan power Moran’s I terhadap Geary’s C pada positive spatial autocorrelation
+bergantung pada konfigurasi geografis, sedangkan Westerholt (2023) menunjukkan bahwa
+perubahan geometri titik pengamatan memengaruhi nilai kritis dan power Moran’s I. Pada
+Columbus, terdapat pertanyaan empiris yang lebih sempit: seberapa jauh keunggulan
+tersebut bertahan pada 49 poligon yang sama ketika jangkauan tetangga dan bentuk pola
+diubah?
+
+Bivand dan Wong (2018) membandingkan implementasi indikator global dan lokal di
+beberapa perangkat lunak dan menunjukkan bahwa asumsi serta pengaturan baku dapat
+berbeda antarimplementasi. Bivand (2022) membandingkan paket R untuk data areal melalui
+satu studi kasus yang sama. Dalam penelitian ini, satu implementasi dan satu distribusi
+CRIME dipertahankan agar perubahan hasil dapat ditelusuri ke spatial weights, indeks, dan
+proses yang membangkitkan pola.
+
+Penelitian ini bertujuan mengukur seberapa jauh kesimpulan Moran’s I, Geary’s C, dan Local
+Moran’s I berubah ketika hanya spatial weights yang diganti, serta membandingkan
+kemampuan kedua indeks global dalam mendeteksi pola yang diketahui. Tiga pertanyaan
+menjadi dasar perbandingan. Seberapa stabil arah dan besar indeks ketika spatial weights
+berubah? Pada proses seperti apa perbedaan neighbourhood structure menurunkan
+statistical power masing-masing indeks? Seberapa jauh kesepakatan global dapat
+mendukung kesimpulan tentang lokasi cluster?
+
+                                                             3
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+Kontribusi penelitian ini ada dua. Pertama, kehilangan power setiap matriks terhadap matriks
+terbaik diukur dengan kriteria minimax regret, sehingga pilihan W untuk uji eksploratif dapat
+dinilai tanpa menetapkan model regresi lebih dulu. Kedua, dampak pilihan W pada peta
+cluster lokal dilaporkan setelah koreksi multiple testing, dan hasilnya diterjemahkan menjadi
+wilayah prioritas serta indikator pemantauan.
+
+                                                      2. METODE
+2.1 Data cross section dan unit observasi
+Data cross section mencakup 49 wilayah permukiman Columbus, Ohio, pada 1980. CRIME
+adalah jumlah pencurian di rumah dan pencurian kendaraan per 1.000 rumah tangga. Data
+berasal dari Tabel 12.1 Anselin (1988) dan didistribusikan oleh GeoDa Center (2003) sebagai
+contoh Columbus Crime 1980. Berkas shapefile dan GAL diambil tanpa perubahan dari
+distribusi contoh libpysal (Rey et al., 2022), lalu dicocokkan dengan salinan pada paket R
+spData versi 2.3.0 (Bivand et al., 2023): kedua puluh atribut dan seluruh simpul poligon
+identik. GeoDa Center menyediakan data ini “as is” tanpa jaminan, sedangkan spData dirilis
+dengan lisensi CC0. Semua wilayah memiliki nilai CRIME dan poligon yang valid tanpa
+missing value, dengan POLYID unik 1–49 sebagai pengenal. Batas wilayah, nilai CRIME, dan
+unit pengukuran dipertahankan sepanjang perbandingan. Koordinat poligon menggunakan
+satuan digitasi arbitrer tanpa sistem referensi koordinat, sehingga ambang jarak dinyatakan
+dalam satuan peta.
+
+                                                             4
+Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+2.2 Spatial weights dan inference pada data observasi
+
+Pemilihan spatial weights menentukan apakah kedekatan dimaknai menurut topologi atau
+jarak (Anselin, 2024). Enam belas definisi tetangga diterapkan dalam dua bentuk. Queen
+contiguity menghubungkan wilayah yang berbagi sisi atau titik, sedangkan Rook contiguity
+mensyaratkan sisi bersama. Untuk k-nearest neighbours (KNN) digunakan k = 2, 3, 4, 5, 6,
+dan 8. Distance band memakai enam ambang jarak antarsentroid, yakni 0,62, 0,75, 0,90,
+1,10, 1,35, dan 1,65. Inverse distance memberi seluruh pasangan bobot 1/d atau 1/d².
+Bentuk B adalah binary weights untuk tiga keluarga pertama dan raw weights untuk inverse
+distance. Pada bentuk W, row standardisation membagi setiap bobot dengan jumlah bobot
+pada barisnya. Seluruh diagonal bernilai nol dan setiap wilayah memiliki tetangga.
+
+Persamaan (1) adalah koefisien Moran dan persamaan (2) adalah contiguity ratio Geary,
+dengan notasi mengikuti Anselin (2024). Untuk n = 49 wilayah, zᵢ = xᵢ −̄ x adalah CRIME
+terpusat, wᵢⱼ bobot dari wilayah i ke j, dan S₀ jumlah seluruh bobot. Di bawah randomization
+null dengan pengacakan nilai pada lokasi tetap, E(I) = −1/(n − 1) = −1/48 dan E(C) = 1.
+Positive spatial autocorrelation ditunjukkan oleh I di atas E(I) atau C di bawah E(C). Arah
+sebaliknya menunjukkan kecenderungan spatial dispersion.
+
+𝐼 = 𝑛 × ∑ᵢ ∑ⱼ 𝑤ᵢⱼ 𝑧ᵢ 𝑧ⱼ (1)
+𝑆₀   ∑ᵢ 𝑧ᵢ²
+
+𝐶 = 𝑛 − 1 × ∑ᵢ ∑ⱼ 𝑤ᵢⱼ (𝑥ᵢ − 𝑥ⱼ)² (2)
+2𝑆₀     ∑ᵢ 𝑧ᵢ²
+
+Setiap global permutation test menggunakan 9.999 permutations dengan spatial weights
+tetap. Jika b adalah banyaknya statistik hasil permutasi yang sama atau lebih ekstrem pada
+satu ekor dan B adalah jumlah permutations, peluang ekor dihitung sebagai (b + 1)/(B + 1).
+Koreksi ini memasukkan konfigurasi yang diamati ke perhitungan p-value Monte Carlo
+(Anselin, 2024). Pada analisis Columbus, two-sided p-value diperoleh dengan menggandakan
+peluang ekor yang lebih kecil, dibatasi maksimum satu. Taraf α = 0,05 diterapkan per uji.
+
+Untuk menilai satu wilayah, Local Moran’s I mengalikan deviasi CRIME wilayah tersebut
+dengan spatial lag tetangganya: Iᵢ = (zᵢ/m₂) ∑ⱼ wᵢⱼ zⱼ, dengan m₂ = ∑ᵢ zᵢ²/n (Anselin, 2024).
+Dalam conditional randomization, nilai wilayah sasaran tetap, sementara nilai tetangganya
+diambil dari wilayah lain (Bivand & Wong, 2018). Sebanyak 9.999 conditional permutations
+dilakukan tanpa pengembalian di dalam setiap pengambilan sampel tetangga. Two-sided
+local p-values kemudian disesuaikan dengan prosedur Benjamini–Hochberg untuk 49 wilayah
+pada setiap matriks dengan false discovery rate 5% (Anselin, 2024).
+
+     5
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+2.3 Simulation design dan kriteria evaluasi
+
+Simulasi memisahkan bentuk ketergantungan spasial dari marginal distribution CRIME. Pada
+generator G1–G3, vektor laten y mengikuti spatial autoregressive process y = ρWy + ε,
+dengan ε berupa independent standard normal innovations (Pebesma & Bivand, 2023). Kode
+menghitung y dari sistem (Iₙ − ρW)y = ε. Pergantian W dari Queen · W (G1) ke KNN k = 4 ·
+W (G2) atau distance band 1,10 · W (G3) mengubah jalur ketergantungan antarwilayah. Iₙ
+adalah identity matrix berukuran 49 × 49.
+
+Pada G4, komponen spasial Gaussian memiliki exponential covariance Kᵢⱼ = exp(−dᵢⱼ/ϕ),
+dengan range parameter ϕ = 1 satuan peta. Bentuk covariance ini mengikuti model
+geostatistik Gaussian (Pebesma & Bivand, 2023). Implementasi Columbus memakai Cholesky
+factor L dengan LLᵀ = K, lalu membentuk y = √s Lu + √(1 − s) ε. Vektor u dan ε saling
+independen dengan komponen standard normal. Pada G5, yᵢ = −sDᵢ + √(1 − s²) εᵢ, dengan
+Dᵢ jarak ke pusat bisnis yang sudah distandardisasi. G5 memasukkan gradien kota secara
+langsung sehingga pola positif dapat muncul tanpa spatial lag antarwilayah. Parameter ρ
+pada G1–G3 dan s pada G4–G5 dikalibrasi untuk masing-masing generator. Pada G4, s
+menentukan proporsi varians komponen spasial, sedangkan pada G5, s mengatur besar
+gradien. Perbandingan kekuatan antar-generator menggunakan target power, karena nilai ρ
+atau s yang sama tidak menyatakan kekuatan yang setara.
+
+Untuk kelima generator, nilai CRIME terkecil diberikan kepada wilayah dengan yᵢ terkecil,
+disusul nilai terkecil kedua, hingga nilai terbesar. Dengan prosedur ini setiap replication
+mempertahankan persis 49 nilai CRIME yang diamati. Perubahan antarskenario berasal dari
+penempatan nilai tersebut pada peta.
+
+Untuk setiap generator, signal strength dikalibrasi agar power terbaik Moran’s I di antara 32
+matriks mendekati 0,30, 0,50, 0,70, dan 0,90. Kalibrasi awal menggunakan 500 replications
+per titik pada grid 0,05–0,95 dengan interval 0,05, diikuti interpolasi kurva power. Evaluasi
+akhir menggunakan 20.000 replikasi alternatif (20 skenario × 1.000) untuk menghitung
+power dan regret serta 5.000 null replications untuk menghitung test size pada evaluasi
+utama. Dengan demikian, 25.000 datasets × 32 matriks × 2 indeks menghasilkan 1,6 juta uji
+di luar tahap kalibrasi. Analytic test menggunakan randomization moments dan ambang dua
+sisi |z| > 1,96.
+
+Mengikuti pemisahan data-generating mechanism dan performance measure dalam studi
+simulasi (Morris et al., 2019), power dihitung sebagai proporsi deteksi ke arah positif pada
+skenario alternatif, sedangkan test size mencakup penolakan ke kedua arah ketika nilai
+diacak. Untuk proporsî p dari R replications independen, Monte Carlo standard error
+diperkirakan dengan √[̂p(1 −̂ p)/R]. Pada α = 0,05, test size dianggap wajar bila berada
+dalam rentang α ± α/2, yaitu 0,025–0,075.
+
+Untuk memilih matriks lintas proses, prinsip minimax regret membandingkan setiap pilihan
+dengan pilihan terbaik pada keadaan yang sama (Manski, 2021). Di sini, pembandingnya
+adalah power terbaik untuk indeks dan skenario tersebut. Maximum regret suatu matriks
+adalah kehilangan power terbesar di antara 20 skenario. Untuk satu matriks, joint maximum
+regret adalah nilai terbesar di antara maximum regret Moran’s I dan maximum regret
+Geary’s C. Ambang 0,15 dan 0,30 merupakan konvensi studi untuk membedakan kehilangan
+power hingga 15 poin persentase dari kehilangan yang melebihi 30 poin persentase. Matriks
+tergolong robust bila test size berada dalam rentang 0,025–0,075 dan maximum regret ≤
+0,15. Matriks tergolong sensitive bila test size keluar dari rentang itu atau maximum regret >
+0,30. Matriks lainnya tergolong intermediate.
+
+                                                             6
+                 Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+                 3. HASIL DAN PEMBAHASAN
+
+3.1 Kesepakatan global dan perubahan local clusters
+
+Mean CRIME adalah 35,13 dan median 34,00 kejadian per 1.000 rumah tangga. Pada
+seluruh 32 matriks, kedua indeks mendeteksi positive spatial autocorrelation (p < 0,05). Dua
+nearest neighbours menghasilkan I tertinggi dan C terendah. Dengan 1/d · W, setiap wilayah
+berhubungan dengan semua 48 wilayah lain dan kedua indeks paling dekat dengan null
+expectation masing-masing. Tabel 1 menunjukkan bahwa arah kesimpulan dapat bertahan
+sementara besar asosiasi berubah tajam.
+
+         Tabel 1. CRIME pada enam spatial weights matrices dari 32 spesifikasi
+
+Spatial weights  Moran’s I  p (I)                    Geary’s C                    p (C)
+
+k = 2 · B        0,607      0,0002                   0,325                        0,0002
+
+Queen · W        0,500      0,0002                   0,541                        0,0002
+
+k = 6 · B        0,523      0,0002                   0,494                        0,0002
+
+d ≤ 0,90 · W     0,457      0,0002                   0,564                        0,0002
+
+d ≤ 1,65 · B     0,176      0,0002                   0,832                        0,0156
+
+1/d · W          0,153      0,0002                   0,846                        0,0002
+
+Local Moran’s I memberi gambaran yang lebih bergantung pada matriks (Gambar 1). Pada
+Queen · W, 15 wilayah memiliki raw p-value < 0,05. Sesudah FDR adjustment, tersisa empat
+wilayah High–High, yakni POLYID 16, 24, 25, dan 29. Keempatnya berada di kawasan inti
+kota (CP = 1 pada data GeoDa) dan berjarak 0,42–1,10 satuan peta dari pusat bisnis, jauh
+di bawah median jarak 49 wilayah (2,67). Rata-rata CRIME di kawasan inti adalah 47,8,
+sedangkan di kawasan pinggiran 22,9. Wilayah 16, 24, dan 29 tetap tergolong High–High
+pada 26 dari 32 matriks, sedangkan wilayah 25 pada 22 matriks. Pada d ≤ 1,65 · W, 30
+wilayah lolos FDR, dengan 22 High–High, tiga Low–Low, dan lima Low–High. Lima wilayah
+terakhir adalah spatial outliers dengan CRIME di bawah mean kota dan spatial lag di atas
+mean. Menghitung semuanya sebagai hotspot akan melebihkan jangkauan wilayah dengan
+CRIME tinggi.
+
+  Gambar 1. Local Moran’s I untuk CRIME setelah Benjamini–Hochberg adjustment pada
+                                                              FDR 5%
+
+Pada k = 4 · W, seluruh wilayah gagal mencapai ambang FDR, walaupun kedua global tests
+tetap signifikan. Global test menggabungkan informasi dari semua pasangan di kota. Local
+
+                                                             7
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+test menilai lingkungan satu poligon dan menghadapi multiple testing. Karena itu, angka
+global yang stabil belum cukup untuk menetapkan batas cluster tertentu.
+
+                                                             8
+                 Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+3.2 Apa yang berubah ketika susunan tetangga diubah?
+
+Queen biner (Queen · B) memiliki 236 hubungan berarah dengan jumlah tetangga berkisar
+antara dua dan sepuluh per wilayah. Dalam 999 percobaan rewiring, jumlah tetangga keluar
+setiap wilayah dipertahankan, tetapi identitas tetangganya diacak. Moran’s I turun dari 0,515
+menjadi mean −0,025, dekat dengan E(I) = −0,021. Geary’s C berubah dari 0,592 menjadi
+mean 1,061. Dengan demikian, daftar jumlah tetangga saja tidak menjelaskan clustering
+CRIME. Pasangan wilayah yang benar-benar terhubung menentukan kontribusinya.
+
+Percobaan lain mempertahankan seluruh tetangga Queen dan mengisi diagonal dengan satu.
+Moran’s I naik menjadi 0,599 karena setiap wilayah menyumbangkan hasil kali nilainya
+sendiri. Geary’s C turun menjadi 0,490: squared difference sebuah wilayah dengan dirinya
+sendiri selalu nol, tetapi S₀ bertambah. Kedua perubahan menyerupai penguatan clustering
+meskipun tidak ada hubungan antarwilayah baru. Sebaliknya, mengurutkan ulang wilayah
+beserta baris dan kolom matriksnya mempertahankan kedua statistik.
+
+3.3 Test size, statistical power, dan maximum regret
+
+Kelas sensitivitas mengikuti aturan pada Subbab 2.3. Pada α = 0,05, empirical test size
+berkisar antara 0,0436 dan 0,0556 untuk Moran serta antara 0,0430 dan 0,0540 untuk
+Geary. Semua matriks berada dalam rentang 0,025–0,075, sehingga perbedaan kelas berasal
+dari kehilangan power.
+
+Tabel 2. Kinerja pada 20 skenario alternatif untuk tujuh spatial weights matrices
+
+Spatial weights   Mean  Max. regret    Mean           Max. regret                    Decision
+                 power         Moran  power                   Geary               agreement
+                 Moran                Geary
+
+1/d · W          0,538  0,122         0,485           0,153                       0,892
+
+1/d · raw        0,517  0,131         0,305           0,404                       0,729
+
+k = 6 · B        0,523  0,162         0,514           0,097                       0,944
+
+d ≤ 0,90 · W     0,530  0,154         0,520           0,144                       0,955
+
+Queen · W        0,506  0,228         0,488           0,170                       0,935
+
+k = 2 · B        0,411  0,393         0,395           0,308                       0,929
+
+d ≤ 1,65 · B     0,433  0,392         0,231           0,592                       0,735
+
+Semua nilai adalah proporsi. Decision agreement menghitung kesamaan keputusan positif, negatif, atau non-
+significant dari kedua indeks pada replications alternatif. Hasil untuk seluruh 32 matriks tersedia pada Lampiran
+A.
+
+Bagi Moran’s I, 1/d · W mempertahankan power paling baik menurut maximum regret
+(0,122). Geary’s C mencapai minimum pada KNN k = 6 (0,097), dengan hasil identik untuk B
+dan W. Pada KNN, row standardisation mengalikan semua bobot dengan konstanta yang
+sama, 1/k, yang habis terbagi oleh S₀. Pada inverse distance, jumlah bobot per baris
+bervariasi. Row standardisation menurunkan maximum regret Geary dari 0,404 menjadi
+0,153, sedangkan perubahan pada Moran jauh lebih kecil, dari 0,131 menjadi 0,122.
+
+                        9
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+3.4 Power menurut spatial pattern dan signal strength
+Pada target power 0,50, matriks yang sesuai dengan generator SAR biasanya mendeteksi
+lebih banyak pola. Untuk G1, Queen · W mencapai power 0,500 pada Moran dan 0,467 pada
+Geary. Ketika generator berganti ke SAR distance band (G3), power Queen turun menjadi
+0,364 dan 0,356. Matriks yang mengikuti radius G3 mencapai 0,529 dan 0,516. Selisih ini
+memberi arti praktis pada pilihan radius: pada CRIME dengan marginal distribution yang
+sama, perubahan jangkauan proses dapat mengurangi jumlah pola yang terdeteksi.
+
+             Gambar 2. Statistical power pada target 0,50 untuk lima spatial patterns
+Setiap sel adalah proporsi dari 1.000 replications yang mendeteksi positive spatial autocorrelation. Warna lebih
+gelap berarti power lebih tinggi, dengan skala yang sama pada kedua panel. G1 = SAR Queen, G2 = SAR k = 4,
+G3 = SAR distance band 1,10, G4 = geostatistical process, G5 = radial trend. Raw menunjukkan inverse-distance
+weights sebelum row standardisation.
+
+Radial trend (G5) memperlihatkan perbedaan antarmetode yang tidak tampak pada data
+observasi. Dengan matriks d ≤ 1,65 · B yang sama, Moran mendeteksi pola positif pada 473
+dari 1.000 replications dan Geary hanya pada 144. Dengan 1/d · W, selisihnya menyempit
+menjadi 392 berbanding 331. Karena kedua indeks memakai nilai CRIME dan skenario yang
+sama, selisih ini menunjukkan interaksi antara spatial weights dan cara indeks menghitung
+keserupaan. Pasangan berjauhan yang ikut masuk ke distance band memperbesar squared
+differences ketika nilai berubah sepanjang gradien.
+Target 0,50 ditetapkan lewat kalibrasi Moran. Power maksimum yang benar-benar tercapai
+juga berfluktuasi, dari 0,437 pada G4 hingga 0,529 pada G3. Nilai dalam Gambar 2 karena
+itu perlu dibaca terhadap skenario dan matriks pembanding yang sama. Target tersebut
+tidak menjamin power 0,50 bagi Geary maupun bagi setiap matriks.
+
+                                                            10
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+3.5 Apakah peringkat bertahan ketika pola semakin kuat?
+Gambar 3 mengikuti tiga pilihan spatial weights dari target 0,30 hingga 0,90. Pada proses
+SAR Queen, Queen · W mengikuti hubungan yang membangkitkan pola. Pada radial trend,
+dua nearest neighbours hanya menangkap bagian pendek dari gradien pusat–pinggiran.
+Matriks ini memberikan asosiasi terkuat pada peta CRIME yang diamati, tetapi pada target
+0,50 hanya mendeteksi 18,0% radial trends menurut Moran dan 17,7% menurut Geary.
+Memilih matriks karena memberikan observed index paling ekstrem akan menghasilkan
+pilihan yang rapuh untuk pola ini.
+
+               Gambar 3. Power curves untuk dua proses dengan jangkauan berbeda
+Sumbu vertikal adalah empirical power dari 0 sampai 1. Titik menunjukkan hasil pada tiap target power. Garis
+menghubungkan tingkat yang disimulasikan. SAR Queen dan radial trend dipilih untuk membandingkan interaksi
+melalui batas dan gradien kota.
+
+Untuk Moran’s I, 1/d · W tetap menempati urutan pertama ketika aturan keputusan diganti
+dari maximum regret menjadi mean regret, persentil ke-90 regret, atau maximum regret
+pada dua tingkat sinyal terendah. Jika kedua indeks dipakai bersama, joint maximum regret
+terkecil adalah 0,153 untuk 1/d · W, 0,154 untuk distance band 0,90 · W, dan 0,162 untuk k
+= 6 · B. Selisih antarketiganya paling besar 0,009. Seluruh matriks diuji pada simulated
+datasets yang sama. Selisih power karena itu berpasangan, dan standard error-nya
+bergantung pada ketidaksesuaian keputusan antar-matriks di setiap replikasi. Ringkasan
+simulasi tidak memuat pasangan keputusan tersebut. Selain itu, mengambil maksimum dari
+20 estimasi regret yang mengandung galat Monte Carlo cenderung menghasilkan bias ke
+atas. Selisih 0,009 menggambarkan jarak antara point estimates. Peringkat ketiganya masih
+belum pasti.
+3.6 Perbandingan dengan studi terdahulu
+Temuan pada radial trend sejalan dengan Luo et al. (2019): keunggulan power Moran’s I
+atas Geary’s C tidak berlaku umum. Pada Columbus, keunggulan itu besar pada d ≤ 1,65 · B
+(473 berbanding 144 deteksi), menyempit pada 1/d · W (392 berbanding 331), dan pada
+KNN k = 6 Geary’s C justru kehilangan power lebih sedikit terhadap pilihan terbaiknya
+(maximum regret 0,097) dibanding Moran’s I (0,162). Luo et al. (2019) menelaah ukuran
+sampel yang sangat besar, sedangkan hasil ini berasal dari 49 poligon dengan geometri
+tetap, sehingga keduanya saling melengkapi.
+Herrera et al. (2019) serta Kubara dan Kopczewska (2024) memilih W berdasarkan
+kecocokan model regresi yang telah ditetapkan, dan studi kedua melaporkan bias parameter
+
+                                                            11
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+hingga sekitar 20% akibat W yang salah. Penelitian ini menilai pilihan W untuk uji tanpa
+model dan menemukan kerugian yang juga besar: k = 2 dan d ≤ 1,65 · B kehilangan hingga
+39 poin persentase power Moran’s I dibanding matriks terbaik pada skenario yang sama.
+Kedua jenis bukti mendukung anjuran yang sama, yaitu W diperlakukan sebagai bagian dari
+spesifikasi yang dilaporkan dan diuji.
+
+Westerholt (2023) mengubah geometri titik pengamatan dan menemukan bahwa nilai kritis
+serta power Moran’s I ikut berubah. Penelitian ini mempertahankan geometri dan mengubah
+W, dengan hasil yang serupa: power bergantung pada struktur yang dipilih analis.
+Perbedaan antarperangkat lunak yang dilaporkan Bivand dan Wong (2018) dikendalikan di
+sini, karena implementasi tervektorisasi yang dipakai simulasi identik dengan spdep hingga
+selisih maksimum 2,2 × 10⁻¹⁶ pada 32 matriks.
+
+3.7 Rekomendasi bagi analis dan perencana keamanan wilayah
+
+Rekomendasi berikut ditujukan bagi analis data kriminalitas dan perencana keamanan
+wilayah yang memakai Moran’s I atau peta LISA, misalnya untuk menentukan lokasi patroli.
+Setiap butir dapat ditelusuri ke tabel atau gambar pada bagian hasil.
+
+Pertama, matriks utama dipilih sebelum hasil dilihat. Bila tidak ada alasan substantif tentang
+jangkauan interaksi, 1/d · W dapat dipakai untuk Moran’s I karena maximum regret-nya
+terkecil (0,122; Tabel 2), dan KNN k = 6 untuk Geary’s C (0,097). Bila kedua indeks dipakai
+bersama, 1/d · W, d ≤ 0,90 · W, dan k = 6 · B hanya berselisih paling besar 0,009 dalam
+joint maximum regret, sehingga ketiganya dapat diperlakukan setara.
+
+Kedua, minimal satu matriks dari setiap keluarga lain (contiguity, KNN, dan distance band)
+dilaporkan sebagai uji sensitivitas. Langkah ini layak dilakukan karena seluruh analisis
+observasi dan simulasi dapat diulang dari kode proyek dalam sekitar 10–15 menit.
+
+Ketiga, wilayah prioritas adalah wilayah yang signifikan pada sebagian besar matriks. Pada
+CRIME, POLYID 16, 24, dan 29 tergolong High–High pada 26 dari 32 matriks, sedangkan
+POLYID 15, 18, 25, 26, dan 30 pada 22 matriks; kedelapan wilayah ini berada di kawasan
+inti. Wilayah yang hanya muncul pada distance band lebar lebih tepat dipantau daripada
+langsung diberi intervensi.
+
+Keempat, trade-off dan risiko perlu dinyatakan. Distance band lebar menambah jumlah
+wilayah signifikan hingga 30, tetapi lima di antaranya Low–High dan power Geary’s C pada
+matriks itu rendah. KNN k = 2 memberi Moran’s I tertinggi (0,607), tetapi hanya mendeteksi
+18,0% radial trends. Risiko utamanya adalah salah sasaran: sumber daya dialihkan ke
+wilayah yang statusnya bergantung pada pilihan W, dan wilayah tersebut dapat terkena
+stigma tanpa dasar kausal. Manfaat pengerahan ke hot spots (Braga et al., 2019)
+bergantung pada ketepatan penentuan lokasinya.
+
+Kelima, empat indikator dapat dipantau setiap kali analisis diperbarui: (1) rentang jumlah
+wilayah signifikan setelah FDR lintas matriks, saat ini 0–30; (2) jumlah matriks yang
+menandai setiap wilayah sebagai High–High; (3) kesesuaian kelas terhadap matriks acuan,
+misalnya Cohen’s kappa terhadap Queen · W; dan (4) test size serta maximum regret bila
+simulasi diulang pada data baru.
+
+                                                            12
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+3.8 Batas inferensi
+
+Kelima generator memuat positive spatial autocorrelation. Null replications mengukur false
+positives, tetapi simulasi tidak mengukur power untuk mendeteksi spatial dispersion. Selain
+itu, radial trend bisa menghasilkan global clustering tanpa interaksi langsung antarwilayah.
+Bukti clustering dari kedua indeks karena itu tidak mengidentifikasi mekanisme penyebaran
+kejahatan. Konsentrasi CRIME di kawasan inti juga bersifat deskriptif: jarak ke pusat bisnis
+dan status inti-pinggiran tidak diuji sebagai penyebab. Geometri satu kota, satu tahun
+observasi, dan kalibrasi berbasis Moran membatasi penerapan ranking ke konteks lain.
+
+Simulasi memakai analytic test agar 1,6 juta uji dapat dinilai dengan aturan yang sama.
+Pilihan ini diperiksa terhadap permutation test (999 permutations) pada 300 null replications
+yang sama untuk empat matriks. Di antara replikasi yang ditolak oleh salah satu atau kedua
+uji, banyaknya yang ditolak oleh keduanya adalah 11 dari 19 untuk Moran’s I dan 16 dari 18
+untuk Geary’s C pada Queen · W, 17 dari 23 dan 23 dari 25 pada k = 4 · W, 8 dari 22 dan
+12 dari 18 pada d ≤ 1,10 · B, serta 16 dari 21 dan 14 dari 20 pada 1/d² · raw. Kesesuaian
+terendah muncul pada Moran’s I dengan d ≤ 1,10 · B. Di sana analytic test menolak 10 dari
+300 replikasi (size 0,033), sedangkan permutation test menolak 20 (size 0,067), sehingga
+power dan regret untuk binary distance band bisa ikut bergantung pada pilihan uji. Setiap uji
+hanya menghasilkan 10 sampai 24 penolakan, jadi pecahan di atas bersifat indikatif. Validasi
+ini juga terbatas pada null replications; kesesuaian deteksi pada skenario alternatif belum
+diperiksa.
+
+                                                  4. KESIMPULAN
+
+Pada data CRIME Columbus, bukti positive spatial autocorrelation bertahan pada seluruh 32
+spatial weights matrices. Yang berubah adalah kekuatan asosiasi dan wilayah yang
+teridentifikasi secara lokal. Dua nearest neighbours menghasilkan asosiasi terkuat pada peta
+observasi, sedangkan perluasan radius dapat menambah wilayah dengan local association
+signifikan hingga 30 dari 49. Karena sebagian termasuk spatial outliers, peta tersebut
+memerlukan interpretasi kelas per wilayah.
+
+Simulasi menunjukkan bahwa kemampuan mendeteksi pola yang diketahui bergantung pada
+kesesuaian antara spatial weights, pola pembangkit, dan indeks yang dipakai. Pada 20
+skenario yang diuji, row-standardised inverse distance meminimalkan maximum regret untuk
+Moran’s I, sedangkan enam nearest neighbours meminimalkannya untuk Geary’s C. Untuk
+studi serupa, matriks utama sebaiknya mengikuti alasan substantif mengenai bagaimana
+wilayah berhubungan. Hasilnya dapat dilaporkan bersama perubahan observed index, power
+pada skenario yang relevan, dan stabilitas local clusters. Tanpa informasi substantif tentang
+jangkauan interaksi, 1/d · W dapat dipakai sebagai matriks utama untuk Moran’s I, dengan
+matriks dari keluarga lain dilaporkan sebagai uji sensitivitas.
+
+Data, kode, dan hasil simulasi
+
+Angka dan grafik simulasi bersumber dari tab Simulation pada dashboard proyek
+(dashboard_html/index.html dalam repositori di bawah). Lampiran A memuat hasil ringkas
+untuk semua matriks. Berkas simulasi lengkap berada di output/simulasi/simulasi_crime.json
+dan kode analisis di analysis/simulation.Rmd. Analisis observasi menggunakan seed dasar
+20261112 dan simulasi menggunakan seed 20261117. Berkas renv.lock mencatat R 4.3.3,
+spdep 1.3-1, dan sf 1.0-15 (Pebesma, 2018; Bivand, 2022). Uji struktur pada Subbab 3.2
+dan pembandingan implementasi dengan spdep berada di analysis/simulation.Rmd (uji U1–
+U7), dengan hasil pada output/simulasi/simulasi_crime.json. Konteks lokasi cluster pada
+
+                                                            13
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+Subbab 3.1 dihitung oleh analysis/lisa_context.R dan disimpan pada
+output/csv/27_konteks_wilayah_hh.csv.
+
+Repositori proyek: github.com/Febrianggi/spatial-weights-critique
+
+Pernyataan penggunaan kecerdasan artifisial
+
+Penelitian ini memakai tiga alat bantu berbasis kecerdasan artifisial. Codex (OpenAI) dipakai
+sebagai alat bantu brainstorming selama penelitian. Claude (Anthropic) dipakai untuk
+mengeksekusi penyusunan kode analisis, simulasi, laporan, dan dashboard. Antigravity
+(Google) dipakai untuk mengaudit hasil Claude, meminta revisi, dan memberikan saran
+terbaik kepada tim. Seluruh keputusan metodologis, interpretasi, dan isi naskah menjadi
+tanggung jawab penulis.
+
+Keluaran alat bantu diverifikasi dengan empat cara: (1) setiap angka dalam naskah
+dicocokkan dengan berkas CSV dan JSON hasil analisis; (2) Moran’s I dan Geary’s C dihitung
+ulang dengan aljabar matriks dan dibandingkan dengan spdep pada 32 matriks; (3) uji
+permutasi independen dengan seed berbeda dibandingkan dengan galat Monte Carlo; dan
+(4) skrip pengujian keluaran dan dashboard dijalankan sebelum setiap pembaruan repositori.
+Catatan penggunaan alat bantu tersedia pada docs/AI_USE.md di repositori proyek.
+
+                                                DAFTAR RUJUKAN
+
+Anselin, L. (1988). Spatial econometrics: Methods and models. Kluwer Academic Publishers.
+     https://doi.org/10.1007/978-94-015-7799-1
+
+Anselin, L. (2019). A local indicator of multivariate spatial association: Extending Geary’s c.
+    Geographical Analysis, 51(2), 133–150. https://doi.org/10.1111/gean.12164
+
+Anselin, L. (2024). An introduction to spatial data science with GeoDa: Volume 1: Exploring
+    spatial data. Chapman and Hall/CRC. https://doi.org/10.1201/9781003274919
+
+Bivand, R. (2022). R packages for analyzing spatial data: A comparative case study with
+    areal data. Geographical Analysis, 54(3), 488–518. https://doi.org/10.1111/gean.12319
+
+Bivand, R., Nowosad, J., & Lovelace, R. (2023). spData: Datasets for spatial analysis (Versi
+     2.3.0) [Paket R]. https://CRAN.R-project.org/package=spData
+
+Bivand, R. S., & Wong, D. W. S. (2018). Comparing implementations of global and local
+    indicators of spatial association. TEST, 27(3), 716–748. https://doi.org/10.1007/s11749-
+     018-0599-x
+
+Braga, A. A., Turchan, B. S., Papachristos, A. V., & Hureau, D. M. (2019). Hot spots policing
+     and crime reduction: An update of an ongoing systematic review and meta-analysis.
+    Journal of Experimental Criminology, 15(3), 289–311. https://doi.org/10.1007/s11292-
+     019-09372-3
+
+GeoDa Center. (2003). Columbus crime 1980 [Data set]. https://geodacenter.github.io/data-
+     and-lab/columbus/
+
+Herrera, M., Mur, J., & Ruiz, M. (2019). A comparison study on criteria to select the most
+    adequate weighting matrix. Entropy, 21(2), 160. https://doi.org/10.3390/e21020160
+
+Kubara, M., & Kopczewska, K. (2024). Akaike information criterion in choosing the optimal k-
+    nearest neighbours of the spatial weight matrix. Spatial Economic Analysis, 19(1), 73–91.
+     https://doi.org/10.1080/17421772.2023.2176539
+
+                                                            14
+                                Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+Luo, Q., Griffith, D. A., & Wu, H. (2019). Spatial autocorrelation for massive spatial data:
+    Verification of efficiency and statistical power asymptotics. Journal of Geographical
+    Systems, 21(2), 237–269. https://doi.org/10.1007/s10109-019-00293-3
+
+Manski, C. F. (2021). Econometrics for decision making: Building foundations sketched by
+    Haavelmo and Wald. Econometrica, 89(6), 2827–2853.
+     https://doi.org/10.3982/ECTA17985
+
+Morris, T. P., White, I. R., & Crowther, M. J. (2019). Using simulation studies to evaluate
+    statistical methods. Statistics in Medicine, 38(11), 2074–2102.
+     https://doi.org/10.1002/sim.8086
+
+Pebesma, E. (2018). Simple features for R: Standardized support for spatial vector data. The
+    R Journal, 10(1), 439–446. https://doi.org/10.32614/RJ-2018-009
+
+Pebesma, E., & Bivand, R. (2023). Spatial data science: With applications in R. Chapman and
+     Hall/CRC. https://doi.org/10.1201/9780429459016
+
+Rey, S. J., Anselin, L., Amaral, P., Arribas-Bel, D., Cortes, R. X., Gaboardi, J. D., Kang, W.,
+     Knaap, E., Li, Z., Lumnitz, S., Oshan, T. M., Shao, H., & Wolf, L. J. (2022). The PySAL
+    ecosystem: Philosophy and implementation. Geographical Analysis, 54(3), 467–487.
+     https://doi.org/10.1111/gean.12276
+
+Westerholt, R. (2023). A simulation study to explore inference about global Moran’s I with
+    random spatial indexes. Geographical Analysis, 55(4), 621–650.
+     https://doi.org/10.1111/gean.12349
+
+                                                            15
+                 Spatial weights dan deteksi clustering pada data CRIME Columbus
+
+                                                    LAMPIRAN A
+
+         Maximum regret dan kelas sensitivitas untuk seluruh spatial weights matrices
+
+Urutan mengikuti maximum regret Moran’s I dari kecil ke besar. B = binary, raw = inverse distance tanpa
+standardisasi, W = row-standardised. Kelas R = robust, M = intermediate, S = sensitive. Setiap regret dinyatakan
+dalam proporsi power, sehingga 0,100 setara dengan 10 poin persentase.
+
+Spatial weights  Size I Regret I Kelas I  Size C Regret C Kelas C
+
+1/d · W          0,0444  0,122      R     0,0452                                  0,153  M
+
+1/d · raw        0,0474  0,131      R     0,0430                                  0,404  S
+
+d ≤ 0,90 · W     0,0462  0,154      M     0,0448                                  0,144  R
+
+k = 6 · B        0,0458  0,162      M     0,0480                                  0,097  R
+
+k = 6 · W        0,0458  0,162      M     0,0480                                  0,097  R
+
+k = 5 · B        0,0448  0,171      M     0,0506                                  0,124  R
+
+k = 5 · W        0,0448  0,171      M     0,0506                                  0,124  R
+
+k = 8 · B        0,0456  0,182      M     0,0476                                  0,147  R
+
+k = 8 · W        0,0456  0,182      M     0,0476                                  0,147  R
+
+d ≤ 0,75 · B     0,0486  0,183      M     0,0480                                  0,316  S
+
+d ≤ 0,90 · B     0,0436  0,184      M     0,0500                                  0,350  S
+
+k = 4 · B        0,0480  0,185      M     0,0496                                  0,154  M
+
+k = 4 · W        0,0480  0,185      M     0,0496                                  0,154  M
+
+d ≤ 0,75 · W     0,0524  0,187      M     0,0498                                  0,125  R
+
+1/d² · W         0,0474  0,198      M     0,0510                                  0,137  R
+
+d ≤ 1,10 · W     0,0450  0,201      M     0,0474                                  0,204  M
+
+Queen · W        0,0512  0,228      M     0,0518                                  0,170  M
+
+d ≤ 0,62 · W     0,0506  0,234      M     0,0540                                  0,195  M
+
+Queen · B        0,0486  0,235      M     0,0444                                  0,254  M
+
+d ≤ 1,10 · B     0,0444  0,242      M     0,0464                                  0,466  S
+
+d ≤ 0,62 · B     0,0478  0,245      M     0,0466                                  0,303  S
+
+Rook · W         0,0496  0,253      M     0,0498                                  0,198  M
+
+k = 3 · B        0,0504  0,261      M     0,0512                                  0,202  M
+
+k = 3 · W        0,0504  0,261      M     0,0512                                  0,202  M
+
+d ≤ 1,35 · W     0,0488  0,266      M     0,0476                                  0,267  M
+
+Rook · B         0,0488  0,266      M     0,0482                                  0,250  M
+
+d ≤ 1,35 · B     0,0448  0,321      S     0,0492                                  0,537  S
+
+d ≤ 1,65 · W     0,0494  0,338      S     0,0472                                  0,361  S
+
+1/d² · raw       0,0556  0,371      S     0,0478                                  0,526  S
+
+d ≤ 1,65 · B     0,0448  0,392      S     0,0470                                  0,592  S
+
+k = 2 · B        0,0476  0,393      S     0,0488                                  0,308  S
+
+k = 2 · W        0,0476  0,393      S     0,0488                                  0,308  S
+
+Sebanyak 2 dari 32 spesifikasi tergolong robust untuk Moran dan 9 untuk Geary. Enam tergolong sensitive untuk
+Moran dan 11 untuk Geary. Pada KNN, pasangan B dan W dihitung sebagai dua spesifikasi sesuai rancangan
+dashboard meskipun hasil simulasi identik.
+
+                                16
+
