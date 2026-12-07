@@ -21,6 +21,8 @@ PROYEK_LAINNYA:
 - gff-farma
 - ssa-jakarta-temperature
 - ai-image-detector
+- dengue-gee-west-java
+- flood-vulnerability-2025
 
 # Unpublished papers for the "More Research" section.
 # Files live in content/en/research/<slug>.txt, PDFs in assets/research/<slug>.pdf.
