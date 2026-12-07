@@ -23,6 +23,7 @@ PROYEK_LAINNYA:
 - ai-image-detector
 - dengue-gee-west-java
 - flood-vulnerability-2025
+- financial-resilience-dashboard
 
 # Unpublished papers for the "More Research" section.
 # Files live in content/en/research/<slug>.txt, PDFs in assets/research/<slug>.pdf.
