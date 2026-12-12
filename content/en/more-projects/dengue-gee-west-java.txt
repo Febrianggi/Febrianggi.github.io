@@ -15,6 +15,6 @@ Parameters are estimated with a custom Quasi-Newton Broyden solver implemented d
 HASIL:
 - In the combined model (M3), a 1-SD increase in proper sanitation (+15.81 pp) associates with a 22.1% lower dengue rate (IRR 0.779, p < 0.001), whereas a 1-SD increase in proper drinking water (+5.22 pp) associates with a 39.5% higher rate (IRR 1.395, p = 0.025).
 - Proper sanitation stays consistently negative across sandwich, bootstrap (98.8% negative), and jackknife (27/27 negative) inference; drinking water loses significance under jackknife ([-0.050, 0.643]) and is sensitive to omitting Garut Regency.
-- Under dispersion-adjusted QIC, adding sanitation improves model fit more (delta QIC/phi 8.43) than adding drinking water (12.37), with combined model M3 performing best (0.00).
+- On the QIC/φ₃ scale, sanitation reduces the baseline M0 value by 5.24 and water by 1.30. Their distances from the best model M3 are 8.43 and 12.37, respectively.
 - Custom Quasi-Newton Broyden estimates match geepack::geeglm() within 1.18e-8 (coefficients) and 1.24e-9 (sandwich SE) across all four models.
 KONTRIBUSI: Built with Muhammad Fadhli Alfarizi, Gregorius Adiyatma Pradana, and Bijan Ramadhan Aditri.

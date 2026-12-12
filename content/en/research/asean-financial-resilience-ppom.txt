@@ -9,6 +9,7 @@ METODE: Global Findex 2021–2023 microdata covering 5,359 respondents across si
 
 Because education, urbanicity, and internet access violated proportional odds, a Partial Proportional Odds Model (PPOM) was fitted to relax those slopes while keeping proportional effects for the remaining predictors, and evaluated via AIC and the Likelihood Ratio Test.
 HASIL:
+- The unweighted in-sample comparison gives PPOM 52.45% exact accuracy and a mean absolute ordinal distance of 0.525. Always choosing the middle category gives 39.15% and 0.609.
 - Relaxing proportional odds for education, urbanicity, and internet access improves model fit, lowering AIC from 10,214.5 to 10,192.18 (LRT p < 0.001).
 - Higher income quintiles, older age, saving behavior, and internet access significantly increase emergency-fund resilience, while being out of the workforce reduces it.
 - Substantial cross-country disparities persist across the six ASEAN economies even after controlling for individual traits.

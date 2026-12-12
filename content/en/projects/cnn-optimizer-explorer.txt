@@ -11,7 +11,7 @@ METODE: The MLP and CNN were trained with eight optimizers from identical starti
 HASIL:
 - Convolution matters most on harder color images: the CNN beats the MLP by 20.21 percentage points on CIFAR-10 and 3.23 points on Fashion-MNIST.
 - EfficientNetV2B0 fine-tuned on 3,000 images reaches 90.51% on CIFAR-10, far ahead of the small CNN trained on 45,000 images (69.42 ± 1.19%).
-- The fine-tuning optimizer barely matters: Adam 90.51%, AdamW 90.51%, and Nadam 89.98%.
+- With one seed on CIFAR-10, the three EfficientNetV2B0 fine-tuning optimizers achieved 90.51% (Adam), 90.51% (AdamW) and 89.98% (Nadam). This comparison does not establish a ranking across seeds.
 KONTRIBUSI: 
 TEKNIK: CNN, MLP, EfficientNetV2B0 transfer learning, comparison of 8 optimizers
 TOOLS: Python, TensorFlow, Keras, JavaScript

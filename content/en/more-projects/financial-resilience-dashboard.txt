@@ -1,7 +1,7 @@
 JUDUL: ASEAN Financial Resilience Dashboard
 SUBJUDUL: Who can raise emergency funds within 30 days in six ASEAN countries
 TAHUN: 2026
-RINGKASAN: An ordinal regression analysis in R of Global Findex 2021 microdata for 5,359 adults in six ASEAN countries, using a Partial Proportional Odds Model after the proportional odds assumption fails, presented in a bilingual dashboard with a probability simulator.
+RINGKASAN: An ordinal regression analysis in R of the Global Findex 2021 wave, with Vietnam surveyed in 2022, for 5,359 adults in six ASEAN countries, using a Partial Proportional Odds Model after the proportional odds assumption fails, presented in a bilingual dashboard with a probability simulator.
 TEKNIK: Partial Proportional Odds Model, ordinal logistic regression, Brant test, likelihood ratio test
 TOOLS: R, JavaScript
 GAMBAR:
@@ -13,6 +13,7 @@ METODE: The response is the Global Findex question on how difficult it would be 
 
 The Brant test and per-predictor likelihood ratio tests reject proportional odds, so ten partial proportional odds candidates were compared; the smallest AIC frees education, area, and internet access to differ between the two category boundaries.
 HASIL:
+- The unweighted in-sample comparison gives PPOM 52.45% exact accuracy and a mean absolute ordinal distance of 0.525. Always choosing the middle category gives 39.15% and 0.609.
 - Only 28.4% of respondents say raising emergency funds is not difficult at all; 32.5% say it is very difficult.
 - The final PPOM lowers AIC from 10,214.50 (PO) to 10,192.18 (LR = 30.32, df 4, p < 0.001).
 - Relative to Cambodia, Vietnam has the highest odds of a more resilient answer (OR 3.40) and Lao PDR the lowest (OR 0.42); the richest income quintile has OR 3.08 and saving OR 1.72.
