@@ -14,7 +14,7 @@ KONTRIBUSI:
 TEKNIK: 
 TOOLS: PHP, SQL
 GAMBAR:
-- assets/projects/gff-farma/1.webp | GFF Farma website demo: the pharmacy home page with Home, About, Table, and Contact menus
+- assets/projects/gff-farma/1.webp | GFF Farma website demo: the pharmacy home page with Features, Team, Contact, and Sign in menus
 LINK_REPO: https://github.com/Febrianggi/php-mysql-pharmacy-database
 LINK_DEMO: https://febrianggi.github.io/php-mysql-pharmacy-database/
 LABEL_DEMO: Try the website demo
