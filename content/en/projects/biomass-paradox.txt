@@ -19,8 +19,8 @@ TEKNIK: K-Means, PAM, Ward D2, GMM, bootstrap Jaccard stability, Elastic Net
 TOOLS: R, JavaScript
 GAMBAR:
 - assets/projects/biomass-paradox/1.webp | Biomass Paradox home page: the headline on high renewable share and low clean cooking access over a tropical forest photo
-- assets/projects/biomass-paradox/2.webp | The Regime Map tab of the dashboard: a world map of the four 2023 K-Means regimes with the Indonesia profile panel
-- assets/projects/biomass-paradox/3.webp | The Biomass Paradox tab of the dashboard: renewable share against renewable power capacity per person, with the data adequacy table
+- assets/projects/biomass-paradox/2.webp | Regime Map with the SDG 7 and 13 icons above a world map of the four 2023 K-Means regimes and Indonesia’s country profile
+- assets/projects/biomass-paradox/3.webp | Biomass Paradox selected beside the language switch, with renewable share plotted against renewable power capacity per person and a data adequacy table
 LINK_REPO: https://github.com/Febrianggi/biomass-paradox
 LINK_DEMO: https://febrianggi.github.io/biomass-paradox/
 LABEL_DEMO: Open the project site
