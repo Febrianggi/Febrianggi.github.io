@@ -1,0 +1,19 @@
+JUDUL: World Salary Map
+TAHUN: 2026
+RINGKASAN: Bilingual dashboard of pay for 322 occupations across 163 countries, with each job's GenAI task exposure and a modelled employment outlook to 2029. Built from ILOSTAT, BLS OEWS and ONS ASHE data.
+TEKNIK: Cross-country pay estimation, automation and GenAI exposure scoring, employment forecast model
+TOOLS: Python, JavaScript, D3.js
+KONTRIBUSI: Bilingual ID/EN interface, the AI exposure and automation-risk analysis, the 2029 employment outlook model, the home page and Your Country tab, the 3D globe, and the READMEs and contributing guides.
+GAMBAR:
+- assets/projects/world-salary-map/1.webp | World Salary Map Overview tab in English: average pay of employees in the world of US$ 638 a month, GenAI exposure for 50 of 322 occupations, 163 countries with pay data, and the 3D globe
+LINK_REPO: https://github.com/gregopradana-ship-it/World-Salary-Map
+LINK_DEMO: https://gregopradana-ship-it.github.io/World-Salary-Map/
+LABEL_DEMO: Open website
+METODE: Pay per occupation comes from ILOSTAT earnings by ISCO-08 group, BLS OEWS (May 2025) for the US and ONS ASHE for the UK. Missing percentiles are inferred from US and UK ratios and shown as dotted estimates.
+
+Each occupation gets a global GenAI task score (0 to 100) and a probability of computerisation. A separate model estimates the chance that employment in its broader group falls by 2029, adjusted per country. Task exposure and the employment outlook are reported separately because they answer different questions.
+HASIL:
+- Across the 153 countries with data from 2015 onward, the median of average monthly employee pay is US$ 638, from US$ 206 in Africa to US$ 2,629 in Europe.
+- 50 of 322 occupations reach 50/100 on the global GenAI task scale.
+- 97 of the 319 matched occupations have a probability of computerisation above 70%.
+- The median unadjusted gender pay gap across countries is 16.7%.

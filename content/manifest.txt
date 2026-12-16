@@ -19,11 +19,19 @@ PROYEK_LAINNYA:
 - rasio-multilevel
 - pca-kmeans-whr
 - gff-farma
-- ssa-jakarta-temperature
-- ai-image-detector
 - dengue-gee-west-java
 - flood-vulnerability-2025
 - financial-resilience-dashboard
+
+# Repos owned by others where Febri contributed, for the
+# "Open Source & Contributions" section. Same card files and format
+# as More Projects (content/en/more-projects/<slug>.txt); put the
+# contribution in KONTRIBUSI.
+KONTRIBUSI:
+- world-salary-map
+- ssa-jakarta-temperature
+- ai-image-detector
+- rea-indonesian-readme
 
 # Unpublished papers for the "More Research" section.
 # Files live in content/en/research/<slug>.txt, PDFs in assets/research/<slug>.pdf.

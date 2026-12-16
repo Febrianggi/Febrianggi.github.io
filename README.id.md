@@ -47,10 +47,11 @@ Tata letak editorial gelap dengan aksen ilmiah. Token warnanya ada di bagian ata
 | 01 | **About & Core Competencies** | About Me, pendidikan, sorotan prestasi, technical skills berkelompok |
 | 02 | **Selected Projects** | Satu studi kasus per baris dengan screenshot besar (sisi bergantian di desktop), metode, tools, hasil utama, tautan, dan catatan metodologi |
 | 03 | **More Projects** | Galeri kartu (3 / 2 / 1 kolom) dengan filter kategori opsional; catatan rapi saat daftarnya masih kosong |
-| 04 | **Research & Publications** | Daftar bernomor berisi status, jenis, tanggal, penulis, wadah, ringkasan, chip tools, catatan metodologi, DOI atau tautan, dan sampul buku |
-| 05 | **More Research** | Deretan kartu horizontal berisi paper yang belum dipublikasikan ("Not yet published"), masing-masing dengan chip tools, catatan metodologi, dan tautan langsung ke PDF |
-| 06 | **Achievements & Certificates** | Linimasa prestasi dengan tautan bukti, dan carousel sertifikat |
-| 07 | **Contact** | Email sebagai tombol utama, salin satu klik, LinkedIn, GitHub, Instagram |
+| 04 | **Open Source & Contributions** | Kartu untuk repositori milik orang atau tim lain, masing-masing dengan baris "My part" yang menyebut kontribusinya |
+| 05 | **Research & Publications** | Daftar bernomor berisi status, jenis, tanggal, penulis, wadah, ringkasan, chip tools, catatan metodologi, DOI atau tautan, dan sampul buku |
+| 06 | **More Research** | Deretan kartu horizontal berisi paper yang belum dipublikasikan ("Not yet published"), masing-masing dengan chip tools, catatan metodologi, dan tautan langsung ke PDF |
+| 07 | **Achievements & Certificates** | Linimasa prestasi dengan tautan bukti, dan carousel sertifikat |
+| 08 | **Contact** | Email sebagai tombol utama, salin satu klik, LinkedIn, GitHub, Instagram |
 
 ## Fitur
 
@@ -157,6 +158,10 @@ Kunci opsional: `TUJUAN`, `TEKNIK`, `HASIL` (dua poin pertama tampil di halaman,
 3. Tambahkan `- analisis-saya` di bawah `PROYEK_LAINNYA:` pada `content/manifest.txt`.
 
 `KATEGORI` (misalnya `Dashboard` atau `Riset`) dipakai untuk filter kategori, yang muncul begitu ada minimal dua kategori. Selama `PROYEK_LAINNYA:` kosong, bagian ini menampilkan catatan singkat bahwa proyek lain sedang disiapkan.
+
+### Menambah kontribusi
+
+Repositori milik orang lain memakai file kartu yang sama dengan proyek kecil (`content/en/more-projects/<slug>.txt`). Tulis bagianmu di `KONTRIBUSI:`, yang tampil di kartu sebagai "My part", lalu tulis slug-nya di bawah `KONTRIBUSI:` pada `content/manifest.txt`, bukan di `PROYEK_LAINNYA:`.
 
 ### Menambah publikasi
 

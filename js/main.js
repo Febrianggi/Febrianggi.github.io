@@ -448,7 +448,7 @@ function openProject(project, trigger) {
 /* ------------------------------------------------------------------
    More projects: card gallery + optional category filter
 ------------------------------------------------------------------- */
-function moreCard(project) {
+function moreCard(project, showContribution = false) {
   if (project.error) return h("article", { class: "more-card" }, errorBox(project.error, () => renderAllContent()));
   const tools = splitList(project.TOOLS);
   const images = parseImages(project.THUMBNAIL || project.GAMBAR);
@@ -467,6 +467,7 @@ function moreCard(project) {
         ? h("p", { class: "more-desc", text: project.RINGKASAN.split("\n\n")[0] })
         : results.length > 0 && h("ul", { class: "result-list" }, results.slice(0, 2).map(r => h("li", { text: r }))),
       project.TEKNIK && h("p", { class: "more-method" }, h("strong", { text: `${t("PROJECT_TECHNIQUE")}: ` }), project.TEKNIK),
+      showContribution && project.KONTRIBUSI && h("p", { class: "more-method" }, h("strong", { text: `${t("CONTRIB_MINE")}: ` }), project.KONTRIBUSI),
       toolChips(tools)),
     h("div", { class: "more-foot" }, projectActions(project, { detailLast: true })));
 }
@@ -492,7 +493,7 @@ function renderMore(el, more) {
   } else {
     filters.hidden = true;
   }
-  el.replaceChildren(...more.map(moreCard));
+  el.replaceChildren(...more.map(p => moreCard(p)));
   applyFilter();
 }
 
@@ -736,6 +737,7 @@ async function renderAllContent() {
     fill("achievements", () => all("achievements.txt"), renderAchievements),
     fill("projects", () => loadList("PROYEK", "projects"), renderProjects),
     fill("more", () => loadList("PROYEK_LAINNYA", "more-projects"), renderMore),
+    fill("contributions", () => loadList("KONTRIBUSI", "more-projects"), (el, list) => el.replaceChildren(...list.map(p => moreCard(p, true)))),
     fill("tools", () => all("tools.txt"), renderTools),
     fill("publications", () => loadList("PUBLIKASI", "publications"), renderPublications),
     fill("research", () => loadList("RISET_LAINNYA", "research"), renderResearch),

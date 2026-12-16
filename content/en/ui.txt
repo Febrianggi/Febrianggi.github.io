@@ -40,6 +40,9 @@ MORE_TITLE: More Projects
 MORE_EMPTY: More projects are on the way. New work will appear here as it is published.
 MORE_FILTER_LABEL: Filter by category
 FILTER_ALL: All projects
+CONTRIB_TITLE: Open Source & Contributions
+CONTRIB_LEAD: Repositories owned by other people or teams, where I contributed part of the work.
+CONTRIB_MINE: My part
 PUBLICATIONS_TITLE: Research & Publications
 RESEARCH_TITLE: More Research
 RESEARCH_LEAD: Research papers that have not been published yet. Each one can be read as a PDF.

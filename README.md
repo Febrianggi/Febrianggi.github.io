@@ -48,10 +48,11 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 | 01 | **About & Core Competencies** | About Me, Education, achievement highlights, technical skills in groups |
 | 02 | **Selected Projects** | One case study per row with a large screenshot (sides alternate on desktop), methods, tools, key results, links, and method notes |
 | 03 | **More Projects** | Card gallery (3 / 2 / 1 columns) with optional category filter; tidy empty state while the list is empty |
-| 04 | **Research & Publications** | Numbered list with status, type, date, authors, venue, abstract, tool chips, method notes, DOI or link, and book cover |
-| 05 | **More Research** | Horizontal scrolling card row of unpublished papers labelled "Not yet published", each with tool chips, method notes, and a direct PDF link |
-| 06 | **Achievements & Certificates** | Achievement timeline with proof links, and a certificate carousel |
-| 07 | **Contact** | Email as the main action, one-click copy, LinkedIn, GitHub, Instagram |
+| 04 | **Open Source & Contributions** | Cards for repositories owned by other people or teams, each with a "My part" line naming the contribution |
+| 05 | **Research & Publications** | Numbered list with status, type, date, authors, venue, abstract, tool chips, method notes, DOI or link, and book cover |
+| 06 | **More Research** | Horizontal scrolling card row of unpublished papers labelled "Not yet published", each with tool chips, method notes, and a direct PDF link |
+| 07 | **Achievements & Certificates** | Achievement timeline with proof links, and a certificate carousel |
+| 08 | **Contact** | Email as the main action, one-click copy, LinkedIn, GitHub, Instagram |
 
 ## Features
 
@@ -158,6 +159,10 @@ Optional keys: `TUJUAN` (goal), `TEKNIK` (methods), `HASIL` (the first two point
 3. List `- my-analysis` under `PROYEK_LAINNYA:` in `content/manifest.txt`.
 
 `KATEGORI` (for example `Dashboard` or `Research`) drives the category filter, which appears once at least two categories exist. While `PROYEK_LAINNYA:` is empty, the section shows a short "more projects are on the way" note.
+
+### Adding a contribution
+
+A repository owned by someone else uses the same card file as a smaller project (`content/en/more-projects/<slug>.txt`). Describe your part in `KONTRIBUSI:`, which appears on the card as "My part", and list the slug under `KONTRIBUSI:` in `content/manifest.txt` instead of `PROYEK_LAINNYA:`.
 
 ### Adding a publication
 
