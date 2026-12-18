@@ -5,10 +5,10 @@ RINGKASAN: An ordinal regression analysis in R of the Global Findex 2021 wave, w
 TEKNIK: Partial Proportional Odds Model, ordinal logistic regression, Brant test, likelihood ratio test
 TOOLS: R, JavaScript
 GAMBAR:
-- assets/projects/financial-resilience/1.webp | ASEAN Financial Resilience dashboard showing the dark header, the financial resilience ladder with its two model boundaries, and the eight analysis tabs
+- assets/projects/financial-resilience/1.webp | ASEAN Financial Resilience landing page showing the unweighted response mix across six countries, with Indonesia selected and 38.5% answering “very difficult”
 LINK_REPO: https://github.com/Febrianggi/financial-resilience
-LINK_DEMO: https://febrianggi.github.io/financial-resilience/dashboard/
-LABEL_DEMO: Open dashboard
+LINK_DEMO: https://febrianggi.github.io/financial-resilience/
+LABEL_DEMO: Explore project
 METODE: The response is the Global Findex question on how difficult it would be to raise emergency funds within 30 days (very difficult, somewhat difficult, not difficult at all), modelled with weighted cumulative logit models in R (ordinal::clm) with country, age, education, income quintile, labour force status, area, saving, and internet access.
 
 The Brant test and per-predictor likelihood ratio tests reject proportional odds, so ten partial proportional odds candidates were compared; the smallest AIC frees education, area, and internet access to differ between the two category boundaries.

@@ -5,10 +5,10 @@ RINGKASAN: A panel analysis of 27 West Java regencies and cities (2022–2024, 8
 TEKNIK: Poisson GEE, Quasi-Newton Broyden, cluster bootstrap, jackknife
 TOOLS: R, JavaScript, LaTeX
 GAMBAR:
-- assets/projects/dengue-gee-west-java/1.webp | West Java Dengue Poisson GEE dashboard showing the Combined Model M3 IRR contrast card (Proper Sanitation 0.779 vs Proper Drinking Water 1.395), five analytical tabs, provincial KPIs, and the regional spotlight panel
+- assets/projects/dengue-gee-west-java/1.webp | Dengue in West Java landing page showing 61,423 cases in 2024, provincial rates, and the three-year trend for Kota Sukabumi
 LINK_REPO: https://github.com/Febrianggi/stat-comp
-LINK_DEMO: https://febrianggi.github.io/stat-comp/dashboard/
-LABEL_DEMO: Open dashboard
+LINK_DEMO: https://febrianggi.github.io/stat-comp/
+LABEL_DEMO: Explore project
 METODE: Recorded dengue counts from the West Java Health Profile (2022–2024) and household WASH indicators from BPS Susenas are modeled across 27 regencies and cities with a log-link Poisson GEE, a population offset, and standardized predictors so Incidence Rate Ratios (IRRs) compare on a common 1-SD scale.
 
 Parameters are estimated with a custom Quasi-Newton Broyden solver implemented directly in R, validated against geepack::geeglm() and stats::glm(), and evaluated for small-cluster inference consistency using t26 sandwich standard errors, 999 cluster bootstrap replications, and 27 leave-one-cluster-out jackknife fits.
