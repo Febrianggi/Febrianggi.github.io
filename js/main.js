@@ -9,11 +9,26 @@ const slotEl = name => $(`[data-slot="${name}"]`);
 
 // All dynamic content is built via DOM nodes (textContent), never innerHTML,
 // so text from .txt files is never parsed as HTML.
+function revealImage(image) {
+  if (!image.hasAttribute("src")) image.src = image.dataset.lazySrc;
+  delete image.dataset.lazySrc;
+  imageObserver.unobserve(image);
+}
+const imageObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) revealImage(entry.target);
+    }, { rootMargin: "450px 0px" })
+  : null;
+window.addEventListener("beforeprint", () => $$("img[data-lazy-src]").forEach(revealImage));
+
 function h(tag, props = {}, ...children) {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
     if (value == null || value === false) continue;
-    if (key === "class") el.className = value;
+    if (key === "src" && tag === "img" && props.loading === "lazy" && imageObserver) {
+      el.dataset.lazySrc = value;
+      imageObserver.observe(el);
+    } else if (key === "class") el.className = value;
     else if (key === "text") el.textContent = value;
     else if (key === "dataset") { for (const [k, v] of Object.entries(value)) if (v != null) el.dataset[k] = v; }
     else if (key === "style") el.setAttribute("style", value);
@@ -608,20 +623,37 @@ function autoScroll(list, n) {
     list.classList.remove("is-dragging");
   });
 
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(list);
+  let frame = null, width = 0;
+  const measure = () => { width = loopWidth(); };
+  const size = new ResizeObserver(measure);
+  size.observe(list);
+  size.observe(list.children[0]);
+  function syncScroll() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    if (!visible || document.hidden) return;
+    measure();
+    pos = list.scrollLeft;
+    last = 0;
+    frame = requestAnimationFrame(step);
+  }
 
   const step = now => {
     const dt = Math.min(now - (last || now), 64) / 1000;
     last = now;
-    const w = loopWidth();
-    if (!visible || drag || now < hold || document.hidden) pos = list.scrollLeft;
+    const w = width;
+    if (drag || now < hold) pos = list.scrollLeft;
     else pos += SPEED * dt;
     if (w > 0 && pos >= w) pos -= w;
     if (w > 0 && pos < 0) pos += w;
     if (Math.abs(list.scrollLeft - pos) >= 0.5) list.scrollLeft = pos;
-    requestAnimationFrame(step);
+    frame = requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  document.addEventListener("visibilitychange", syncScroll);
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    syncScroll();
+  }).observe(list);
 }
 
 /* ------------------------------------------------------------------

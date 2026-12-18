@@ -298,6 +298,9 @@ main:focus { outline: none; }
   gap: clamp(2rem, 4vw, 4rem); align-items: center;
   min-height: min(38rem, calc(100svh - var(--header-h) - 6rem));
 }
+/* Reserve the first screen only while the profile text is loading. */
+.hero-copy[aria-busy="true"] { min-height: 35rem; align-content: start; }
+@media (max-width: 55rem) { .hero-copy[aria-busy="true"] { min-height: 31rem; } }
 .hero-copy { display: grid; gap: var(--s5); justify-items: start; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: var(--s3);
