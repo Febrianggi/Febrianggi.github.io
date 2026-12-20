@@ -1,7 +1,7 @@
 JUDUL: REA: Reverse Engineer Anything
 TAHUN: 2026
 RINGKASAN: Open-source toolkit for reverse engineering anything from app behavior down to native binaries.
-KONTRIBUSI: Three changes: a revision of the Indonesian README and a regression test for truncated safetensors model files, both merged, and the same Indonesian terminology across the website (in review).
+KONTRIBUSI: Three merged changes: a revision of the Indonesian README, a regression test for truncated safetensors model files, and the same Indonesian terminology across the website.
 TEKNIK: Technical translation, documentation, regression testing
 TOOLS: TypeScript, Vitest
 GAMBAR:
@@ -17,4 +17,4 @@ The Indonesian website catalog was then brought in line with the README, so the 
 HASIL:
 - The revised Indonesian README was merged into the main branch of the project (#19492).
 - The safetensors regression test was merged (#22665); the conformance suite went from 136 to 137 passing cases.
-- 75 messages in the Indonesian website edition were updated to the README terminology (in review).
+- 75 messages in the Indonesian website edition were updated to the README terminology and merged (#22755).
