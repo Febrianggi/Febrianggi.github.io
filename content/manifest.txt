@@ -28,10 +28,10 @@ PROYEK_LAINNYA:
 # as More Projects (content/en/more-projects/<slug>.txt); put the
 # contribution in KONTRIBUSI.
 KONTRIBUSI:
+- rea-indonesian-readme
 - world-salary-map
 - ssa-jakarta-temperature
 - ai-image-detector
-- rea-indonesian-readme
 
 # Unpublished papers for the "More Research" section.
 # Files live in content/en/research/<slug>.txt, PDFs in assets/research/<slug>.pdf.
