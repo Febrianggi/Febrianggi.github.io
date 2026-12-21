@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/personal/febrianggi.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=20261218">
+  <link rel="stylesheet" href="css/styles.css?v=20261221b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,7 +46,7 @@
     ]
   }
   </script>
-  <script type="module" src="js/main.js?v=20261218"></script>
+  <script type="module" src="js/main.js?v=20261221b"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="SKIP">Skip to main content</a>
@@ -238,6 +238,20 @@
       </button>
     </div>
     <div class="sheet-body" id="project-dialog-body"></div>
+  </dialog>
+
+  <!-- Pull request list, opened from the method notes -->
+  <dialog class="sheet" id="pulls-dialog" aria-labelledby="pulls-dialog-title">
+    <div class="sheet-head">
+      <div>
+        <p class="sheet-kicker" id="pulls-dialog-kicker"></p>
+        <h2 id="pulls-dialog-title" data-i18n="PULLS_TITLE">My pull requests</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close data-i18n-aria="CLOSE" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="pulls-dialog-body"></div>
   </dialog>
 
   <!-- Image & certificate PDF lightbox -->

@@ -54,6 +54,7 @@ const ICON = {
   arrow: "M5 12h14M13 6l6 6-6 6",
   external: "M14 5h5v5M19 5l-8 8M18 14v5H5V6h5",
   github: "M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",
+  pull: "M6 8.5v7M8.5 6A2.5 2.5 0 1 1 3.5 6a2.5 2.5 0 0 1 5 0M8.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M20.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M18 15.5V8a2 2 0 0 0-2-2h-4M14.5 3.5 12 6l2.5 2.5",
   doc: "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
 };
 
@@ -401,6 +402,7 @@ function projectActions(project, { detail = true, detailLast = false } = {}) {
     detail && !detailLast && notes,
     project.LINK_DEMO && h("a", { class: "btn btn-ghost btn-sm", href: project.LINK_DEMO, ...external }, project.LABEL_DEMO || t("PROJECT_DEMO"), svgIcon(ICON.external)),
     project.LINK_REPO && h("a", { class: "text-link", href: project.LINK_REPO, ...external }, svgIcon(ICON.github), t("PROJECT_REPO")),
+    !detail && project.PR_AUTHOR && project.LINK_REPO && h("button", { class: "text-link pulls-open", type: "button", onclick: e => openPulls(project, e.currentTarget) }, svgIcon(ICON.pull), t("PULLS_TITLE")),
     project.LINK_LAPORAN && h("a", { class: "text-link", href: project.LINK_LAPORAN, ...external }, t("PROJECT_REPORT")),
     detail && detailLast && notes);
 }
@@ -458,6 +460,63 @@ function openProject(project, trigger) {
     (project.LINK_REPO || project.LINK_DEMO) && projectActions(project, { detail: false }));
   openDialog(dialog, trigger);
   dialog.scrollTop = 0;
+}
+
+/* ------------------------------------------------------------------
+   Pull requests by PR_AUTHOR in LINK_REPO, read live from the GitHub API
+------------------------------------------------------------------- */
+// ponytail: first 100 only (one API page); the "View all on GitHub" link covers the rest.
+async function loadPulls(repo, author) {
+  const query = encodeURIComponent(`repo:${repo} author:${author} is:pr`);
+  const response = await fetch(`https://api.github.com/search/issues?q=${query}&sort=created&per_page=100`).catch(() => null);
+  if (!response?.ok) throw new ContentError("GitHub", response?.status ?? "network");
+  return (await response.json()).items.map(pr => {
+    const merged = pr.pull_request.merged_at;
+    return {
+      number: pr.number, title: pr.title, url: pr.html_url,
+      status: merged ? "MERGED" : pr.state === "closed" ? "CLOSED" : pr.draft ? "DRAFT" : "OPEN",
+      date: new Date(merged || pr.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
+    };
+  });
+}
+
+const PULL_CLASS = { MERGED: "status is-published", OPEN: "status is-progress", DRAFT: "status", CLOSED: "status" };
+
+// Opens on top of the method notes, so closing it returns to them.
+function openPulls(project, trigger) {
+  const dialog = $("#pulls-dialog");
+  const repo = new URL(project.LINK_REPO).pathname.replace(/^\/|\/$/g, "");
+  const allUrl = `https://github.com/${repo}/pulls?q=${encodeURIComponent(`is:pr author:${project.PR_AUTHOR}`)}`;
+  const list = h("div", { class: "pulls", "aria-live": "polite" });
+
+  const show = async () => {
+    list.replaceChildren(h("p", { text: t("PULLS_LOADING") }));
+    try {
+      const pulls = await loadPulls(repo, project.PR_AUTHOR);
+      if (!pulls.length) return list.replaceChildren(emptyBox());
+      const counts = Object.keys(PULL_CLASS)
+        .map(status => [pulls.filter(pr => pr.status === status).length, t(`PULLS_${status}`).toLowerCase()])
+        .filter(([n]) => n).map(entry => entry.join(" ")).join(", ");
+      list.replaceChildren(
+        h("p", { text: counts }),
+        h("ul", { class: "pull-list" }, pulls.map(pr => h("li", {},
+          h("a", { class: "pull-title", href: pr.url, ...external }, pr.title),
+          h("p", { class: "meta" },
+            h("span", { class: PULL_CLASS[pr.status], text: t(`PULLS_${pr.status}`) }),
+            h("span", { text: `#${pr.number}` }),
+            h("span", { text: t(pr.status === "MERGED" ? "PULLS_MERGED_ON" : "PULLS_OPENED_ON", { date: pr.date }) }))))));
+    } catch (error) {
+      console.error(error);
+      list.replaceChildren(errorBox(error, show));
+    }
+  };
+
+  $("#pulls-dialog-kicker").textContent = project.JUDUL;
+  $("#pulls-dialog-body").replaceChildren(list,
+    h("div", { class: "actions" }, h("a", { class: "text-link", href: allUrl, ...external }, svgIcon(ICON.github), t("PULLS_ALL"))));
+  openDialog(dialog, trigger);
+  dialog.scrollTop = 0;
+  show();
 }
 
 /* ------------------------------------------------------------------

@@ -43,6 +43,15 @@ FILTER_ALL: All projects
 CONTRIB_TITLE: Open Source & Contributions
 CONTRIB_LEAD: Repositories owned by other people or teams, where I contributed part of the work.
 CONTRIB_MINE: My part
+PULLS_TITLE: My pull requests
+PULLS_LOADING: Loading pull requests from GitHub...
+PULLS_MERGED: Merged
+PULLS_OPEN: Open
+PULLS_DRAFT: Draft
+PULLS_CLOSED: Closed
+PULLS_MERGED_ON: Merged on {date}
+PULLS_OPENED_ON: Opened on {date}
+PULLS_ALL: View all on GitHub
 PUBLICATIONS_TITLE: Research & Publications
 RESEARCH_TITLE: More Research
 RESEARCH_LEAD: Research papers that have not been published yet. Each one can be read as a PDF.

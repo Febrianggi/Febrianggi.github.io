@@ -7,6 +7,7 @@ TOOLS: TypeScript, Vitest
 GAMBAR:
 - assets/projects/rea-indonesian-readme/1.webp | REA website home page: the headline Reverse engineer anything. Reimagine everything., a short description of the toolkit, and the Get started button
 LINK_REPO: https://github.com/morluto/rea
+PR_AUTHOR: Febrianggi
 LINK_DEMO: https://rea.tools/
 LABEL_DEMO: Open website
 METODE: The Indonesian README was compared line by line with the English source. Stiff literal translations were rewritten into natural Indonesian, and technical terms were kept in the form Indonesian readers actually use, such as game, slider, prompt and OTP.

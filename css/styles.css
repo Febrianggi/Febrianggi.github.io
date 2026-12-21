@@ -809,6 +809,22 @@ dialog::backdrop { background: rgba(6, 10, 11, 0.74); backdrop-filter: blur(3px)
 .sheet-body h3 { font-size: var(--fs-small); font-weight: 700; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
 .sheet-body p { color: var(--text-2); }
 .sheet-meta { max-width: 68ch; }
+.pulls { display: grid; gap: var(--s4); }
+/* Phones: demo button on its own row, "GitHub repository" and "My pull requests" side by side below it. */
+@media (max-width: 30rem) {
+  .actions:has(.pulls-open) { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s3); }
+  .actions:has(.pulls-open) > * { justify-self: start; }
+  .actions:has(.pulls-open) > .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 24rem) {
+  .actions:has(.pulls-open) .text-link { font-size: 0.85rem; }
+  .actions:has(.pulls-open) .text-link svg { display: none; }
+}
+.pull-list { border-top: 1px solid var(--line); }
+.pull-list li { display: grid; gap: var(--s1); padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+.pull-title { display: flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.pull-title:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
+.pull-list .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] { animation: rise 0.26s var(--ease); }
   dialog[open]::backdrop { animation: fade 0.26s ease; }

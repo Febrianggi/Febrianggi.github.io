@@ -4,9 +4,6 @@
 
 Statistics student at Universitas Padjadjaran · Data analysis with R, Python, and Excel
 
-**English** · [Bahasa Indonesia](README.id.md)
-
-
 [**febrianggi.github.io**](https://febrianggi.github.io)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
@@ -163,6 +160,8 @@ Optional keys: `TUJUAN` (goal), `TEKNIK` (methods), `HASIL` (the first two point
 ### Adding a contribution
 
 A repository owned by someone else uses the same card file as a smaller project (`content/en/more-projects/<slug>.txt`). Describe your part in `KONTRIBUSI:`, which appears on the card as "My part", and list the slug under `KONTRIBUSI:` in `content/manifest.txt` instead of `PROYEK_LAINNYA:`.
+
+Add `PR_AUTHOR: <GitHub username>` to show a "My pull requests" button next to the repository link in the method notes. It opens a list of that user's pull requests in the `LINK_REPO` repository, with their current status, read from the GitHub API when the button is pressed.
 
 ### Adding a publication
 
