@@ -5,7 +5,7 @@ TEKNIK: Cross-country pay estimation, automation and GenAI exposure scoring, emp
 TOOLS: Python, JavaScript, D3.js, WebGL2
 KONTRIBUSI: The 2029 employment outlook, the Careers tab, the 3D globe, the AI exposure and automation-risk analysis, the Salary Assistant, the home page and Your Country tab, the bilingual ID/EN interface, and the READMEs and contributing guides.
 GAMBAR:
-- assets/projects/world-salary-map/1.webp | World Salary Map Overview tab in English: average pay of employees in the world of US$ 643 a month, GenAI exposure for 50 of 322 occupations, 168 countries with pay data, and the 3D globe with countries raised by pay
+- assets/projects/world-salary-map/1.webp | World Salary Map Overview tab in English: quick search and filters, average pay of employees in the world of US$ 643 a month, GenAI exposure for 50 of 322 occupations, 168 countries with pay data, and the 3D globe with countries raised by pay
 LINK_REPO: https://github.com/gregopradana-ship-it/World-Salary-Map
 PR_AUTHOR: Febrianggi
 LINK_DEMO: https://gregopradana-ship-it.github.io/World-Salary-Map/
