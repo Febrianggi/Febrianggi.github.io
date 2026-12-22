@@ -8,6 +8,7 @@ SKIP: Skip to main content
 NAV_ABOUT: About
 NAV_PROJECTS: Projects
 NAV_MORE: More
+NAV_CONTRIB: Contribution
 NAV_PUBLICATIONS: Research
 NAV_ACHIEVEMENTS: Achievements
 NAV_CONTACT: Contact
