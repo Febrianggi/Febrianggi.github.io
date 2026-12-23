@@ -3,7 +3,7 @@ TAHUN: 2026
 RINGKASAN: Bilingual dashboard of pay for 322 occupations across 168 countries, with each job's GenAI task exposure, a modelled employment outlook to 2029, and career suggestions by interest and major. Built from ILOSTAT, BLS OEWS and ONS ASHE data.
 TEKNIK: Cross-country pay estimation, automation and GenAI exposure scoring, employment forecast model, career ranking
 TOOLS: Python, JavaScript, D3.js, WebGL2
-KONTRIBUSI: The 2029 employment outlook, the Careers tab, the 3D globe, the AI exposure and automation-risk analysis, the SaMi data assistant, the home page and Your Country tab, the bilingual ID/EN interface, and the READMEs and contributing guides.
+KONTRIBUSI: The 2029 employment outlook, the Careers tab, the 3D globe, the AI exposure and automation-risk analysis, the SaMi data assistant, the home page and Your Country tab, the floating navigation, the logo, the bilingual ID/EN interface, and the READMEs and contributing guides.
 GAMBAR:
 - assets/projects/world-salary-map/1.webp | World Salary Map Overview tab in English: quick search and filters at the top, average pay of employees in the world of US$ 643 a month, GenAI exposure for 50 of 322 occupations, 168 countries with pay data, the 3D globe with countries raised by pay, and the dock with the tabs and the SaMi assistant
 LINK_REPO: https://github.com/gregopradana-ship-it/World-Salary-Map
@@ -23,6 +23,9 @@ HASIL:
 - Pay appears as country height on a 3D globe that also works by touch and keyboard (#6), and the job panel charts employment history for 92 countries (#8).
 - The Careers tab suggests jobs from interests, 77 majors and a country (#9), compares countries by purchasing power (#10) and shows how stable each suggestion is (#11).
 - Shared code and corrected labels (#4), and a data check that runs on every pull request (#7).
+- The tabs and SaMi sit in a dock at the bottom, and quick search stays in view while scrolling (#16 to #19, #21).
+- With the processor slowed down four times, a tab reacts to a click within 104 ms, down from up to 1,304 ms, and the dashboard's first download fell from 809 to 590 KB (#23).
+- The site has its own logo (#24), slanted content boxes (#15), illustrated tab icons (#22) and 13 cursors that show what a click will do (#25). Light and dark themes were repaired (#12) and button text stays readable on hover (#14).
 - Across the 156 countries with data from 2015 onward, the median of average monthly employee pay is US$ 643, from US$ 206 in Africa to US$ 2,624 in Europe.
 - 50 of 322 occupations reach 50/100 on the global GenAI task scale.
 - 97 of the 319 matched occupations have a probability of computerisation above 70%.

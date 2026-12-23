@@ -53,6 +53,7 @@ PULLS_CLOSED: Closed
 PULLS_MERGED_ON: Merged on {date}
 PULLS_OPENED_ON: Opened on {date}
 PULLS_ALL: View all on GitHub
+PULLS_MORE: +{count} more on GitHub
 PUBLICATIONS_TITLE: Research & Publications
 RESEARCH_TITLE: More Research
 RESEARCH_LEAD: Research papers that have not been published yet. Each one can be read as a PDF.

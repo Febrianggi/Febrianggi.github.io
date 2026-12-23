@@ -465,12 +465,15 @@ function openProject(project, trigger) {
 /* ------------------------------------------------------------------
    Pull requests by PR_AUTHOR in LINK_REPO, read live from the GitHub API
 ------------------------------------------------------------------- */
-// ponytail: first 100 only (one API page); the "View all on GitHub" link covers the rest.
+// The list shows the newest PULLS_SHOWN; the link below it covers the rest.
+// ponytail: the status counts cover the first 100 only (one API page).
+const PULLS_SHOWN = 20;
 async function loadPulls(repo, author) {
   const query = encodeURIComponent(`repo:${repo} author:${author} is:pr`);
   const response = await fetch(`https://api.github.com/search/issues?q=${query}&sort=created&per_page=100`).catch(() => null);
   if (!response?.ok) throw new ContentError("GitHub", response?.status ?? "network");
-  return (await response.json()).items.map(pr => {
+  const { items, total_count: total } = await response.json();
+  const pulls = items.map(pr => {
     const merged = pr.pull_request.merged_at;
     return {
       number: pr.number, title: pr.title, url: pr.html_url,
@@ -478,6 +481,7 @@ async function loadPulls(repo, author) {
       date: new Date(merged || pr.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }),
     };
   });
+  return { pulls, total };
 }
 
 const PULL_CLASS = { MERGED: "status is-published", OPEN: "status is-progress", DRAFT: "status", CLOSED: "status" };
@@ -488,23 +492,25 @@ function openPulls(project, trigger) {
   const repo = new URL(project.LINK_REPO).pathname.replace(/^\/|\/$/g, "");
   const allUrl = `https://github.com/${repo}/pulls?q=${encodeURIComponent(`is:pr author:${project.PR_AUTHOR}`)}`;
   const list = h("div", { class: "pulls", "aria-live": "polite" });
+  const allLabel = h("span", { text: t("PULLS_ALL") });
 
   const show = async () => {
     list.replaceChildren(h("p", { text: t("PULLS_LOADING") }));
     try {
-      const pulls = await loadPulls(repo, project.PR_AUTHOR);
+      const { pulls, total } = await loadPulls(repo, project.PR_AUTHOR);
       if (!pulls.length) return list.replaceChildren(emptyBox());
       const counts = Object.keys(PULL_CLASS)
         .map(status => [pulls.filter(pr => pr.status === status).length, t(`PULLS_${status}`).toLowerCase()])
         .filter(([n]) => n).map(entry => entry.join(" ")).join(", ");
       list.replaceChildren(
         h("p", { text: counts }),
-        h("ul", { class: "pull-list" }, pulls.map(pr => h("li", {},
+        h("ul", { class: "pull-list" }, pulls.slice(0, PULLS_SHOWN).map(pr => h("li", {},
           h("a", { class: "pull-title", href: pr.url, ...external }, pr.title),
           h("p", { class: "meta" },
             h("span", { class: PULL_CLASS[pr.status], text: t(`PULLS_${pr.status}`) }),
             h("span", { text: `#${pr.number}` }),
             h("span", { text: t(pr.status === "MERGED" ? "PULLS_MERGED_ON" : "PULLS_OPENED_ON", { date: pr.date }) }))))));
+      if (total > PULLS_SHOWN) allLabel.textContent = t("PULLS_MORE", { count: total - PULLS_SHOWN });
     } catch (error) {
       console.error(error);
       list.replaceChildren(errorBox(error, show));
@@ -513,7 +519,7 @@ function openPulls(project, trigger) {
 
   $("#pulls-dialog-kicker").textContent = project.JUDUL;
   $("#pulls-dialog-body").replaceChildren(list,
-    h("div", { class: "actions" }, h("a", { class: "text-link", href: allUrl, ...external }, svgIcon(ICON.github), t("PULLS_ALL"))));
+    h("div", { class: "actions" }, h("a", { class: "text-link", href: allUrl, ...external }, svgIcon(ICON.github), allLabel)));
   openDialog(dialog, trigger);
   dialog.scrollTop = 0;
   show();

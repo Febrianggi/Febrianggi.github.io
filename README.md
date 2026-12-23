@@ -161,7 +161,7 @@ Optional keys: `TUJUAN` (goal), `TEKNIK` (methods), `HASIL` (the first two point
 
 A repository owned by someone else uses the same card file as a smaller project (`content/en/more-projects/<slug>.txt`). Describe your part in `KONTRIBUSI:`, which appears on the card as "My part", and list the slug under `KONTRIBUSI:` in `content/manifest.txt` instead of `PROYEK_LAINNYA:`.
 
-Add `PR_AUTHOR: <GitHub username>` to show a "My pull requests" button next to the repository link in the method notes. It opens a list of that user's pull requests in the `LINK_REPO` repository, with their current status, read from the GitHub API when the button is pressed.
+Add `PR_AUTHOR: <GitHub username>` to show a "My pull requests" button next to the repository link in the method notes. It opens a list of that user's pull requests in the `LINK_REPO` repository, with their current status, read from the GitHub API when the button is pressed. The list shows the 20 newest; with more than that, the link at the bottom reads "+N more on GitHub" and opens that user's pull requests in the repository.
 
 ### Adding a publication
 
