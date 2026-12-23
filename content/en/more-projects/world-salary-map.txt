@@ -3,9 +3,9 @@ TAHUN: 2026
 RINGKASAN: Bilingual dashboard of pay for 322 occupations across 168 countries, with each job's GenAI task exposure, a modelled employment outlook to 2029, and career suggestions by interest and major. Built from ILOSTAT, BLS OEWS and ONS ASHE data.
 TEKNIK: Cross-country pay estimation, automation and GenAI exposure scoring, employment forecast model, career ranking
 TOOLS: Python, JavaScript, D3.js, WebGL2
-KONTRIBUSI: The 2029 employment outlook, the Careers tab, the 3D globe, the AI exposure and automation-risk analysis, the Salary Assistant, the home page and Your Country tab, the bilingual ID/EN interface, and the READMEs and contributing guides.
+KONTRIBUSI: The 2029 employment outlook, the Careers tab, the 3D globe, the AI exposure and automation-risk analysis, the SaMi data assistant, the home page and Your Country tab, the bilingual ID/EN interface, and the READMEs and contributing guides.
 GAMBAR:
-- assets/projects/world-salary-map/1.webp | World Salary Map Overview tab in English: quick search and filters, average pay of employees in the world of US$ 643 a month, GenAI exposure for 50 of 322 occupations, 168 countries with pay data, and the 3D globe with countries raised by pay
+- assets/projects/world-salary-map/1.webp | World Salary Map Overview tab in English: quick search and filters at the top, average pay of employees in the world of US$ 643 a month, GenAI exposure for 50 of 322 occupations, 168 countries with pay data, the 3D globe with countries raised by pay, and the dock with the tabs and the SaMi assistant
 LINK_REPO: https://github.com/gregopradana-ship-it/World-Salary-Map
 PR_AUTHOR: Febrianggi
 LINK_DEMO: https://gregopradana-ship-it.github.io/World-Salary-Map/
@@ -18,7 +18,7 @@ The Careers tab ranks all 322 jobs by interest match, pay in the chosen country,
 
 My changes up to 16 December 2026 were direct commits. The pull requests start on 21 December 2026.
 HASIL:
-- The Salary Assistant answers questions from the dashboard data and falls back to rules in the browser when the AI service is unavailable (#1, #2, #3).
+- SaMi, the data assistant, answers questions from the dashboard data and falls back to rules in the browser when the AI service is unavailable (#1, #2, #3).
 - All 201 countries and areas in the catalogue now have a 2029 outlook, and pay coverage grew from 163 to 168 countries (#5).
 - Pay appears as country height on a 3D globe that also works by touch and keyboard (#6), and the job panel charts employment history for 92 countries (#8).
 - The Careers tab suggests jobs from interests, 77 majors and a country (#9), compares countries by purchasing power (#10) and shows how stable each suggestion is (#11).

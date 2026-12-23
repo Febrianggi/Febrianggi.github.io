@@ -1,7 +1,7 @@
 JUDUL: REA: Reverse Engineer Anything
 TAHUN: 2026
 RINGKASAN: Open-source toolkit for reverse engineering anything from app behavior down to native binaries.
-KONTRIBUSI: Four merged changes: a fix that reports a ZIP file cut off partway as truncated instead of malformed, a regression test for truncated safetensors model files, a revision of the Indonesian README, and the same Indonesian terminology across the website. A follow-up that extends the ZIP fix to files saved by PyTorch is in review.
+KONTRIBUSI: Five merged changes: a fix that reports a ZIP file cut off partway as truncated instead of malformed, a follow-up that extends it to files saved by PyTorch, a regression test for truncated safetensors model files, a revision of the Indonesian README, and the same Indonesian terminology across the website.
 TEKNIK: ZIP format parsing, regression testing, technical translation, documentation
 TOOLS: TypeScript, Vitest
 GAMBAR:
@@ -24,4 +24,4 @@ HASIL:
 - The safetensors regression test was merged (#22665); the conformance suite went from 136 to 137 passing cases.
 - 75 messages in the Indonesian website edition were updated to the README terminology and merged (#22755).
 - The ZIP fix was merged (#23265). When a 1,011-byte test archive was cut at every possible length, malformed results fell from 982 to 7.
-- In review (#23477): when a 4,937-byte checkpoint from torch.save is cut at every possible length, malformed results fall from 4,907 to 10.
+- The PyTorch follow-up was merged (#23477). When a 4,937-byte checkpoint from torch.save was cut at every possible length, malformed results fell from 4,907 to 10.
