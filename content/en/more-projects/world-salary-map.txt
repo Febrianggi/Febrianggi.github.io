@@ -3,7 +3,7 @@ TAHUN: 2026
 RINGKASAN: Bilingual dashboard of pay for 322 occupations across 168 countries, with each job's GenAI task exposure, a modelled employment outlook to 2029, and career suggestions by interest and major. Built from ILOSTAT, BLS OEWS and ONS ASHE data.
 TEKNIK: Cross-country pay estimation, automation and GenAI exposure scoring, employment forecast model, career ranking
 TOOLS: Python, JavaScript, D3.js, WebGL2
-KONTRIBUSI: The 2029 employment outlook, the Careers tab, the 3D globe, the AI exposure and automation-risk analysis, the SaMi data assistant, the home page and Your Country tab, the floating navigation, the logo, the bilingual ID/EN interface, and the READMEs and contributing guides.
+KONTRIBUSI: The 2029 employment outlook, the Careers tab, the 3D globe, the pay and purchasing power checks, the country and job comparisons, the AI exposure and automation-risk analysis, the SaMi data assistant, the home page and Your Country tab, the floating navigation, the logo, the bilingual ID/EN interface, and the READMEs and contributing guides.
 GAMBAR:
 - assets/projects/world-salary-map/1.webp | World Salary Map Overview tab in English: quick search and filters at the top, average pay of employees in the world of US$ 643 a month, GenAI exposure for 50 of 322 occupations, 168 countries with pay data, the 3D globe with countries raised by pay, and the dock with the tabs and the SaMi assistant
 LINK_REPO: https://github.com/gregopradana-ship-it/World-Salary-Map
@@ -16,6 +16,8 @@ Each occupation gets a global GenAI task score (0 to 100) and a probability of c
 
 The Careers tab ranks all 322 jobs by interest match, pay in the chosen country, the 2029 outlook and GenAI exposure. The weights are an editorial choice, so each job in a longer list shows how often it stays near the top when they change, and visitors can set their own.
 
+Pay is compared with consumer prices only for the 61 countries with one survey, at least five years of data and no long gaps. Similar jobs share a main skill and have a close O*NET interest profile (correlation of at least 0.8). These cutoffs are also editorial choices.
+
 My changes up to 16 December 2026 were direct commits. The pull requests start on 21 December 2026.
 HASIL:
 - SaMi, the data assistant, answers questions from the dashboard data and falls back to rules in the browser when the AI service is unavailable (#1, #2, #3).
@@ -26,6 +28,10 @@ HASIL:
 - The tabs and SaMi sit in a dock at the bottom, and quick search stays in view while scrolling (#16 to #19, #21).
 - With the processor slowed down four times, a tab reacts to a click within 104 ms, down from up to 1,304 ms, and the dashboard's first download fell from 809 to 590 KB (#23).
 - The site has its own logo (#24), slanted content boxes (#15), illustrated tab icons (#22) and 13 cursors that show what a click will do (#25). Light and dark themes were repaired (#12) and button text stays readable on hover (#14).
+- Country pages show whether pay kept up with prices (#26). In Indonesia, average pay rose 17.6% from 2017 to 2024 while prices rose 21.5%, so purchasing power fell 3.2%.
+- Visitors can check where their own pay stands for a job and country, without the number leaving the browser (#27), and see similar jobs that pay more or have lower AI exposure (#29).
+- Two countries or two jobs can be compared in one table (#30), and a result can be saved or shared as an image (#28).
+- The Indonesian text was rewritten to read naturally (#31), and the home page opens with its own globe (#32).
 - Across the 156 countries with data from 2015 onward, the median of average monthly employee pay is US$ 643, from US$ 206 in Africa to US$ 2,624 in Europe.
 - 50 of 322 occupations reach 50/100 on the global GenAI task scale.
 - 97 of the 319 matched occupations have a probability of computerisation above 70%.

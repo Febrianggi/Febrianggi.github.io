@@ -484,6 +484,9 @@ main:focus { outline: none; }
 .more-foot .actions > .btn-ghost { grid-column: 1 / -1; justify-self: start; }
 .more-foot .actions > .text-link { grid-column: 1; justify-self: start; }
 .actions-end { grid-column: 2; }
+/* Narrow cards (small phones, three columns on small laptops): the buttons stack so they never cover each other. */
+.more-foot { container-type: inline-size; }
+@container (max-width: 16.5rem) { .more-foot .actions-end { grid-column: 1; justify-self: start; } }
 
 @media (max-width: 55rem) {
   .feature, .feature:nth-child(even) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "body"; }
