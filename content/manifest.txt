@@ -22,6 +22,7 @@ PROYEK_LAINNYA:
 - dengue-gee-west-java
 - flood-vulnerability-2025
 - financial-resilience-dashboard
+- kyc-ktp
 
 # Repos owned by others where Febri contributed, for the
 # "Open Source & Contributions" section. Same card files and format
@@ -30,6 +31,7 @@ PROYEK_LAINNYA:
 KONTRIBUSI:
 - rea-indonesian-readme
 - world-salary-map
+- jakarta-asset-roi
 - ssa-jakarta-temperature
 - ai-image-detector
 

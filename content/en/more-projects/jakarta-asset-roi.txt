@@ -1,0 +1,23 @@
+JUDUL: Jakarta Asset ROI
+TAHUN: 2026
+RINGKASAN: Map and calculator for judging residential property in Jakarta's 267 urban villages (kelurahan) from open data: land tax value, floods, transit, amenities and area clusters, plus a return calculator with mortgage, taxes and Monte Carlo. The interface is in Indonesian.
+TEKNIK: K-Means clustering, Moran's I, LISA with FDR correction, data integration
+TOOLS: JavaScript, Python, R
+KONTRIBUSI: The 2026 land tax value (NJOP), flood and population density data for all 267 kelurahan, the area clusters and the LISA map of land value, the elevation and green space data, real photos of the areas, and the calmer dashboard layout.
+GAMBAR:
+- assets/projects/jakarta-asset-roi/1.webp | Jakarta Asset ROI map of 2026 land tax value per kelurahan: a median of Rp 7.5 million per m², the highest values in Karet Tengsin at Rp 70.3 million, and three charts below the map
+- assets/projects/jakarta-asset-roi/2.webp | Area cluster layer of Jakarta Asset ROI: 52 kelurahan with high land value, 117 mostly dense, 61 with recorded floods and 31 far from stations
+LINK_REPO: https://github.com/Muhamad-Fadhli-Alfarizi/jakarta-property-roi
+PR_AUTHOR: Febrianggi
+LINK_DEMO: https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/
+LABEL_DEMO: Open dashboard
+METODE: The project belongs to Muhamad Fadhli Alfarizi, who built the calculator, the map engine and the first data pipeline. Before my pull request the map had no official land value per kelurahan.
+
+I took the median land value per m² from the 244,686 street and block rows in the 2026 NJOP decree. Flood records and 2019 population density come from Satu Data Jakarta. NJOP is a tax value, not a market price.
+
+K-Means groups the 261 mainland kelurahan by land value, its spread, density, floods and distance to a station. Moran's I and LISA test whether neighbouring areas have similar land values, with a 5% false discovery rate correction. The clusters are a summary and do not affect the ROI.
+HASIL:
+- My data, clusters and new layout were merged into the main project (#1).
+- The median land tax value is Rp 7.5 million per m² across the mainland kelurahan, from Rp 12.3 million in Central Jakarta to Rp 4.6 million in East Jakarta.
+- Land value is spatially clustered: Moran's I is 0.647 (Queen weights, p = 0.001), with 27 high-high and 30 low-low kelurahan.
+- The four clusters are stable under resampling (0.834) but overlap (silhouette 0.287), and agreement with Ward clustering is only 0.28.
