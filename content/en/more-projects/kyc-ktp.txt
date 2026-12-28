@@ -1,10 +1,10 @@
-JUDUL: Indonesian ID Card (KTP) Reader
+JUDUL: ID Card Reader
 TAHUN: 2026
 RINGKASAN: A local app that finds an Indonesian ID card (KTP) in a photo, straightens it, works out which side is up, and fills in 14 editable fields for a KYC form. Photos are processed on the computer and are not saved.
 TEKNIK: Semantic segmentation (DeepLabV3 MobileNetV3-Large), perspective rectification, OCR, field parsing
 TOOLS: Python, PyTorch, OpenCV, EasyOCR, FastAPI, JavaScript
 GAMBAR:
-- assets/projects/kyc-ktp/1.webp | KTP reader with a fictional sample card: the original photo, where the card lies almost upside down and is outlined in red, next to the filled form and the message that the NIK agrees with the birth date and sex. The interface is in Indonesian
+- assets/projects/kyc-ktp/1.webp | ID Card Reader with a fictional sample card: the original photo, where the card lies almost upside down and is outlined in red, next to the filled form and the message that the NIK matches the birth date and sex
 - assets/projects/kyc-ktp/2.webp | The same fictional card after the app turned it 159° and straightened it, next to the form fields read from it
 LINK_REPO: https://github.com/Febrianggi/kyc-ktp
 METODE: A fine-tuned DeepLabV3 MobileNetV3-Large model marks the card in the photo. Straight lines fitted to its edges give the four corners, so the perspective is corrected as well. The outline does not show which side is up, so each direction is tried and the one where the KTP labels can be read is kept.
