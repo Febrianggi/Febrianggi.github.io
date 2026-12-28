@@ -39,6 +39,7 @@ KONTRIBUSI:
 # Unpublished papers for the "More Research" section.
 # Files live in content/en/research/<slug>.txt, PDFs in assets/research/<slug>.pdf.
 RISET_LAINNYA:
+- ai-generated-image-detection
 - brent-oil-arima
 - bauxite-grey-markov
 - doomscrolling-big-five

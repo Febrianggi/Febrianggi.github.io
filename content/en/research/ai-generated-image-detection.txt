@@ -1,0 +1,16 @@
+JUDUL: Detecting AI-Generated Images with a Fine-Tuned EfficientNetV2-B0: A Real-Versus-Synthetic Classifier Evaluated on Six Text-to-Image Generators
+JENIS: Research manuscript
+STATUS: belum terbit
+PENULIS: Rayyan Ilyas Fadani, Febrianggi Caesar Immanuel, Gregorius Adiyatma, Rahiyang Raja Niskala Prabasmoro, Bijan Ramadhan Aditri, Muhamad Fadhli Alfarizi, Anindya Apriliyanti Pravitasari
+RINGKASAN: A pretrained EfficientNetV2-B0 is fine-tuned on 70,000 images to tell real photos from the output of six text-to-image generators. It reaches 96.32% accuracy and a macro-F1 of 92.31% on the test set, but flags 15.55% of real photos as AI-generated.
+TEKNIK: EfficientNetV2-B0 transfer learning, two-stage fine-tuning, class weighting, threshold tuning by macro-F1, confusion matrix
+TOOLS: Google Colab, Python, VS Code
+KONTRIBUSI: Software, validation, and visualization.
+METODE: The public dataset pairs 10,000 real photos with 60,000 synthetic images from Stable Diffusion 1.5, SDXL, FLUX.1-schnell, Kandinsky 2.2, PixArt-Σ, and Würstchen. The official splits keep each photo and its synthetic versions together, and the notebook checks for leakage before training.
+
+Training has two stages: the output layer first with the backbone frozen, then the last backbone block at a lower learning rate. Class weights offset the 1:6 imbalance, and both the checkpoint and the 0.32 decision threshold were chosen by validation macro-F1. The paper accompanies the AI Image Detector app in Open Source & Contributions.
+HASIL:
+- On 10,486 test images, accuracy is 96.32% and macro-F1 is 92.31%.
+- Recall is 98.30% for AI-generated images and 84.45% for real photos, so most errors are real photos flagged as synthetic.
+- Five images from outside the dataset were all labeled AI-generated, which points to limited robustness beyond the benchmark.
+PDF: assets/research/ai-generated-image-detection.pdf
