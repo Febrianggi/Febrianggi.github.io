@@ -16,4 +16,4 @@ HASIL:
 SAMPUL: assets/publications/mdpi-sustainability-2026.webp
 SAMPUL_ALT: First page of the article in Sustainability (MDPI): title, authors, and abstract
 LINK: https://www.mdpi.com/2071-1050/18/12/6121
-DOI: 10.3390/su18126121
+DOI: 

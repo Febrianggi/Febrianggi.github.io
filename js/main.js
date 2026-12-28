@@ -605,7 +605,7 @@ function pubActions(pub, { detail = true } = {}) {
   return h("div", { class: "actions" },
     hasNotes && h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: e => openResearch(pub, e.currentTarget) }, svgIcon(ICON.doc), t("PROJECT_DETAIL")),
     pub.PDF && h("a", { class: "text-link", href: pub.PDF, ...external }, t("PUB_PDF_OPEN"), svgIcon(ICON.external)),
-    pub.LINK && h("a", { class: "text-link", href: pub.LINK, ...external }, t(isBook ? "PUB_BOOK" : pub.PDF ? "PUB_PAGE" : "PUB_READ"), svgIcon(ICON.external)),
+    pub.LINK && h("a", { class: "text-link", href: pub.LINK, ...external }, t(isBook ? "PUB_BOOK" : "PUB_PAGE"), svgIcon(ICON.external)),
     pub.DOI && h("a", { class: "text-link", href: `https://doi.org/${pub.DOI}`, ...external }, `doi.org/${pub.DOI}`));
 }
 

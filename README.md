@@ -171,7 +171,7 @@ Add `PR_AUTHOR: <GitHub username>` to show a "My pull requests" button next to t
 
 ### Adding a publication
 
-Copy `content/en/publications/_template.txt`, fill it in, and list the file name under `PUBLIKASI:` in `content/manifest.txt`. `STATUS: proses` shows "In progress"; anything else shows "Published". `PDF:` (full text) shows "Read the paper" and `LINK:` then shows "Article page"; with `LINK:` alone the button reads "Read the article".
+Copy `content/en/publications/_template.txt`, fill it in, and list the file name under `PUBLIKASI:` in `content/manifest.txt`. `STATUS: proses` shows "In progress"; anything else shows "Published". `PDF:` (full text) shows "Read the paper" and `LINK:` shows "Article page" ("Read the book" for books). `DOI:` adds a doi.org link; leave it empty to hide it.
 
 Unpublished papers go in More Research: copy `content/en/research/_template.txt`, put the PDF in `assets/research/<slug>.pdf`, set `PDF:` to that path, and list the slug under `RISET_LAINNYA:` in `content/manifest.txt`. `STATUS: belum terbit` shows "Not yet published".
 
