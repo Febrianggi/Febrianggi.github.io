@@ -11,7 +11,6 @@
 # Hidden (icons kept in assets/tools/ for easy re-enabling):
 #   NAMA: PostgreSQL | IKON: assets/tools/postgresql.png
 #   NAMA: SSMS       | IKON: assets/tools/ssms.png
-#   NAMA: Minitab    | IKON: assets/tools/minitab.webp
 # ============================================================
 
 NAMA: R
@@ -50,9 +49,17 @@ NAMA: Power BI
 GRUP: analitik
 IKON: assets/tools/powerbi.webp
 ---
+NAMA: Data Studio
+GRUP: analitik
+IKON: assets/tools/data-studio.png
+---
 NAMA: SPSS
 GRUP: perangkat-statistik
 IKON: assets/tools/spss-transparent.png
+---
+NAMA: Minitab
+GRUP: perangkat-statistik
+IKON: assets/tools/minitab.webp
 ---
 NAMA: Winsteps
 GRUP: perangkat-statistik
@@ -81,3 +88,7 @@ IKON: assets/tools/ppt.webp
 NAMA: Canva
 GRUP: produktivitas
 IKON: assets/tools/canva.png
+---
+NAMA: Figma
+GRUP: produktivitas
+IKON: assets/tools/figma.png
