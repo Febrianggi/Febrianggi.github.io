@@ -13,8 +13,8 @@ METODE: A fine-tuned DeepLabV3 MobileNetV3-Large model marks the card in the pho
 
 EasyOCR reads the text, and each field is found from its label instead of a fixed position. Blood type, sex, religion, marital status and nationality come from fixed lists. District and village are matched to the closest official pair, with the NIK prefix as a hint. The NIK is checked against the birth date and sex, which does not prove that the card is genuine.
 
-Fields that need a second look are marked, and the app warns when the card is too small, the print is not sharp enough or there is glare. The repository contains only a fictional card. The browser version runs the same Python steps with Pyodide, the models with ONNX Runtime, and uses PP-OCRv3 to find the lines of text.
+Fields that need a second look are marked, and the app warns when the card is too small, the print is not sharp enough or there is glare. The repository contains only a fictional card. The browser version runs the same Python steps with Pyodide and the same models with ONNX Runtime.
 HASIL:
 - On a fictional sample card, 13 of 13 fields were read at all ten tested rotations. The earlier pipeline read none at five of them.
-- With the card 450 pixels wide in the photo, 13 of 13 fields were still read. At 350 pixels it was 8 of 13. The browser version read 13, 13 and 11 of 13 in the same conditions.
+- With the card 450 pixels wide in the photo, 13 of 13 fields were still read. At 350 pixels it was 8 of 13.
 - These figures come from one simulated card with clean print. Accuracy on real cards has not been measured.
