@@ -32,6 +32,7 @@ KONTRIBUSI:
 - rea-indonesian-readme
 - world-salary-map
 - jakarta-asset-roi
+- world-currency-monitor
 - ssa-jakarta-temperature
 - ai-image-detector
 

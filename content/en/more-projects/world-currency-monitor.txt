@@ -1,0 +1,22 @@
+JUDUL: World Currency Monitor
+TAHUN: 2026
+RINGKASAN: Dashboard with daily 30-day forecasts and residual control charts for 150 currencies against the US dollar. It shows which moves are unusual once a currency's own pattern is accounted for.
+TEKNIK: ARIMA, GARCH, residual control charts, rolling cross-validation, false discovery rate
+TOOLS: R, JavaScript, Python, GitHub Actions
+KONTRIBUSI: Control charts that judge each day against a model fitted only on earlier data, the last known rate as the recommendation when no model clearly beats it, a corrected forecast audit log, and forecast ranges that stay in order in other base currencies.
+GAMBAR:
+- assets/projects/world-currency-monitor/1.webp | World Currency Monitor overview for 25 December 2026: 150 currencies tracked, 2 alerts, a calm market, and a globe colored by stability status
+- assets/projects/world-currency-monitor/2.webp | Stability Monitor for the rupiah: daily moves against warning limits at ±2.0σ and alert limits at ±4.0σ, with six points past the warning limit and none after Phase II starts
+LINK_REPO: https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor
+PR_AUTHOR: Febrianggi
+LINK_DEMO: https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/
+LABEL_DEMO: Open dashboard
+METODE: The project belongs to Muhamad Fadhli Alfarizi, who built the forecasting pipeline, the control charts and the dashboard. It extends his conference paper with R. I. Fadani on the rupiah.
+
+Before my changes, the monitoring models were fitted on all days, including the days being judged, so a shock could hide inside its own limits. Now each model is fitted on a first period, stored and frozen. Every later day is compared with the forecast made the day before. After 60 to 90 trading days, or a structural break, the model is fitted again.
+
+The page also used to recommend a model even when it was no better than the last known rate. Now the last rate is recommended in that case, and the audit log scores each forecast with the rate on its own target date.
+HASIL:
+- Two pull requests were merged into the main project (#1 and #2).
+- In the run of 28 December 2026, the last known rate is recommended for 93 of 136 floating currencies and a model for 43.
+- In the test run for #2, 5.6% of currency-days passed the warning limit (4.55% expected) and 0.71% passed the critical limit (0.27% expected). Real shocks are among these days, so this is not a pure false alarm rate.
