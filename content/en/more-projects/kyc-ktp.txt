@@ -1,18 +1,20 @@
 JUDUL: ID Card Reader
 TAHUN: 2026
-RINGKASAN: A local app that finds an Indonesian ID card (KTP) in a photo, straightens it, works out which side is up, and fills in 14 editable fields for a KYC form. Photos are processed on the computer and are not saved.
+RINGKASAN: An app that finds an Indonesian ID card (KTP) in a photo, straightens it, works out which side is up, and fills in 14 editable fields for a KYC form. It runs in the browser, and photos are not uploaded or saved.
 TEKNIK: Semantic segmentation (DeepLabV3 MobileNetV3-Large), perspective rectification, OCR, field parsing
-TOOLS: Python, PyTorch, OpenCV, EasyOCR, FastAPI, JavaScript
+TOOLS: Python, PyTorch, OpenCV, EasyOCR, FastAPI, Pyodide, JavaScript
 GAMBAR:
 - assets/projects/kyc-ktp/1.webp | ID Card Reader with a fictional sample card: the original photo, where the card lies almost upside down and is outlined in red, next to the filled form and the message that the NIK matches the birth date and sex
 - assets/projects/kyc-ktp/2.webp | The same fictional card after the app turned it 159° and straightened it, next to the form fields read from it
 LINK_REPO: https://github.com/Febrianggi/kyc-ktp
+LINK_DEMO: https://febrianggi.github.io/kyc-ktp/
+LABEL_DEMO: Open the app
 METODE: A fine-tuned DeepLabV3 MobileNetV3-Large model marks the card in the photo. Straight lines fitted to its edges give the four corners, so the perspective is corrected as well. The outline does not show which side is up, so each direction is tried and the one where the KTP labels can be read is kept.
 
 EasyOCR reads the text, and each field is found from its label instead of a fixed position. Blood type, sex, religion, marital status and nationality come from fixed lists. District and village are matched to the closest official pair, with the NIK prefix as a hint. The NIK is checked against the birth date and sex, which does not prove that the card is genuine.
 
-Fields that need a second look are marked, and the app warns when the card is too small, the print is not sharp enough or there is glare. The repository contains only a fictional card.
+Fields that need a second look are marked, and the app warns when the card is too small, the print is not sharp enough or there is glare. The repository contains only a fictional card. The browser version runs the same Python steps with Pyodide, the models with ONNX Runtime, and uses PP-OCRv3 to find the lines of text.
 HASIL:
 - On a fictional sample card, 13 of 13 fields were read at all ten tested rotations. The earlier pipeline read none at five of them.
-- With the card 450 pixels wide in the photo, 13 of 13 fields were still read. At 350 pixels it was 8 of 13.
+- With the card 450 pixels wide in the photo, 13 of 13 fields were still read. At 350 pixels it was 8 of 13. The browser version read 13, 13 and 11 of 13 in the same conditions.
 - These figures come from one simulated card with clean print. Accuracy on real cards has not been measured.
