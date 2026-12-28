@@ -62,7 +62,7 @@ JUDUL: Deputy Head, Research, Data Analyst, and Technology Bureau
 PENYELENGGARA: BEM Kema FMIPA Unpad
 TAHUN: Apr 2026 to present
 KETERANGAN:
-- Lead a 5-member cross-functional team (4 teams) overseeing survey development, data analysis, data visualization, and digital technology.
+- Lead 4 cross-functional teams of 5 members each, overseeing survey development, data analysis, data visualization, and digital technology.
 - Deliver 15+ survey and analytical projects with 100+ respondents each, including satisfaction surveys using IPA and CSI.
 - Supervised the development of the open-access BEM Kema FMIPA website, coordinating the technology team and turning organizational needs into practical digital solutions.
 ---
