@@ -210,7 +210,7 @@ main:focus { outline: none; }
   .site-nav a.is-active::after { transform: scaleY(1); }
   .site-nav .nav-cta { margin: var(--s3) 0 0; justify-content: center; border-radius: var(--r-md); border-bottom: 1px solid var(--accent-line); }
 }
-@media (max-width: 26rem) { .brand-name > span { display: none; } }
+@media (max-width: 26rem), (min-width: 64rem) and (max-width: 76rem) { .brand-name > span { display: none; } }
 
 /* ---------------------------------------------------------------------
    Buttons & links
@@ -672,6 +672,7 @@ main:focus { outline: none; }
 --------------------------------------------------------------------- */
 .achieve-wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
 .achieve-col > .label, .cert-col > .label { display: block; margin-bottom: var(--s5); }
+.experience-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
 .timeline { position: relative; display: grid; gap: var(--s5); padding-left: var(--s6); }
 .timeline::before { content: ""; position: absolute; left: 0.4rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background: linear-gradient(var(--accent-line), var(--line)); }
 .timeline-item { position: relative; display: grid; gap: 0.2rem; }
@@ -683,6 +684,7 @@ main:focus { outline: none; }
 .timeline-item .text-link { justify-self: start; }
 button.text-link { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 @media (max-width: 63.99rem) { .achieve-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 47.99rem) { .experience-wrap { grid-template-columns: minmax(0, 1fr); } }
 
 .cert-carousel { border-radius: var(--r-lg); }
 .cert-carousel:focus-visible { outline-offset: 6px; }

@@ -6,6 +6,12 @@
 #       certificate and moves the Certificates carousel to it.
 # ============================================================
 
+JUDUL: 1st Place, Most Outstanding Student in Faculty
+PENYELENGGARA: MIPA Awards 2026, Universitas Padjadjaran
+TAHUN: 2026
+KETERANGAN: 
+LINK: 
+---
 JUDUL: 1st Place, Most Outstanding Student (Mapres), Statistics Class of 2024
 PENYELENGGARA: Statistics Study Program, Universitas Padjadjaran
 TAHUN: 2026
@@ -23,3 +29,9 @@ PENYELENGGARA: Padjadjaran Statistics Olympiad
 TAHUN: 2026
 KETERANGAN: 
 LINK: #cert:rasio-best-presentation
+---
+JUDUL: Finalist, Statistics Olympiad RASIO 9.0
+PENYELENGGARA: Padjadjaran Statistics Olympiad
+TAHUN: 2025
+KETERANGAN: 
+LINK: 

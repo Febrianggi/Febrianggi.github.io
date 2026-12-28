@@ -41,15 +41,16 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 
 | # | Section | Contents |
 |---|---|---|
-| | **Hero** | Eyebrow, name, positioning line, short intro, Explore my work / Contact me, social links, profile photo |
+| | **Hero** | Eyebrow, name, positioning line, short intro, Explore my work / Download CV, social links, profile photo |
 | 01 | **About & Core Competencies** | About Me, Education, achievement highlights, technical skills in groups |
-| 02 | **Selected Projects** | One case study per row with a large screenshot (sides alternate on desktop), methods, tools, key results, links, and method notes |
-| 03 | **More Projects** | Card gallery (3 / 2 / 1 columns) with optional category filter; tidy empty state while the list is empty |
-| 04 | **Open Source & Contributions** | Cards for repositories owned by other people or teams, each with a "My part" line naming the contribution |
-| 05 | **Research & Publications** | Numbered list with status, type, date, authors, venue, abstract, tool chips, method notes, DOI or link, and book cover |
-| 06 | **More Research** | Horizontal scrolling card row of unpublished papers labelled "Not yet published", each with tool chips, method notes, and a direct PDF link |
-| 07 | **Achievements & Certificates** | Achievement timeline with proof links, and a certificate carousel |
-| 08 | **Contact** | Email as the main action, one-click copy, LinkedIn, GitHub, Instagram |
+| 02 | **Experience** | Work and organization roles in two timelines |
+| 03 | **Selected Projects** | One case study per row with a large screenshot (sides alternate on desktop), methods, tools, key results, links, and method notes |
+| 04 | **More Projects** | Card gallery (3 / 2 / 1 columns) with optional category filter; tidy empty state while the list is empty |
+| 05 | **Open Source & Contributions** | Cards for repositories owned by other people or teams, each with a "My part" line naming the contribution |
+| 06 | **Research & Publications** | Numbered list with status, type, date, authors, venue, abstract, tool chips, method notes, DOI or link, and book cover |
+| 07 | **More Research** | Horizontal scrolling card row of unpublished papers labelled "Not yet published", each with tool chips, method notes, and a direct PDF link |
+| 08 | **Achievements & Certificates** | Achievement timeline with proof links, and a certificate carousel |
+| 09 | **Contact** | Email as the main action, one-click copy, LinkedIn, GitHub, Instagram |
 
 ## Features
 
@@ -85,7 +86,8 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 ├── content/
 │   ├── manifest.txt        # which projects and publications appear, in order
 │   └── en/                 # all site text
-│       ├── profile.txt  about.txt  education.txt  achievements.txt
+│       ├── profile.txt  about.txt  education.txt  experience.txt
+│       ├── achievements.txt
 │       ├── tools.txt  certificates.txt  contact.txt  ui.txt
 │       ├── projects/       # featured projects, one file each
 │       ├── more-projects/  # smaller projects (see _template.txt)
@@ -136,6 +138,10 @@ JUDUL: Next entry (entries are separated by ---)
 ### Hero text
 
 `content/en/profile.txt` has three optional keys: `EYEBROW` (small line above the name), `HEADLINE` (positioning line), and `INTRO` (one short paragraph).
+
+### Experience
+
+Each role in `content/en/experience.txt` is one block with `GRUP:` set to `kerja` (Work column) or `organisasi` (Organizations column). The order in the file is the order on the page.
 
 ### Skill groups
 

@@ -6,6 +6,7 @@
 
 SKIP: Skip to main content
 NAV_ABOUT: About
+NAV_EXPERIENCE: Experience
 NAV_PROJECTS: Projects
 NAV_MORE: More
 NAV_CONTRIB: Contribution
@@ -35,6 +36,9 @@ COPY_EMAIL: Copy email
 EMAIL_ME: Email me
 CV: Download CV
 PHOTO_PENDING: Photo coming soon
+EXPERIENCE_TITLE: Experience
+EXPERIENCE_WORK: Work
+EXPERIENCE_ORG: Organizations
 PROJECTS_TITLE: Selected Projects
 PROJECTS_LEAD: Case studies in statistical analysis, dashboards, and data-driven applications.
 MORE_TITLE: More Projects

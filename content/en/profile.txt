@@ -17,4 +17,4 @@ HEADLINE: Transforming data into meaningful insights.
 INTRO: Statistics student at Universitas Padjadjaran, class of 2024. I prepare data, choose the right statistical method, and present the results in a form people can read.
 FOTO: assets/personal/febrianggi.webp
 FOTO_ALT: Photo of Febrianggi Caesar Immanuel
-CV: 
+CV: assets/documents/cv-febrianggi.pdf

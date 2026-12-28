@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/personal/febrianggi.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=20261226">
+  <link rel="stylesheet" href="css/styles.css?v=20261228">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,7 +46,7 @@
     ]
   }
   </script>
-  <script type="module" src="js/main.js?v=20261223"></script>
+  <script type="module" src="js/main.js?v=20261228"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="SKIP">Skip to main content</a>
@@ -72,6 +72,7 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#about" data-i18n="NAV_ABOUT">About</a>
+        <a href="#experience" data-i18n="NAV_EXPERIENCE">Experience</a>
         <a href="#projects" data-i18n="NAV_PROJECTS">Projects</a>
         <a href="#more-projects" data-i18n="NAV_MORE">More</a>
         <a href="#contributions" data-i18n="NAV_CONTRIB">Contribution</a>
@@ -132,6 +133,23 @@
           <h3 class="label" data-i18n="SKILLS">Technical Skills</h3>
         </div>
         <div data-slot="tools" aria-busy="true"><span class="sk sk-block"></span></div>
+      </div>
+    </section>
+
+    <!-- ======================= EXPERIENCE ======================= -->
+    <section class="section shell" id="experience" aria-labelledby="experience-title">
+      <header class="section-head reveal">
+        <h2 class="section-title" id="experience-title" data-i18n="EXPERIENCE_TITLE">Experience</h2>
+      </header>
+      <div class="experience-wrap">
+        <div class="achieve-col">
+          <h3 class="label" data-i18n="EXPERIENCE_WORK">Work</h3>
+          <div data-slot="experience-work" aria-busy="true"><span class="sk sk-line"></span><span class="sk sk-line" style="width: 60%"></span></div>
+        </div>
+        <div class="achieve-col">
+          <h3 class="label" data-i18n="EXPERIENCE_ORG">Organizations</h3>
+          <div data-slot="experience-org" aria-busy="true"><span class="sk sk-line"></span><span class="sk sk-line" style="width: 60%"></span></div>
+        </div>
       </div>
     </section>
 

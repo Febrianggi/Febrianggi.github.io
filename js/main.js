@@ -830,6 +830,8 @@ async function renderAllContent() {
     fill("hero", () => Promise.all([first("profile.txt"), first("contact.txt")]), renderHero),
     fill("about", () => first("about.txt"), renderAbout),
     fill("education", () => all("education.txt"), renderEducation),
+    ...[["work", "kerja"], ["org", "organisasi"]].map(([slot, group]) =>
+      fill(`experience-${slot}`, () => all("experience.txt"), (el, list) => renderAchievements(el, list.filter(e => e.GRUP === group)))),
     fill("achievements-preview", () => all("achievements.txt"), renderAchievementsPreview),
     fill("achievements", () => all("achievements.txt"), renderAchievements),
     fill("projects", () => loadList("PROYEK", "projects"), renderProjects),

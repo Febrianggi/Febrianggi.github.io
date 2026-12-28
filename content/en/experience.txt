@@ -1,0 +1,73 @@
+# ============================================================
+# EXPERIENCE
+# ------------------------------------------------------------
+# One role per block, separated by ---. Order here = order shown.
+# GRUP: kerja (Work column) or organisasi (Organizations column).
+# TAHUN: period, for example "Aug 2025 to Dec 2025".
+# ============================================================
+
+GRUP: kerja
+JUDUL: Field Enumerator, 2026 Economic Census
+PENYELENGGARA: Badan Pusat Statistik (Statistics Indonesia), Sumedang
+TAHUN: Jun 2026 to Sep 2026
+KETERANGAN: Collected census data from 520 families and businesses.
+---
+GRUP: kerja
+JUDUL: Laboratory Assistant, Parametric and Nonparametric Methods
+PENYELENGGARA: Department of Statistics, Universitas Padjadjaran
+TAHUN: Feb 2026 to present
+KETERANGAN: Taught 5+ practical sessions in R and Excel, and graded the assignments and tests of 120+ students.
+---
+GRUP: kerja
+JUDUL: Employee Satisfaction Surveyor
+PENYELENGGARA: Hasan Sadikin Hospital, Bandung
+TAHUN: Dec 2025
+KETERANGAN: Surveyed 20 staff members, working with lecturers and 20 surveyors under a shared data collection protocol.
+---
+GRUP: kerja
+JUDUL: Laboratory Assistant, Parametric Methods
+PENYELENGGARA: Department of Mathematics, Universitas Padjadjaran
+TAHUN: Aug 2025 to Dec 2025
+KETERANGAN: Taught weekly practical sessions in Excel and graded the assignments and tests of 36 students.
+---
+GRUP: kerja
+JUDUL: Statistical Consultant
+PENYELENGGARA: Pojok Statistik, Sumedang
+TAHUN: Jan 2025 to present
+KETERANGAN: Supported 30+ thesis and dissertation projects with Rasch analysis, SEM, and regression, and trained clients in SPSS, Winsteps, and SmartPLS.
+---
+GRUP: kerja
+JUDUL: Statistical Consultant and Human Resource Staff
+PENYELENGGARA: Jatinangor Research Center, Sumedang
+TAHUN: Apr 2025 to Jan 2026
+KETERANGAN: Taught clients basic probability and organized internal training in survey methodology.
+---
+GRUP: organisasi
+JUDUL: Deputy Head, Research, Data Analyst, and Technology Bureau
+PENYELENGGARA: BEM Kema FMIPA Unpad
+TAHUN: Apr 2026 to present
+KETERANGAN: Leads a cross-functional team on 15+ survey and analysis projects with 100+ respondents each, and supervised the development of the organization's website.
+---
+GRUP: organisasi
+JUDUL: Chairman
+PENYELENGGARA: Forum Kajian Statistika Unpad
+TAHUN: Jan 2026 to present
+KETERANGAN: Sets measurable targets with KPI and OKR, manages partnerships including BPS Jawa Barat, and supervised four training sessions for over 100 participants.
+---
+GRUP: organisasi
+JUDUL: Staff, Student Academic Development
+PENYELENGGARA: Badan Eksekutif Himpunan Mahasiswa Statistika FMIPA Unpad
+TAHUN: Jan 2025 to Dec 2025
+KETERANGAN: Ran 10 work programs, including workshops and tutoring sessions that supported 150+ students.
+---
+GRUP: organisasi
+JUDUL: Staff, Public Relations
+PENYELENGGARA: Statistics Day 2025
+TAHUN: May 2025 to Nov 2025
+KETERANGAN: Invited speakers for the national statistics seminar and was in charge of media partners.
+---
+GRUP: organisasi
+JUDUL: Deputy Head, Assessor Division
+PENYELENGGARA: Studi Pengenalan Lingkungan 2025
+TAHUN: Apr 2025 to Nov 2025
+KETERANGAN: Designed the assessment indicators and, with a team of 12, assessed the assignments of over 120 participants.
