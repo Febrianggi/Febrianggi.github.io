@@ -53,6 +53,10 @@ NAMA: Data Studio
 GRUP: analitik
 IKON: assets/tools/data-studio.png
 ---
+NAMA: R Shiny
+GRUP: analitik
+IKON: assets/tools/shiny.png
+---
 NAMA: SPSS
 GRUP: perangkat-statistik
 IKON: assets/tools/spss-transparent.png
@@ -76,6 +80,10 @@ IKON: assets/tools/excel.webp
 NAMA: Google Sheets
 GRUP: analitik
 IKON: assets/tools/sheets.png
+---
+NAMA: LaTeX
+GRUP: produktivitas
+IKON: assets/tools/latex.png
 ---
 NAMA: Word
 GRUP: produktivitas

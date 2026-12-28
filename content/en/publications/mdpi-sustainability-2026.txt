@@ -6,7 +6,7 @@ WADAH: Sustainability (MDPI), Vol. 18 No. 12, article 6121
 TANGGAL: 15 June 2026
 RINGKASAN: A scoping review of 35 articles on calibrating ensemble rainfall forecasts with Bayesian Model Averaging, following PRISMA-ScR and paired with a bibliometric analysis. Gaussian-based approaches still dominate, while the Gamma distribution, better suited to skewed rainfall data, remains little studied.
 TEKNIK: PRISMA-ScR scoping review, bibliometric analysis, Bayesian Model Averaging (Gaussian vs. Gamma comparison)
-TOOLS: 
+TOOLS: R, RStudio, Excel, R Shiny
 METODE: A structured scoping review following the PRISMA-ScR protocol screened and synthesized 35 peer-reviewed articles on calibrating ensemble extreme rainfall forecasts with Bayesian Model Averaging (BMA), paired with a bibliometric mapping of research trends.
 
 Studies were compared by distributional assumption—specifically Gaussian versus Gamma component distributions—to evaluate how well current literature handles skewed extreme precipitation data.
