@@ -682,6 +682,14 @@ main:focus { outline: none; }
 .timeline-item .muted { font-size: 0.92rem; }
 .timeline-note { color: var(--text-2); font-size: 0.92rem; margin-top: var(--s1); }
 .timeline-item .text-link { justify-self: start; }
+.timeline-head { display: grid; gap: 0.2rem; }
+.timeline-more summary { display: grid; grid-template-columns: minmax(0, 1fr) 1.5rem; align-items: center; gap: var(--s4); cursor: pointer; list-style: none; }
+.timeline-more summary::-webkit-details-marker { display: none; }
+.timeline-more summary svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.timeline-more summary:hover .entry-title { color: var(--accent-hover); }
+.timeline-more[open] summary svg { transform: rotate(180deg); }
+.timeline-more .timeline-note { margin-top: var(--s2); }
+@media (prefers-reduced-motion: no-preference) { .timeline-more summary svg { transition: transform var(--t-hover); } }
 button.text-link { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; }
 @media (max-width: 63.99rem) { .achieve-wrap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 47.99rem) { .experience-wrap { grid-template-columns: minmax(0, 1fr); } }

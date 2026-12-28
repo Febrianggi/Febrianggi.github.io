@@ -52,6 +52,7 @@ const ICON = {
   copy: "M9 9h10v10H9zM5 15V5h10",
   mail: "M4 6h16v12H4zM4 7l8 6 8-6",
   arrow: "M5 12h14M13 6l6 6-6 6",
+  chevron: "M6 9l6 6 6-6",
   external: "M14 5h5v5M19 5l-8 8M18 14v5H5V6h5",
   github: "M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",
   pull: "M6 8.5v7M8.5 6A2.5 2.5 0 1 1 3.5 6a2.5 2.5 0 0 1 5 0M8.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M20.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M18 15.5V8a2 2 0 0 0-2-2h-4M14.5 3.5 12 6l2.5 2.5",
@@ -258,6 +259,22 @@ function renderAchievementsPreview(el, entries) {
     h("li", {},
       h("p", { class: "entry-title", text: e.JUDUL }),
       h("p", { class: "meta", text: [e.PENYELENGGARA, e.TAHUN].filter(Boolean).join(" · ") })))));
+}
+
+// Experience: each role is a native <details>; the arrow beside the title opens the description.
+function renderExperience(el, entries) {
+  if (!entries.length) return el.replaceChildren(emptyBox());
+  el.replaceChildren(h("ol", { class: "timeline" }, entries.map(e => {
+    const head = [
+      e.TAHUN && h("span", { class: "timeline-year", text: e.TAHUN }),
+      h("span", { class: "entry-title", text: e.JUDUL }),
+      e.PENYELENGGARA && h("span", { class: "muted", text: e.PENYELENGGARA })];
+    return h("li", { class: "timeline-item reveal" }, e.KETERANGAN
+      ? h("details", { class: "timeline-more" },
+          h("summary", {}, h("span", { class: "timeline-head" }, head), svgIcon(ICON.chevron)),
+          h("p", { class: "timeline-note", text: e.KETERANGAN }))
+      : h("div", { class: "timeline-head" }, head));
+  })));
 }
 
 function renderAchievements(el, entries) {
@@ -831,7 +848,7 @@ async function renderAllContent() {
     fill("about", () => first("about.txt"), renderAbout),
     fill("education", () => all("education.txt"), renderEducation),
     ...[["work", "kerja"], ["org", "organisasi"]].map(([slot, group]) =>
-      fill(`experience-${slot}`, () => all("experience.txt"), (el, list) => renderAchievements(el, list.filter(e => e.GRUP === group)))),
+      fill(`experience-${slot}`, () => all("experience.txt"), (el, list) => renderExperience(el, list.filter(e => e.GRUP === group)))),
     fill("achievements-preview", () => all("achievements.txt"), renderAchievementsPreview),
     fill("achievements", () => all("achievements.txt"), renderAchievements),
     fill("projects", () => loadList("PROYEK", "projects"), renderProjects),

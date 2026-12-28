@@ -43,7 +43,7 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 |---|---|---|
 | | **Hero** | Eyebrow, name, positioning line, short intro, Explore my work / Download CV, social links, profile photo |
 | 01 | **About & Core Competencies** | About Me, Education, achievement highlights, technical skills in groups |
-| 02 | **Experience** | Work and organization roles in two timelines |
+| 02 | **Experience** | Work and organization roles in two timelines; the arrow beside a role opens its description |
 | 03 | **Selected Projects** | One case study per row with a large screenshot (sides alternate on desktop), methods, tools, key results, links, and method notes |
 | 04 | **More Projects** | Card gallery (3 / 2 / 1 columns) with optional category filter; tidy empty state while the list is empty |
 | 05 | **Open Source & Contributions** | Cards for repositories owned by other people or teams, each with a "My part" line naming the contribution |
@@ -141,7 +141,7 @@ JUDUL: Next entry (entries are separated by ---)
 
 ### Experience
 
-Each role in `content/en/experience.txt` is one block with `GRUP:` set to `kerja` (Work column) or `organisasi` (Organizations column). The order in the file is the order on the page.
+Each role in `content/en/experience.txt` is one block with `GRUP:` set to `kerja` (Work column) or `organisasi` (Organizations column). The order in the file is the order on the page. `KETERANGAN:` stays hidden until the visitor opens the role; an empty one hides the arrow.
 
 ### Skill groups
 
