@@ -8,9 +8,9 @@ GAMBAR:
 - assets/projects/jakarta-asset-roi/1.webp | Jakarta Asset ROI map in English with the 2026 land tax value per kelurahan: a median of Rp 7.5 million per m², the highest values in Karet Tengsin at Rp 70.3 million, and three charts below the map
 - assets/projects/jakarta-asset-roi/2.webp | Area cluster layer of Jakarta Asset ROI: 52 kelurahan with high land value, 117 mostly dense, 61 with recorded floods and 31 far from stations
 - assets/projects/jakarta-asset-roi/3.webp | Neighbor effect layer for Guntur in South Jakarta: when its land value rises 10%, the model pattern has nearby areas rising by up to 1.4%
-LINK_REPO: https://github.com/Muhamad-Fadhli-Alfarizi/jakarta-property-roi
+LINK_REPO: https://github.com/Fadhlialfarizi/jakarta-property-roi
 PR_AUTHOR: Febrianggi
-LINK_DEMO: https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/
+LINK_DEMO: https://fadhlialfarizi.github.io/jakarta-property-roi/
 LABEL_DEMO: Open dashboard
 METODE: The project belongs to Muhamad Fadhli Alfarizi, who built the calculator, the map engine and the first data pipeline. Before my first pull request the map had no official land value per kelurahan.
 

@@ -33,6 +33,7 @@ KONTRIBUSI:
 - world-salary-map
 - jakarta-asset-roi
 - world-currency-monitor
+- idx-lens
 - ssa-jakarta-temperature
 - ai-image-detector
 
