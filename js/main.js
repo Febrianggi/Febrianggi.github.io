@@ -272,7 +272,7 @@ function renderExperience(el, entries) {
     return h("li", { class: "timeline-item reveal" }, e.KETERANGAN
       ? h("details", { class: "timeline-more" },
           h("summary", {}, h("span", { class: "timeline-head" }, head), svgIcon(ICON.chevron)),
-          h("p", { class: "timeline-note", text: e.KETERANGAN }))
+          h("ul", { class: "result-list timeline-note" }, listOf(e.KETERANGAN).map(point => h("li", { text: point }))))
       : h("div", { class: "timeline-head" }, head));
   })));
 }

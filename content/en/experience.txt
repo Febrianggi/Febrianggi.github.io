@@ -4,70 +4,101 @@
 # One role per block, separated by ---. Order here = order shown.
 # GRUP: kerja (Work column) or organisasi (Organizations column).
 # TAHUN: period, for example "Aug 2025 to Dec 2025".
+# KETERANGAN: one "- " line per point, shown when the role is opened.
 # ============================================================
 
 GRUP: kerja
 JUDUL: Field Enumerator, 2026 Economic Census
 PENYELENGGARA: Badan Pusat Statistik (Statistics Indonesia), Sumedang
 TAHUN: Jun 2026 to Sep 2026
-KETERANGAN: Collected census data from 520 families and businesses.
+KETERANGAN:
+- Collected economic census data from a total of 520 families and businesses.
 ---
 GRUP: kerja
 JUDUL: Laboratory Assistant, Parametric and Nonparametric Methods
 PENYELENGGARA: Department of Statistics, Universitas Padjadjaran
 TAHUN: Feb 2026 to Dec 2026
-KETERANGAN: Taught 5+ practical sessions in R and Excel, and graded the assignments and tests of 120+ students.
+KETERANGAN:
+- Taught 5+ practical sessions using R and Microsoft Excel.
+- Reviewed and graded all assignments and tests submitted by 120+ students.
 ---
 GRUP: kerja
 JUDUL: Employee Satisfaction Surveyor
 PENYELENGGARA: Hasan Sadikin Hospital, Bandung
 TAHUN: Dec 2025
-KETERANGAN: Surveyed 20 staff members, working with lecturers and 20 surveyors under a shared data collection protocol.
+KETERANGAN:
+- Gathered satisfaction survey data from 20 staff members to assess hospital performance.
+- Worked with several lecturers and 20 surveyors to keep data collection accurate and efficient.
+- Kept the data valid by following the established data collection protocols.
 ---
 GRUP: kerja
 JUDUL: Laboratory Assistant, Parametric Methods
 PENYELENGGARA: Department of Mathematics, Universitas Padjadjaran
 TAHUN: Aug 2025 to Dec 2025
-KETERANGAN: Taught weekly practical sessions in Excel and graded the assignments and tests of 36 students.
+KETERANGAN:
+- Taught weekly practical sessions on parametric statistical methods using Microsoft Excel.
+- Reviewed and graded all assignments and tests submitted by 36 students.
 ---
 GRUP: kerja
 JUDUL: Statistical Consultant
 PENYELENGGARA: Pojok Statistik, Sumedang
 TAHUN: Jan 2025 to Dec 2026
-KETERANGAN: Supported 30+ thesis and dissertation projects with Rasch analysis, SEM, and regression, and trained clients in SPSS, Winsteps, and SmartPLS.
+KETERANGAN:
+- Provided statistical support for 30+ thesis and dissertation projects, covering Rasch analysis, SEM, and regression modeling.
+- Helped 10+ clients develop suitable research designs.
+- Gave technical training in statistical software, including SPSS, Winsteps, and SmartPLS.
+- Helped 3 clients obtain the microdata they needed for research.
 ---
 GRUP: kerja
 JUDUL: Statistical Consultant and Human Resource Staff
 PENYELENGGARA: Jatinangor Research Center, Sumedang
 TAHUN: Apr 2025 to Jan 2026
-KETERANGAN: Taught clients basic probability and organized internal training in survey methodology.
+KETERANGAN:
+- Taught clients the basic concepts of probability.
+- Monitored internal organizational development and organized training sessions to improve survey methodology skills.
 ---
 GRUP: organisasi
 JUDUL: Deputy Head, Research, Data Analyst, and Technology Bureau
 PENYELENGGARA: BEM Kema FMIPA Unpad
 TAHUN: Apr 2026 to present
-KETERANGAN: Leads a cross-functional team on 15+ survey and analysis projects with 100+ respondents each, and supervised the development of the organization's website.
+KETERANGAN:
+- Lead a 5-member cross-functional team (4 teams) overseeing survey development, data analysis, data visualization, and digital technology.
+- Deliver 15+ survey and analytical projects with 100+ respondents each, including satisfaction surveys using IPA and CSI.
+- Supervised the development of the open-access BEM Kema FMIPA website, coordinating the technology team and turning organizational needs into practical digital solutions.
 ---
 GRUP: organisasi
 JUDUL: Chairman
 PENYELENGGARA: Forum Kajian Statistika Unpad
 TAHUN: Jan 2026 to Dec 2026
-KETERANGAN: Set measurable targets with KPI and OKR, managed partnerships including BPS Jawa Barat, and supervised four training sessions for over 100 participants.
+KETERANGAN:
+- Set strategic initiatives and measurable targets with KPI and OKR to improve the organization's quality and member satisfaction.
+- Established and managed partnerships with external organizations, including BPS Jawa Barat.
+- Handled data analysis for 5 clients, from regression to SEM-PLS, with a 96% client satisfaction rate.
+- Supervised four external training sessions on data analysis and technology for over 100 participants; more than 90% reported being satisfied and understanding the topics clearly.
 ---
 GRUP: organisasi
 JUDUL: Staff, Student Academic Development
 PENYELENGGARA: Badan Eksekutif Himpunan Mahasiswa Statistika FMIPA Unpad
 TAHUN: Jan 2025 to Dec 2025
-KETERANGAN: Ran 10 work programs, including workshops and tutoring sessions that supported 150+ students.
+KETERANGAN:
+- Organized and ran 10 work programs, including workshops, training sessions, and databases of study materials and tests.
+- Supported the academic development of 150+ students through tutoring sessions and elective course testimonials.
+- Strengthened relationships between bureaus and departments to support students' academic results.
 ---
 GRUP: organisasi
 JUDUL: Staff, Public Relations
 PENYELENGGARA: Statistics Day 2025
 TAHUN: May 2025 to Nov 2025
-KETERANGAN: Invited speakers for the national statistics seminar and was in charge of media partners.
+KETERANGAN:
+- Invited speakers for the Seminar Nasional Statistika event.
+- Coordinated with media partners throughout the Statistics Day timeline.
+- Was the person in charge of media partners during the main event.
 ---
 GRUP: organisasi
 JUDUL: Deputy Head, Assessor Division
 PENYELENGGARA: Studi Pengenalan Lingkungan 2025
 TAHUN: Apr 2025 to Nov 2025
-KETERANGAN: Designed the assessment indicators and, with a team of 12, assessed the assignments of over 120 participants.
+KETERANGAN:
+- Designed the assessment concepts and indicators for participants.
+- Reviewed and assessed all assignments submitted by over 120 participants.
+- Worked with a team of 12 members to assess participants against the set indicators.

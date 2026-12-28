@@ -141,7 +141,7 @@ JUDUL: Next entry (entries are separated by ---)
 
 ### Experience
 
-Each role in `content/en/experience.txt` is one block with `GRUP:` set to `kerja` (Work column) or `organisasi` (Organizations column). The order in the file is the order on the page. `KETERANGAN:` stays hidden until the visitor opens the role; an empty one hides the arrow.
+Each role in `content/en/experience.txt` is one block with `GRUP:` set to `kerja` (Work column) or `organisasi` (Organizations column). The order in the file is the order on the page. `KETERANGAN:` holds one `- ` line per point and stays hidden until the visitor opens the role; an empty one hides the arrow.
 
 ### Skill groups
 
