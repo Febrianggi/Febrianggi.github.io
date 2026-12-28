@@ -464,7 +464,7 @@ function openProject(project, trigger) {
 
   $("#project-dialog-kicker").textContent = [project.SUBJUDUL, project.TAHUN].filter(Boolean).join(" · ");
   $("#project-dialog-title").textContent = project.JUDUL;
-  $("#project-dialog-body").replaceChildren(
+  $("#project-dialog-body").replaceChildren(...[
     mediaGallery(parseImages(project.GAMBAR)),
     (project.TEKNIK || tools.length > 0) && h("dl", { class: "meta-list sheet-meta" },
       project.TEKNIK && h("div", {}, h("dt", { text: t("PROJECT_TECHNIQUE") }), h("dd", { text: project.TEKNIK })),
@@ -474,7 +474,8 @@ function openProject(project, trigger) {
     h("section", {}, h("h3", { text: t("PROJECT_RESULTS") }),
       results.length ? h("ul", { class: "result-list" }, results.map(r => h("li", { text: r }))) : pending()),
     project.KONTRIBUSI && h("section", {}, h("h3", { text: t("PROJECT_CONTRIBUTION") }), ...paragraphs(project.KONTRIBUSI)),
-    (project.LINK_REPO || project.LINK_DEMO) && projectActions(project, { detail: false }));
+    (project.LINK_REPO || project.LINK_DEMO) && projectActions(project, { detail: false }),
+  ].filter(Boolean));
   openDialog(dialog, trigger);
   dialog.scrollTop = 0;
 }
@@ -604,7 +605,7 @@ function pubActions(pub, { detail = true } = {}) {
   return h("div", { class: "actions" },
     hasNotes && h("button", { class: "btn btn-primary btn-sm", type: "button", onclick: e => openResearch(pub, e.currentTarget) }, svgIcon(ICON.doc), t("PROJECT_DETAIL")),
     pub.PDF && h("a", { class: "text-link", href: pub.PDF, ...external }, t("PUB_PDF_OPEN"), svgIcon(ICON.external)),
-    pub.LINK && h("a", { class: "text-link", href: pub.LINK, ...external }, t(isBook ? "PUB_BOOK" : "PUB_READ"), svgIcon(ICON.external)),
+    pub.LINK && h("a", { class: "text-link", href: pub.LINK, ...external }, t(isBook ? "PUB_BOOK" : pub.PDF ? "PUB_PAGE" : "PUB_READ"), svgIcon(ICON.external)),
     pub.DOI && h("a", { class: "text-link", href: `https://doi.org/${pub.DOI}`, ...external }, `doi.org/${pub.DOI}`));
 }
 
@@ -620,7 +621,7 @@ function openResearch(pub, trigger) {
     pub.TANGGAL || (status === "belum terbit" ? t("PUB_UNPUBLISHED") : status === "proses" ? t("PUB_IN_PROGRESS") : ""),
   ].filter(Boolean).join(" · ");
   $("#project-dialog-title").textContent = pub.JUDUL;
-  $("#project-dialog-body").replaceChildren(
+  $("#project-dialog-body").replaceChildren(...[
     (pub.TEKNIK || tools.length > 0) && h("dl", { class: "meta-list sheet-meta" },
       pub.TEKNIK && h("div", {}, h("dt", { text: t("PROJECT_TECHNIQUE") }), h("dd", { text: pub.TEKNIK })),
       tools.length > 0 && h("div", {}, h("dt", { text: t("PROJECT_TOOLS") }), h("dd", {}, toolChips(tools)))),
@@ -629,7 +630,8 @@ function openResearch(pub, trigger) {
     h("section", {}, h("h3", { text: t("PROJECT_RESULTS") }),
       results.length ? h("ul", { class: "result-list" }, results.map(r => h("li", { text: r }))) : pending()),
     pub.KONTRIBUSI && h("section", {}, h("h3", { text: t("PROJECT_CONTRIBUTION") }), ...paragraphs(pub.KONTRIBUSI)),
-    (pub.PDF || pub.LINK || pub.DOI) && pubActions(pub, { detail: false }));
+    (pub.PDF || pub.LINK || pub.DOI) && pubActions(pub, { detail: false }),
+  ].filter(Boolean));
   openDialog(dialog, trigger);
   dialog.scrollTop = 0;
 }

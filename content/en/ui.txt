@@ -80,6 +80,7 @@ IMAGE_PENDING: Screenshot coming soon
 IMAGE_ZOOM: Enlarge image
 IMAGE_SHOW: Show image {i}
 PUB_READ: Read the article
+PUB_PAGE: Article page
 PUB_BOOK: Read the book
 PUB_PUBLISHED: Published
 PUB_IN_PROGRESS: In progress
