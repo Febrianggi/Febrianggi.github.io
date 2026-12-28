@@ -15,7 +15,7 @@ KETERANGAN: Collected census data from 520 families and businesses.
 GRUP: kerja
 JUDUL: Laboratory Assistant, Parametric and Nonparametric Methods
 PENYELENGGARA: Department of Statistics, Universitas Padjadjaran
-TAHUN: Feb 2026 to present
+TAHUN: Feb 2026 to Dec 2026
 KETERANGAN: Taught 5+ practical sessions in R and Excel, and graded the assignments and tests of 120+ students.
 ---
 GRUP: kerja
@@ -33,7 +33,7 @@ KETERANGAN: Taught weekly practical sessions in Excel and graded the assignments
 GRUP: kerja
 JUDUL: Statistical Consultant
 PENYELENGGARA: Pojok Statistik, Sumedang
-TAHUN: Jan 2025 to present
+TAHUN: Jan 2025 to Dec 2026
 KETERANGAN: Supported 30+ thesis and dissertation projects with Rasch analysis, SEM, and regression, and trained clients in SPSS, Winsteps, and SmartPLS.
 ---
 GRUP: kerja
@@ -51,8 +51,8 @@ KETERANGAN: Leads a cross-functional team on 15+ survey and analysis projects wi
 GRUP: organisasi
 JUDUL: Chairman
 PENYELENGGARA: Forum Kajian Statistika Unpad
-TAHUN: Jan 2026 to present
-KETERANGAN: Sets measurable targets with KPI and OKR, manages partnerships including BPS Jawa Barat, and supervised four training sessions for over 100 participants.
+TAHUN: Jan 2026 to Dec 2026
+KETERANGAN: Set measurable targets with KPI and OKR, managed partnerships including BPS Jawa Barat, and supervised four training sessions for over 100 participants.
 ---
 GRUP: organisasi
 JUDUL: Staff, Student Academic Development
