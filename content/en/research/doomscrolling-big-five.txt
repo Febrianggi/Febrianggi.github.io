@@ -4,7 +4,7 @@ STATUS: belum terbit
 PENULIS: Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel
 RINGKASAN: A survey of Universitas Padjadjaran students tests how the Big Five (BFI-10), FOMO, social media time, and demographics relate to doomscrolling. The regression model is not significant (p = 0.134, R² = 0.088), suggesting doomscrolling depends more on situational factors than on personality.
 TEKNIK: Multiple Linear Regression (OLS), BFI-10 personality scale, correlation analysis, BLUE assumption diagnostics
-TOOLS: 
+TOOLS: SPSS, R, RStudio, Minitab
 METODE: Primary survey data from Generation Z university students at Universitas Padjadjaran measured Big Five personality traits (BFI-10), Fear of Missing Out (FOMO), daily social media duration, demographics, and doomscrolling scores.
 
 Descriptive statistics, bivariate correlation analysis, and simultaneous multiple linear regression (OLS) were conducted, followed by classical BLUE assumption checks to verify model validity.
