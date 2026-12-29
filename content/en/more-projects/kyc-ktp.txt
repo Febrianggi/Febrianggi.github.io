@@ -1,20 +1,21 @@
 JUDUL: ID Card Reader
 TAHUN: 2026
 RINGKASAN: An app that finds an Indonesian ID card (KTP) in a photo, straightens it, works out which side is up, and fills in 14 editable fields for a KYC form. It runs in the browser, and photos are not uploaded or saved.
-TEKNIK: Semantic segmentation (DeepLabV3 MobileNetV3-Large), perspective rectification, OCR, field parsing
-TOOLS: Python, PyTorch, OpenCV, EasyOCR, FastAPI, Pyodide, JavaScript
+TEKNIK: Semantic segmentation (DeepLabV3 MobileNetV3-Large), perspective rectification, CTC text recognition trained on generated cards
+TOOLS: Python, PyTorch, ONNX Runtime, FastAPI, Pyodide, JavaScript
 GAMBAR:
 - assets/projects/kyc-ktp/1.webp | ID Card Reader with a fictional sample card: the original photo, where the card lies almost upside down and is outlined in red, next to the filled form and the message that the NIK matches the birth date and sex
 - assets/projects/kyc-ktp/2.webp | The same fictional card after the app turned it 159° and straightened it, next to the form fields read from it
 LINK_REPO: https://github.com/Febrianggi/kyc-ktp
 LINK_DEMO: https://febrianggi.github.io/kyc-ktp/
 LABEL_DEMO: Open the app
-METODE: A fine-tuned DeepLabV3 MobileNetV3-Large model marks the card in the photo. Straight lines fitted to its edges give the four corners, so the perspective is corrected as well. The outline does not show which side is up, so each direction is tried and the one where the KTP labels can be read is kept.
+METODE: A fine-tuned DeepLabV3 MobileNetV3-Large model marks the card in the photo. Straight lines fitted to its edges give the four corners, so the perspective is corrected as well. The outline does not show which side is up, so a second, small model works out the direction and finds the 13 printed rows.
 
-EasyOCR reads the text, and each field is found from its label instead of a fixed position. Blood type, sex, religion, marital status and nationality come from fixed lists. District and village are matched to the closest official pair, with the NIK prefix as a hint. The NIK is checked against the birth date and sex, which does not prove that the card is genuine.
+A third model reads each row. Both small models were trained only on generated KTP cards with invented people, blurred, compressed and tilted like phone photos. They replaced EasyOCR, and all three models together are 13 MB instead of 143 MB. Blood type, sex, religion, marital status and nationality come from fixed lists. District and village are matched to the closest official pair, with the NIK prefix as a hint. The NIK is checked against the birth date and sex, which does not prove that the card is genuine.
 
-Fields that need a second look are marked, and the app warns when the card is too small, the print is not sharp enough or there is glare. The repository contains only a fictional card. The browser version runs the same Python steps with Pyodide and the same models with ONNX Runtime.
+Fields that need a second look are marked, and the app warns when the card is too small, the print is not sharp enough or there is glare. The repository contains only a fictional card. The browser version runs the same Python steps with Pyodide and gives the same result.
 HASIL:
 - On a fictional sample card, 13 of 13 fields were read at all ten tested rotations. The earlier pipeline read none at five of them.
-- With the card 450 pixels wide in the photo, 13 of 13 fields were still read. At 350 pixels it was 8 of 13.
-- These figures come from one simulated card with clean print. Accuracy on real cards has not been measured.
+- With the card 450, 350 and 250 pixels wide in the photo, 13 of 13 fields were still read. The EasyOCR version read 8 of 13 at 350 pixels.
+- On 20 generated cards 300 pixels wide, 90% of the fields were exactly right, against 5% with EasyOCR. The training cards come from the same generator, so this comparison favors the new models.
+- All figures come from generated cards. Accuracy on real cards has not been measured.
