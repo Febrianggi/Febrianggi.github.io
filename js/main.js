@@ -841,10 +841,14 @@ function renderContact(el, contact) {
    Render all content
 ------------------------------------------------------------------- */
 async function renderAllContent() {
+  // Start these together; load() shares each download with the sections below.
+  const manifest = load("manifest.txt", { shared: true }).then(records => { state.manifest = records[0] || {}; }, console.error);
+  for (const file of ["profile.txt", "contact.txt"]) load(file).catch(() => {});
   state.ui = await first("ui.txt").catch(() => ({}));
   applyUI();
   setZoom(false);
 
+  const list = (key, folder) => () => manifest.then(() => loadList(key, folder)); // only the lists wait for the manifest
   await Promise.all([
     fill("hero", () => Promise.all([first("profile.txt"), first("contact.txt")]), renderHero),
     fill("about", () => first("about.txt"), renderAbout),
@@ -853,12 +857,12 @@ async function renderAllContent() {
       fill(`experience-${slot}`, () => all("experience.txt"), (el, list) => renderExperience(el, list.filter(e => e.GRUP === group)))),
     fill("achievements-preview", () => all("achievements.txt"), renderAchievementsPreview),
     fill("achievements", () => all("achievements.txt"), renderAchievements),
-    fill("projects", () => loadList("PROYEK", "projects"), renderProjects),
-    fill("more", () => loadList("PROYEK_LAINNYA", "more-projects"), renderMore),
-    fill("contributions", () => loadList("KONTRIBUSI", "more-projects"), (el, list) => el.replaceChildren(...list.map(p => moreCard(p, true)))),
+    fill("projects", list("PROYEK", "projects"), renderProjects),
+    fill("more", list("PROYEK_LAINNYA", "more-projects"), renderMore),
+    fill("contributions", list("KONTRIBUSI", "more-projects"), (el, list) => el.replaceChildren(...list.map(p => moreCard(p, true)))),
     fill("tools", () => all("tools.txt"), renderTools),
-    fill("publications", () => loadList("PUBLIKASI", "publications"), renderPublications),
-    fill("research", () => loadList("RISET_LAINNYA", "research"), renderResearch),
+    fill("publications", list("PUBLIKASI", "publications"), renderPublications),
+    fill("research", list("RISET_LAINNYA", "research"), renderResearch),
     fill("certificates", () => all("certificates.txt"), renderCertificates),
     fill("contact", () => first("contact.txt"), renderContact),
   ]);
@@ -1105,11 +1109,6 @@ async function boot() {
     if (event.target.closest("[data-copy-email]")) copyEmail();
   });
 
-  try {
-    state.manifest = (await load("manifest.txt", { shared: true }))[0] || {};
-  } catch (error) {
-    console.error(error);
-  }
   await renderAllContent();
 }
 
