@@ -3,7 +3,7 @@ TAHUN: 2026
 RINGKASAN: Dashboard with daily 30-day forecasts and residual control charts for 150 currencies against the US dollar. It shows which moves are unusual once a currency's own pattern is accounted for.
 TEKNIK: ARIMA, GARCH, residual control charts, principal components, rolling cross-validation, false discovery rate
 TOOLS: R, JavaScript, Python, GitHub Actions
-KONTRIBUSI: Control charts that judge each day against a model fitted only on earlier data, the last known rate as the recommendation when no model clearly beats it, a corrected forecast audit log, forecast ranges from six combined volatility models, a split of each move into a dollar part and a country part, a faster page, and the new 3D globe.
+KONTRIBUSI: Control charts that judge each day against a model fitted only on earlier data, the last known rate as the recommendation when no model clearly beats it, a corrected forecast audit log, forecast ranges from six combined volatility models, a split of each move into a dollar part and a country part, a faster page, the new 3D globe, the redesigned currency pages in English and Indonesian, and the Indonesian README.
 GAMBAR:
 - assets/projects/world-currency-monitor/1.webp | World Currency Monitor overview for 25 December 2026: 150 currencies tracked, 2 alerts, a calm market, and the new globe, where lavender means stronger and pink means weaker
 - assets/projects/world-currency-monitor/2.webp | Stability Monitor for the rupiah: daily moves against warning limits at ±2.0σ and alert limits at ±4.0σ, with six points past the warning limit and none after Phase II starts
@@ -19,9 +19,10 @@ The page also used to recommend a model even when it was no better than the last
 
 A new forecast range combines six volatility models. Every week XGBoost weights are compared with weights based on past errors, and whichever scores better on later days is used. Each move is also split into a part shared with other currencies, taken from the first principal component of all the others, and a part that belongs to the country itself.
 HASIL:
-- Six pull requests were merged into the main project (#1 to #6).
+- Eight pull requests were merged into the main project (#1 to #8).
 - In the run of 28 December 2026, the last known rate is recommended for 93 of 136 floating currencies and a model for 43.
 - In the test run for #2, 5.6% of currency-days passed the warning limit (4.55% expected) and 0.71% passed the critical limit (0.27% expected). Real shocks are among these days, so this is not a pure false alarm rate.
 - In the first test of the combined range, weights from past errors scored best (QLIKE 0.6322), ahead of GARCH alone (0.6354) and XGBoost (0.6364), so XGBoost is not in use (#3).
 - The split into dollar and country parts covers 133 of 136 floating currencies (#4).
 - The page no longer keeps the processor busy while nothing moves: 0% of the time, down from 99.6% in a slowed-down test (#5). The first view did not get faster.
+- Each floating currency now opens with one plain sentence about today, followed by its own limits and control chart, in English or Indonesian and in dark or light mode (#7). The README describes the methods in both languages, including those that were tried and left out (#8).

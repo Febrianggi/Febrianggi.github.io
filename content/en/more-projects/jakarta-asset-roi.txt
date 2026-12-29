@@ -20,7 +20,7 @@ K-Means groups the 261 mainland kelurahan by land value, its spread, density, fl
 
 A Spatial Durbin Model then estimates how the land value of one kelurahan relates to its neighbours, and MGWR shows which factor matters most around each one. Both describe patterns, not causes, and neither changes the ROI.
 HASIL:
-- Nine pull requests were merged into the main project (#1 to #9).
+- Ten pull requests were merged into the main project (#1 to #10).
 - The median land tax value is Rp 7.5 million per m² across the mainland kelurahan, from Rp 12.3 million in Central Jakarta to Rp 4.6 million in East Jakarta.
 - Land value is spatially clustered: Moran's I is 0.647 (Queen weights, p = 0.001), with 27 high-high and 30 low-low kelurahan.
 - The four clusters are stable under resampling (0.834) but overlap (silhouette 0.287), and agreement with Ward clustering is only 0.28.
@@ -28,3 +28,4 @@ HASIL:
 - Eight districts made only of adjoining kelurahan explain 45% of the variation in the five cluster measures (#6). In MGWR, floods and green space show no clear effect on land value.
 - Visitors can read five key findings (#3), compare two kelurahan side by side (#7) and see which assumption changes their ROI the most (#8), in Indonesian or English (#5).
 - Bank Indonesia data was updated to the third quarter of 2026, and the calculator now scrolls on small laptops (#4). Automatic R tests run again on every pull request (#9).
+- The calculator waits until typing stops, so typing a price runs one simulation instead of several, with the same results (#10).
