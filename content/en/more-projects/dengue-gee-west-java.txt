@@ -1,11 +1,11 @@
 JUDUL: West Java Dengue Poisson GEE (Water vs Sanitation)
 SUBJUDUL: Comparing drinking water and sanitation associations with dengue rates (2022–2024)
 TAHUN: 2026
-RINGKASAN: A panel analysis of 27 West Java regencies and cities (2022–2024, 81 observations) comparing whether proper drinking water or proper sanitation access associates more consistently with recorded dengue rates, fitted with a custom Quasi-Newton Broyden Poisson GEE solver in R and paired with a bilingual 5-tab dashboard.
+RINGKASAN: A panel analysis of 27 West Java regencies and cities (2022–2024, 81 observations) comparing whether proper drinking water or proper sanitation access associates more consistently with recorded dengue rates, fitted with a custom Quasi-Newton Broyden Poisson GEE solver in R and paired with a bilingual dashboard that opens with the answer.
 TEKNIK: Poisson GEE, Quasi-Newton Broyden, cluster bootstrap, jackknife
 TOOLS: R, JavaScript, LaTeX
 GAMBAR:
-- assets/projects/dengue-gee-west-java/1.webp | Dengue in West Java landing page showing 61,423 cases in 2024, provincial rates, and the three-year trend for Kota Sukabumi
+- assets/projects/dengue-gee-west-java/1.webp | Landing page that opens with the answer: better sanitation goes with lower dengue rates, while the evidence for drinking water is not solid yet
 LINK_REPO: https://github.com/Febrianggi/stat-comp
 LINK_DEMO: https://febrianggi.github.io/stat-comp/
 LABEL_DEMO: Explore project
