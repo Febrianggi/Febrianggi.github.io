@@ -1,0 +1,21 @@
+JUDUL: Flood Maps from Radar
+TAHUN: 2027
+RINGKASAN: A model that finds flood water in Sentinel-1 radar images, which see through clouds. It was tested on floods kept out of training and on the November 2025 flood in Aceh. It comes with a Python package whose pixel loops are written in Rust, and a dashboard where every page fits on one screen.
+TEKNIK: Semantic segmentation (U-Net), validation on left-out floods, Optuna tuning, bootstrap intervals, logistic regression and Otsu baselines
+TOOLS: Python, PyTorch, Rust, Optuna, ONNX Runtime, Google Earth Engine, JavaScript
+GAMBAR:
+- assets/projects/floodmask/1.webp | The coast of Aceh in the dashboard: a satellite photo of 29 November 2025 on the left and the water found by the model on 28 November on the right, with a divider between them
+- assets/projects/floodmask/2.webp | Scores on ten floods that were left out of training, where the U-Net is ahead of logistic regression on all ten
+- assets/projects/floodmask/3.webp | The cut-off page: water in Aceh that was found in blue, missed in orange and not in the photo map in yellow, with a slider for how sure the model must be
+LINK_REPO: https://github.com/Febrianggi/floodmask
+LINK_DEMO: https://febrianggi.github.io/floodmask/
+METODE: The training data are 446 radar images from 11 floods with water drawn by hand (Sen1Floods11). Settings were chosen from 60 trials, and every trial was scored only on floods that were left out of its training. The best settings were then trained again with other random seeds, because the best single trial turned out to be partly luck.
+
+All settings were written down before the final test was opened, once. The same model, cut-off and rules were then used on two radar images of Aceh, and compared with maps that UNOSAT made of that flood.
+
+The speckle filter, the Otsu threshold and the removal of small patches are written in Rust and used from Python. The trained model is not published, because the training images have no stated licence.
+HASIL:
+- On ten floods it had not seen, the U-Net scores 0.40 per image against 0.33 for logistic regression (IoU, where 1 is perfect), and it is ahead on all ten.
+- In Aceh it found 88% of the flood in the UNOSAT photo map, with an agreement of 0.73 against 0.58 for Otsu. It found 52% of the water under trees and 30% in built-up areas.
+- It does not win everywhere: Otsu is level with it on Bolivia (0.47 against 0.46 on 15 images) and better on new water in Aceh (0.52 against 0.43).
+- The Rust filter is 41 times faster than SciPy and as fast as Numba, without a compiler or warm-up for the user.

@@ -23,6 +23,7 @@ PROYEK_LAINNYA:
 - flood-vulnerability-2025
 - financial-resilience-dashboard
 - kyc-ktp
+- floodmask
 
 # Repos owned by others where Febri contributed, for the
 # "Open Source & Contributions" section. Same card files and format
