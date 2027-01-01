@@ -58,7 +58,7 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 - **English only.** All site text lives in `content/en/`, one complete file per section.
 - **Technical skills** are shown in groups as a plain list. They do not link to or filter the projects.
 - **Category filter** in More Projects, built from the `KATEGORI` values. It only appears when the projects use two or more categories.
-- **Project media:** a large screenshot shown whole (no cropping), thumbnails when a project has several images, and a lightbox with zoom and arrow-key navigation. Certificate PDFs preview in the lightbox; research paper PDFs open in a new tab.
+- **Project media:** a large screenshot shown whole (no cropping), thumbnails in its bottom right corner when a project has several images, and a lightbox with zoom and arrow-key navigation. Certificate PDFs preview in the lightbox; research paper PDFs open in a new tab.
 - **Navigation:** sticky header that turns solid after scrolling, an underline on the section in view, an accessible mobile menu (closes on link, Escape, or outside click), and a back-to-top button.
 - **Motion (moderate):** staggered hero entrance, scroll reveal with `IntersectionObserver`, a slowly floating profile photo, hover lifts on cards, and a subtle cursor glow. Everything stops when the device asks for reduced motion, and content is never hidden if the observer is missing or fails.
 - **SEO and sharing:** description, canonical URL, Open Graph and Twitter cards with `assets/social/og-image.png`, `Person` structured data, and an SVG favicon.

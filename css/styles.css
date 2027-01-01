@@ -501,7 +501,7 @@ main:focus { outline: none; }
 }
 
 /* Media: full-ratio main image + thumbnails / tiles */
-.media { display: grid; gap: var(--s3); }
+.media { position: relative; display: grid; gap: var(--s3); }
 .media-main {
   position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10;
   padding: clamp(0.5rem, 1.5vw, 0.9rem); border: 1px solid var(--line); border-radius: var(--r-lg);
@@ -526,9 +526,17 @@ main:focus { outline: none; }
 }
 .media-zoom svg { width: 1rem; height: 1rem; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .media-main:hover .media-zoom, .media-main:focus-visible .media-zoom { opacity: 1; }
-.media-thumbs { display: flex; gap: var(--s2); overflow-x: auto; padding-bottom: 2px; }
+/* The picker sits on the image, so other screenshots can be chosen without scrolling. */
+.media-thumbs {
+  position: absolute; right: var(--s3); bottom: var(--s3); max-width: calc(100% - 2 * var(--s3));
+  display: flex; gap: var(--s1); overflow-x: auto; padding: var(--s1);
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg);
+}
 .media-thumb { flex: none; width: 5.5rem; aspect-ratio: 16 / 10; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--surface); cursor: pointer; opacity: 0.65; transition: opacity var(--t-hover), border-color var(--t-hover); }
 .media-thumb img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 40rem), (max-height: 30rem) { .media-thumb { width: 3.25rem; } }
+/* Method notes: the whole image and its picker fit in a short window. 16rem is the space around the image. */
+#project-dialog-body > .media { width: min(100%, max(16rem, (100dvh - 16rem) * 1.6)); margin-inline: auto; }
 .media-thumb:hover, .media-thumb[aria-pressed="true"] { opacity: 1; border-color: var(--accent); }
 /* Featured projects: main image on top, secondary screenshots tiled below. */
 .media-tiled { grid-template-columns: repeat(2, minmax(0, 1fr)); }
