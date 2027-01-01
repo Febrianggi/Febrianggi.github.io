@@ -78,6 +78,7 @@ A dark editorial layout with a scientific accent. Tokens live at the top of `css
 
 ```
 .
+├── tests/check_site.py    # opens every page and tab in Chrome; runs before each deploy
 ├── index.html
 ├── css/styles.css          # design tokens + all components
 ├── js/
@@ -186,7 +187,7 @@ Unpublished papers go in More Research: copy `content/en/research/_template.txt`
 
 ## Deployment
 
-The site is published with GitHub Pages from the `main` branch root (**Settings → Pages → Deploy from a branch**). Every push to `main` updates [febrianggi.github.io](https://febrianggi.github.io) within a minute or two. There is nothing to build.
+GitHub Actions publishes the site (**Settings → Pages → Source: GitHub Actions**). Every push to `main` first opens the page in Chrome with `tests/check_site.py`, then updates [febrianggi.github.io](https://febrianggi.github.io) when the check passes. There is nothing to build.
 
 ## Credits
 
