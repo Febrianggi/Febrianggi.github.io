@@ -6,6 +6,8 @@ TEKNIK: Safetensors and ZIP format parsing, regression testing, technical transl
 TOOLS: TypeScript, Vitest
 GAMBAR:
 - assets/projects/rea-indonesian-readme/1.webp | REA website home page: the headline Reverse engineer anything. Reimagine everything., a short description of the toolkit, and the Get started button
+- assets/projects/rea-indonesian-readme/2.webp | REA website in Indonesian, one of the editions whose wording I aligned with the README
+- assets/projects/rea-indonesian-readme/3.webp | REA case studies page: how an authenticator app makes its login codes, and how a CTF flag checker is solved
 LINK_REPO: https://github.com/morluto/rea
 PR_AUTHOR: Febrianggi
 LINK_DEMO: https://rea.tools/

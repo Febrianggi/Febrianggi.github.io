@@ -6,6 +6,8 @@ TEKNIK: Partial Proportional Odds Model, ordinal logistic regression, Brant test
 TOOLS: R, JavaScript
 GAMBAR:
 - assets/projects/financial-resilience/1.webp | Landing page drawing the answers as 100 people split by two gates: 32.5% very difficult, 39.1% somewhat difficult, 28.4% not difficult
+- assets/projects/financial-resilience/2.webp | Countries page: how difficult it is to raise emergency money in each country, from 57% very difficult in Lao PDR to 14% in Singapore and Vietnam, and the odds compared with Cambodia
+- assets/projects/financial-resilience/3.webp | Try a profile page: for a 40-year-old in urban Indonesia with tertiary education and a low income, the model gives a 33.0% chance of very difficult and 20.8% of not difficult
 LINK_REPO: https://github.com/Febrianggi/financial-resilience
 LINK_DEMO: https://febrianggi.github.io/financial-resilience/
 LABEL_DEMO: Explore project

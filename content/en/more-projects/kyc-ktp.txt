@@ -4,8 +4,9 @@ RINGKASAN: An app that finds an Indonesian ID card (KTP) in a photo, straightens
 TEKNIK: Semantic segmentation (DeepLabV3 MobileNetV3-Large), perspective rectification, CTC text recognition trained on generated cards
 TOOLS: Python, PyTorch, ONNX Runtime, FastAPI, Pyodide, JavaScript
 GAMBAR:
-- assets/projects/kyc-ktp/1.webp | ID Card Reader with a fictional sample card: the original photo, where the card lies almost upside down and is outlined in red, next to the filled form and the message that the NIK matches the birth date and sex
+- assets/projects/kyc-ktp/1.webp | ID Card Reader with a fictional sample card: the original photo, where the card lies almost upside down and is outlined in red, next to the filled form, with the blood type marked as unclear
 - assets/projects/kyc-ktp/2.webp | The same fictional card after the app turned it 159° and straightened it, next to the form fields read from it
+- assets/projects/kyc-ktp/3.webp | Start page of ID Card Reader: choose a photo of an ID card or try the fictional sample card
 LINK_REPO: https://github.com/Febrianggi/kyc-ktp
 LINK_DEMO: https://febrianggi.github.io/kyc-ktp/
 LABEL_DEMO: Open the app

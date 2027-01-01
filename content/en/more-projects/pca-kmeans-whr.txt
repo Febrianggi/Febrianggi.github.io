@@ -13,6 +13,8 @@ TEKNIK: Principal Component Analysis, K-Means
 TOOLS: R
 GAMBAR:
 - assets/projects/pca-kmeans-whr/1.webp | Opening slide of the global well-being presentation on the online slides page
+- assets/projects/pca-kmeans-whr/2.webp | Biplot slide, in Indonesian: countries on the first two components, which hold 56.8% and 16.9% of the variation, with arrows for the five variables
+- assets/projects/pca-kmeans-whr/3.webp | Cluster slide, in Indonesian: the countries split into two groups on the first two components
 LINK_REPO: https://github.com/Febrianggi/global-well-being
 LINK_DEMO: https://febrianggi.github.io/global-well-being/
 LABEL_DEMO: View the slides

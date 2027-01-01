@@ -6,6 +6,8 @@ TEKNIK: Poisson GEE, Quasi-Newton Broyden, cluster bootstrap, jackknife
 TOOLS: R, JavaScript, LaTeX
 GAMBAR:
 - assets/projects/dengue-gee-west-java/1.webp | Landing page that opens with the answer: better sanitation goes with lower dengue rates, while the evidence for drinking water is not solid yet
+- assets/projects/dengue-gee-west-java/2.webp | Regions page: 27 regencies and cities ordered by dengue rate, from Kota Sukabumi at 283.3 per 100,000 people a year on average, with its profile above the chart
+- assets/projects/dengue-gee-west-java/3.webp | Try it section: for a gap of 10 percentage points in proper sanitation, the model gives a dengue rate that is 14.6% lower
 LINK_REPO: https://github.com/Febrianggi/stat-comp
 LINK_DEMO: https://febrianggi.github.io/stat-comp/
 LABEL_DEMO: Explore project

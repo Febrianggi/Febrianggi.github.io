@@ -6,6 +6,8 @@ TOOLS: R, JavaScript
 KONTRIBUSI: The stage-by-stage dashboard redesign, light and dark themes, and bilingual ID/EN support.
 GAMBAR:
 - assets/projects/ssa-jakarta-temperature/1.webp | Jakarta air temperature SSA dashboard: summary cards with MAPE and parameters, a chart of actual data, reconstruction, and the 12-month forecast, and the key findings
+- assets/projects/ssa-jakarta-temperature/2.webp | Grouping stage: correlations between components show which ones belong together, and the trend holds 99.948% of the energy
+- assets/projects/ssa-jakarta-temperature/3.webp | Accuracy tab: the 24-month forecast against the actual temperature, with residuals that are mostly negative, so the forecast sits above the actual data
 LINK_REPO: https://github.com/gregopradana-ship-it/SSAUdaraJakarta
 LINK_DEMO: https://gregopradana-ship-it.github.io/SSAUdaraJakarta/
 LABEL_DEMO: Open dashboard

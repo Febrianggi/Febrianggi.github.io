@@ -15,6 +15,8 @@ TEKNIK:
 TOOLS: PHP, SQL
 GAMBAR:
 - assets/projects/gff-farma/1.webp | GFF Farma demo with the original stethoscope and capsules photo, the Open the medicine database button, and the Features, Team, Contact and Sign in links
+- assets/projects/gff-farma/2.webp | Purchase form for a customer in the demo: entering code 007 fills in Panadol at Rp 13,000, and three of them come to Rp 39,000
+- assets/projects/gff-farma/3.webp | Transactions table for an admin, with demo data: each purchase with its customer, medicine, quantity and total, and buttons to edit or delete it
 LINK_REPO: https://github.com/Febrianggi/php-mysql-pharmacy-database
 LINK_DEMO: https://febrianggi.github.io/php-mysql-pharmacy-database/
 LABEL_DEMO: Try the website demo

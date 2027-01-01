@@ -5,7 +5,9 @@ TEKNIK: Image classification, EfficientNetV2-B0 transfer learning
 TOOLS: Python, TensorFlow, JavaScript
 KONTRIBUSI: Bilingual ID/EN interface, documentation, and model diagnostic checks.
 GAMBAR:
-- assets/projects/ai-image-detector/1.webp | AI Image Detector page: the headline Real photo or AI-generated? and the Choose an image panel with its drop zone, showing Model ready
+- assets/projects/ai-image-detector/1.webp | AI Image Detector page: the headline Real photo or AI-generated? and the Choose an image panel with its drop zone
+- assets/projects/ai-image-detector/2.webp | An AI-made forest illustration, labelled AI-generated with a probability of 99.81%
+- assets/projects/ai-image-detector/3.webp | A real photo of boats at Pulau Pramuka, labelled Real photo with a probability of 94.76% (photo: Mohamadsusanto, CC BY-SA 4.0)
 LINK_REPO: https://github.com/rayyanif/ai-image-detector
 LINK_DEMO: https://rayyanif.github.io/ai-image-detector/index.html
 LABEL_DEMO: Try the app

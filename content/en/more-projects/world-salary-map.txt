@@ -6,6 +6,8 @@ TOOLS: Python, JavaScript, D3.js, WebGL2
 KONTRIBUSI: The 2029 employment outlook, the Careers tab, the 3D globe, the pay and purchasing power checks, the country and job comparisons, the AI exposure and automation-risk analysis, the SaMi data assistant, the home page and Your Country tab, the floating navigation, the logo, the bilingual ID/EN interface, and the READMEs and contributing guides.
 GAMBAR:
 - assets/projects/world-salary-map/1.webp | World Salary Map Overview tab in English: quick search and filters at the top, average pay of employees in the world of US$ 643 a month, GenAI exposure for 50 of 322 occupations, 168 countries with pay data, the 3D globe with countries raised by pay, and the dock with the tabs and the SaMi assistant
+- assets/projects/world-salary-map/2.webp | World Salary Map home page for a cashier in Indonesia: estimated pay of IDR 2.2 million a month, GenAI task exposure of 39 out of 100, and a globe with lines to the five countries where this pay buys the most
+- assets/projects/world-salary-map/3.webp | Careers tab for an analytical interest in Indonesia: suggested jobs with scores for interests, pay, the 2029 outlook and AI resilience, and how stable each suggestion is
 LINK_REPO: https://github.com/gregopradana-ship-it/World-Salary-Map
 PR_AUTHOR: Febrianggi
 LINK_DEMO: https://gregopradana-ship-it.github.io/World-Salary-Map/

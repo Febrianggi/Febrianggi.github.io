@@ -13,6 +13,8 @@ KONTRIBUSI: Built together with Gregorius Adiyatma Pradana as team Astral Expres
 TEKNIK: Linear Mixed Models (M1 to M4), variance decomposition, random slope
 TOOLS: Google Colab
 GAMBAR:
-- assets/projects/rasio-multilevel/1.webp | Background page of the RASIO multilevel dashboard: problem context and survey design
+- assets/projects/rasio-multilevel/1.webp | Overview page of the RASIO multilevel dashboard: 8.2% of the variation in math scores lies between schools and 91.8% between students, with a map of 30 schools and 30 students each
+- assets/projects/rasio-multilevel/2.webp | Student traits page: socioeconomic status has the largest effect on math scores, followed by prior ability, while study hours and gender have small effects
+- assets/projects/rasio-multilevel/3.webp | Simulator page: sliders for student and school traits give a predicted score, here 78.1, with the contribution of each trait
 LINK_REPO: https://github.com/Febrianggi/final-round-RASIO
 LINK_DEMO: https://febrianggi.github.io/final-round-RASIO/

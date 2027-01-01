@@ -7,6 +7,7 @@ KONTRIBUSI: Control charts that judge each day against a model fitted only on ea
 GAMBAR:
 - assets/projects/world-currency-monitor/1.webp | World Currency Monitor overview for 28 December 2026: 150 currencies tracked, 2 of 136 floating currencies outside their limits, a calm market, and the globe, where lavender means stronger and pink means weaker
 - assets/projects/world-currency-monitor/2.webp | Control chart for the rupiah on 28 December 2026: a 0.12% fall that is a normal day for it, the dollar and country parts of the move, and nine months of daily moves with no point outside the limits since monitoring started
+- assets/projects/world-currency-monitor/3.webp | 30-day forecast for the rupiah from the weighted volatility models: between 17,885 and 19,023 per US dollar by 8 February 2027, with 95% confidence
 LINK_REPO: https://github.com/Fadhlialfarizi/world-currency-monitor
 PR_AUTHOR: Febrianggi
 LINK_DEMO: https://fadhlialfarizi.github.io/world-currency-monitor/

@@ -5,7 +5,9 @@ TEKNIK: Market model residuals, control charts, conformal prediction ranges, wal
 TOOLS: Python, MySQL, TypeScript, React
 KONTRIBUSI: The redesigned dashboard in Indonesian and English, the signals that separate a stock's own moves from the market, the daily price history import, the test of an XGBoost prototype against simple baselines, the previous-close and data-age fixes, and the Indonesian README.
 GAMBAR:
-- assets/projects/idx-lens/1.webp | IDX Lens market overview in English: IHSG at 5,057.05, 3 of 6 tracked stocks up, moves in the session of 30 October 2026, and a notice that the data is 59 days old
+- assets/projects/idx-lens/1.webp | IDX Lens market overview in English: IHSG at 5,057.05, 3 of 6 tracked stocks up, moves in the session of 30 October 2026, and a notice that the data is 63 days old
+- assets/projects/idx-lens/2.webp | Watchlist page: six stocks with price, previous close and change, a filter for stocks that went up or down, and a CSV download
+- assets/projects/idx-lens/3.webp | Methodology page: how a stock's own move is separated from the market, when a move counts as unusual, and how the research score is built
 LINK_REPO: https://github.com/bijanaditri-dotcom/idx-lens
 PR_AUTHOR: Febrianggi
 LINK_DEMO: https://bijanaditri-dotcom.github.io/idx-lens/
