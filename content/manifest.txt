@@ -24,6 +24,7 @@ PROYEK_LAINNYA:
 - financial-resilience-dashboard
 - kyc-ktp
 - floodmask
+- retail-operations
 
 # Repos owned by others where Febri contributed, for the
 # "Open Source & Contributions" section. Same card files and format

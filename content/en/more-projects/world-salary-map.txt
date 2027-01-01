@@ -25,7 +25,7 @@ HASIL:
 - Pay appears as country height on a 3D globe that also works by touch and keyboard (#6), and the job panel charts employment history for 92 countries (#8).
 - The Careers tab suggests jobs from interests, 77 majors and a country (#9), compares countries by purchasing power (#10) and shows how stable each suggestion is (#11).
 - Shared code and corrected labels (#4), and a data check that runs on every pull request (#7).
-- Each pull request is now also tested in Chrome before review: 36 page views in both languages, at desktop and phone width (#33). New pull requests open with a short form for reasons, sources and checks (#34).
+- Each pull request is now also tested in Chrome before review: 36 page views in both languages, at desktop and phone width (#33). New pull requests open with a short form for reasons, sources and checks (#34). Resizing the window no longer resets open tables and the search box in the AI tab (#35).
 - The tabs and SaMi sit in a dock at the bottom, and quick search stays in view while scrolling (#16 to #19, #21).
 - With the processor slowed down four times, a tab reacts to a click within 104 ms, down from up to 1,304 ms, and the dashboard's first download fell from 809 to 590 KB (#23).
 - The site has its own logo (#24), slanted content boxes (#15), illustrated tab icons (#22) and 13 cursors that show what a click will do (#25). Light and dark themes were repaired (#12) and button text stays readable on hover (#14).

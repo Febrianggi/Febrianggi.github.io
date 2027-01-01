@@ -1,0 +1,21 @@
+JUDUL: Retail Operations Analysis
+TAHUN: 2027
+RINGKASAN: Which products a pharmacy in Central Java keeps running out of, when to reorder them, and which stock sits still, from three years of sales and stock records. A second, separate case looks at why orders from a Shopee store are cancelled. The dashboard is drawn as a medicine cabinet, where every empty period shows as a gap on the shelf.
+TEKNIK: SQL window functions, reorder points from demand quantiles, test on a later period, Wilson intervals, logistic regression
+TOOLS: SQL, MySQL, R, JavaScript, Chart.js
+GAMBAR:
+- assets/projects/retail-operations/1.webp | The Empty shelves page: each shelf is one product from January 2023 to December 2025, with boxes where it was in stock and gaps where it was empty, sorted by revenue at risk
+- assets/projects/retail-operations/2.webp | The Overview page: 1,020 products, 179 of them empty on more than 5% of days, 232 to reorder on 31 December 2025, and how often cash-on-delivery orders fail outside and inside Java
+- assets/projects/retail-operations/3.webp | The Reorder page: two knobs set the delivery time and the share of periods to cover, and the displays show the reorder point for one product
+LINK_REPO: https://github.com/Febrianggi/retail-operations-analysis
+LINK_DEMO: https://febrianggi.github.io/retail-operations-analysis/
+METODE: The pharmacy data are 627,389 sales rows and 775,560 stock rows from the open IRPD dataset, loaded into MySQL. SQL rebuilds the closing stock of every product for every day, then counts the days that ended with an empty shelf. Revenue at risk is the empty days times the average revenue on the other days. It is a rough upper guide for ordering the list, not an estimate of lost sales.
+
+The reorder point is the stock that covered demand until delivery in most past periods. It was set on earlier sales and tested on July to December 2025, against two simpler rules: average sales, and average sales with a normal safety stock. The data do not record how long suppliers take, so the dashboard lets the reader set the delivery time.
+
+The Shopee case uses 20,848 orders from another seller. The two datasets are never joined.
+HASIL:
+- 179 of 1,020 products were empty on more than 5% of days. Across all 1,020, the revenue at risk is about Rp221 million, or 1.8% of product revenue, and 50 products make up 52% of it.
+- With delivery in 3 days and a 95% target, average sales alone covered demand in 77.7% of periods. The chosen rule covered 96.5%, close to the 95.9% of the normal rule.
+- 241 products had no sale in the last 180 days or more than 180 days of stock. They hold about Rp79 million, or 20% of the stock value.
+- In the Shopee store, cash-on-delivery orders failed 4.9% of the time outside Java and 1.1% in Java. The gap remains after accounting for weight and year, but the data cannot say why it exists.
