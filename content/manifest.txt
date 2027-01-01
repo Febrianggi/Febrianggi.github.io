@@ -25,6 +25,7 @@ PROYEK_LAINNYA:
 - kyc-ktp
 - floodmask
 - retail-operations
+- asean-tourism
 
 # Repos owned by others where Febri contributed, for the
 # "Open Source & Contributions" section. Same card files and format

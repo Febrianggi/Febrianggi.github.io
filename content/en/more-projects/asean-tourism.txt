@@ -1,0 +1,22 @@
+JUDUL: ASEAN Tourism Comparison
+TAHUN: 2027
+RINGKASAN: Where in ASEAN should you go? This site compares the 11 countries by what tourism brings them, who can enter without a visa, what a day costs, and which places people look up. Choose a passport, your interests and what matters most, and it ranks the countries for you.
+TEKNIK: Gravity model (Poisson regression with fixed effects), clustered standard errors, weighted scoring tested with random weights
+TOOLS: Python, pandas, statsmodels, JavaScript, HTML, CSS
+GAMBAR:
+- assets/projects/asean-tourism/1.webp | Landing page with a card for each country; Ha Long Bay in Vietnam is selected, with 21.2 million visits in 2025
+- assets/projects/asean-tourism/2.webp | The Find a country page for an Indonesian passport, historic places and food: Malaysia comes first and stays first in 852 of 1,000 random weightings
+- assets/projects/asean-tourism/3.webp | The Benefits page: spending by foreign visitors equals 8.1% of GDP in Laos, the highest share, next to the largest origins of visitors to Indonesia
+LINK_REPO: https://github.com/Febrianggi/asean-tourism
+LINK_DEMO: https://febrianggi.github.io/asean-tourism/
+METODE: Visits come from ASEANstats, receipts and GDP from the World Bank, and visa rules from an open passport dataset read in December 2026. Daily costs are the highest hotel and meal rates the US government pays its staff, so they are an upper limit. Flights are not included.
+
+A gravity model on 375 pairs of origin and destination countries separates the link between visa rules and visits from distance and shared borders. It was repeated without Malaysia, without the Cambodia and Thailand pair, and with travellers from outside ASEAN only.
+
+The ranking averages cost, visa, interest and distance with the weights the visitor sets. The page then draws 1,000 random weightings and shows how often the first choice stays first. Myanmar is shown but not recommended because of the armed conflict.
+HASIL:
+- ASEAN received 147.0 million visits in 2025. Without Malaysia, which changed how it counts, that is 86% of the 2019 level.
+- Thailand earned the most from foreign visitors, US$44.8 billion in 2025. For Laos the money weighs most, at 8.1% of GDP.
+- Visa-free pairs have about 84% more visits (95% interval 10% to 206%). This is an association, not proof of cause, and it is not clear when only travellers from outside ASEAN are counted.
+- An Indonesian passport enters all ten other countries without a visa, for 14 to 30 days.
+- Popular places are ranked by Wikipedia page views, because no comparable visitor count per place was found.
