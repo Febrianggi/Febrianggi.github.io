@@ -1,10 +1,10 @@
 JUDUL: ASEAN Tourism Comparison
 TAHUN: 2027
-RINGKASAN: Where in ASEAN should you go? This site compares the 11 countries by what tourism brings them, who can enter without a visa, what a day costs, and which places people look up. Choose a passport, your interests and what matters most, and it ranks the countries for you.
+RINGKASAN: Where in ASEAN should you go? This site compares the 11 countries by what tourism brings them, who can enter without a visa, what a day costs, and which places people look up. Choose a passport, your interests and what matters most, and it ranks the countries for you. Avi, a paper-plane assistant, answers questions in Indonesian and English.
 TEKNIK: Gravity model (Poisson regression with fixed effects), clustered standard errors, weighted scoring tested with random weights
-TOOLS: Python, pandas, statsmodels, JavaScript, HTML, CSS
+TOOLS: Python, pandas, statsmodels, JavaScript, HTML, CSS, Gemini API, Cloudflare Workers
 GAMBAR:
-- assets/projects/asean-tourism/1.webp | Landing page with a card for each country; Ha Long Bay in Vietnam is selected, with 21.2 million visits in 2025
+- assets/projects/asean-tourism/1.webp | Landing page with a card for each country; Ha Long Bay in Vietnam is selected, with 21.2 million visits in 2025, and the Ask Avi button at the lower right
 - assets/projects/asean-tourism/2.webp | The Find a country page for an Indonesian passport, historic places and food: Malaysia comes first and stays first in 852 of 1,000 random weightings
 - assets/projects/asean-tourism/3.webp | The Benefits page: spending by foreign visitors equals 8.1% of GDP in Laos, the highest share, next to the largest origins of visitors to Indonesia
 LINK_REPO: https://github.com/Febrianggi/asean-tourism
