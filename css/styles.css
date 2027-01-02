@@ -66,6 +66,13 @@
   --t-hover: 200ms;
 }
 
+/* No grey side bar: pages still scroll by wheel, touch and keys. Only areas that scroll sideways keep a thin bar. */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; } }
+html { scrollbar-width: none; }
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 0; height: 6px; }
+  ::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(128 128 128 / .5); }
+}
 *, *::before, *::after { box-sizing: border-box; }
 html {
   scroll-behavior: smooth;
@@ -648,7 +655,7 @@ main:focus { outline: none; }
 /* More Research: horizontal scrollable card row */
 [data-slot="research"] .pub-items {
   grid-auto-flow: column; grid-auto-columns: min(22rem, 86vw); gap: var(--s4);
-  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; cursor: grab;
+  overflow-x: auto; overscroll-behavior-x: contain; cursor: grab;
   border-top: 0; padding-bottom: var(--s3);
 }
 [data-slot="research"] .pub {
